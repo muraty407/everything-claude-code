@@ -261,6 +261,35 @@ const ControlRoom: React.FC<{ t: number; alarm?: boolean; n?: number; clear?: bo
   );
 };
 
+
+// ---------- Bausteine für „Die Schüssel Wasser“ (Ignaz Semmelweis, 1847) ----------
+const Ward: React.FC = () => (
+  <g>
+    <rect width={W} height={H} fill="#1b2430" />
+    <rect x={0} y={1500} width={W} height={H} fill="#141a23" />
+    {[160, 540, 920].map((x) => <g key={x}><rect x={x - 70} y={420} width={140} height={230} rx={70} fill="#2a3a50" /><rect x={x - 6} y={420} width={12} height={230} fill="#1b2430" /></g>)}
+  </g>
+);
+const Bed: React.FC<{ x: number; y: number; s?: number; dead?: number }> = ({ x, y, s = 1, dead = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-150} y={-20} width={300} height={24} rx={8} fill="#5a4030" /><rect x={-150} y={-90} width={22} height={150} rx={6} fill="#5a4030" /><rect x={128} y={-50} width={22} height={110} rx={6} fill="#5a4030" />
+    <rect x={-124} y={-64} width={250} height={46} rx={14} fill={dead > 0.5 ? "#4a4f5a" : "#dfe6f2"} />
+    <circle cx={-88} cy={-84} r={30} fill={dead > 0.5 ? "#8a8f9a" : "#e6b89a"} />
+    <rect x={-50} y={-78} width={176} height={60} rx={16} fill={dead > 0.5 ? "#5a5f6a" : "#9fc4e0"} />
+    {dead > 0.5 && <g opacity={clamp((dead - 0.5) * 4)} stroke="#111" strokeWidth={9} strokeLinecap="round"><line x1={40} y1={-140} x2={40} y2={-96} /><line x1={22} y1={-124} x2={58} y2={-124} /></g>}
+  </g>
+);
+const Bowl: React.FC<{ x: number; y: number; s?: number; t: number; hands?: boolean }> = ({ x, y, s = 1, t, hands }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-170 0 Q-150 130 0 130 Q150 130 170 0 Z" fill="#dfe6f2" /><ellipse cx={0} cy={0} rx={170} ry={36} fill="#bfe0ff" />
+    {hands && [-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * (46 + Math.sin(t * 7) * 16)} ${-46 + Math.cos(t * 7 + sd) * 12}) rotate(${sd * 22})`}><rect x={-26} y={-150} width={52} height={150} rx={22} fill="#efeadb" /><ellipse cx={0} cy={10} rx={34} ry={44} fill="#e6b89a" /></g>)}
+    {Array.from({ length: 8 }, (_, i) => { const ph = (t * 1.6 + i / 8) % 1; return <circle key={i} cx={-120 + i * 34} cy={-10 - ph * 150} r={9 * (1 - ph) + 3} fill="#fff" opacity={0.8 * (1 - ph)} />; })}
+  </g>
+);
+const Bars: React.FC<{ k: number }> = ({ k }) => (
+  <g transform={`translate(0 ${lerp(-H, 0, ease(k))})`}>{Array.from({ length: 7 }, (_, i) => <rect key={i} x={70 + i * 150} y={0} width={34} height={H} rx={14} fill="#0a0d14" stroke="#394055" strokeWidth={5} />)}</g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -550,6 +579,96 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           <City y={1420} t={t} />
           <rect x={0} y={1420} width={W} height={H} fill="#0b101c" />
           <Man x={lerp(700, 560, k)} y={1900} s={0.9} t={t} coat="#101622" cap flip />
+        </g>
+      );
+      break;
+    case "wash-bars": // Hook: der Arzt wäscht sich die Hände – dann fallen Gitterstäbe vor ihn
+      body = (
+        <g>
+          <Ward />
+          <Man x={540} y={1660} s={1.15} t={t} coat="#efeadb" glasses />
+          <Bowl x={540} y={1560} s={1.25} t={t} hands />
+          <Bars k={(t - 2.4) / 0.7} />
+        </g>
+      );
+      break;
+    case "wards": { // zwei Stationen: bei den Ärzten sterben viel mehr Mütter als bei den Hebammen
+      const d = (i: number, lim: number) => (i < lim ? clamp((t - 2.2 - i * 0.5) / 0.4) : 0);
+      body = (
+        <g>
+          <Ward />
+          <rect x={530} y={300} width={20} height={1400} fill="#0f141c" />
+          <text x={270} y={760} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={70} fill="#dfe6f5">ÄRZTE</text>
+          <text x={810} y={760} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={70} fill="#dfe6f5">HEBAMMEN</text>
+          {[0, 1, 2, 3].map((i) => <Bed key={`a${i}`} x={270} y={960 + i * 190} s={0.9} dead={d(i, 3)} />)}
+          {[0, 1, 2, 3].map((i) => <Bed key={`b${i}`} x={810} y={960 + i * 190} s={0.9} dead={i === 3 ? clamp((t - 4.4) / 0.4) : 0} />)}
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={480} />}
+        </g>
+      );
+      break;
+    }
+    case "morgue": { // vom Leichensaal direkt ans Bett – ohne Händewaschen
+      const go = ease((t - 1.6) / 2.2);
+      body = (
+        <g>
+          <Ward />
+          <rect x={60} y={1380} width={330} height={26} rx={8} fill="#6b7386" /><rect x={90} y={1406} width={20} height={150} fill="#6b7386" /><rect x={340} y={1406} width={20} height={150} fill="#6b7386" />
+          <rect x={80} y={1320} width={290} height={64} rx={26} fill="#3a3f4a" />
+          <Bed x={830} y={1560} s={1.05} />
+          <Man x={lerp(330, 640, go)} y={1700} s={1.0} t={t} coat="#efeadb" arm={lerp(20, 80, go)} />
+          {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={lerp(330, 640, go) + 100 + Math.sin(t * 5 + i) * 26} cy={1470 + Math.cos(t * 4 + i * 2) * 26} r={9} fill="#7bd23f" opacity={0.85} />)}
+        </g>
+      );
+      break;
+    }
+    case "bowl": // die Lösung: eine Schüssel Chlorwasser
+      body = (
+        <g>
+          <Ward />
+          <rect x={160} y={1420} width={760} height={30} rx={8} fill="#5a4030" /><rect x={200} y={1450} width={26} height={240} fill="#4a3426" /><rect x={854} y={1450} width={26} height={240} fill="#4a3426" />
+          <Bowl x={540} y={1290} s={1.7} t={t} hands />
+          <rect x={390} y={520} width={300} height={110} rx={14} fill="#efeadb" /><text x={540} y={598} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={70} fill="#15171c">CHLOR</text>
+        </g>
+      );
+      break;
+    case "drop": { // die Todesfälle sinken von rund 18 auf rund 2 von 100
+      const h = lerp(760, 90, ease((t - 0.7) / 1.4));
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#141a23" />
+          <line x1={150} y1={1500} x2={930} y2={1500} stroke="#dfe6f5" strokeWidth={6} />
+          <rect x={390} y={1500 - h} width={300} height={h} rx={12} fill={h > 300 ? "#e23b2e" : "#39d353"} />
+          <text x={540} y={1500 - h - 40} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={150} fill="#fff">{Math.round(lerp(18, 2, ease((t - 0.7) / 1.4)))}</text>
+          <text x={540} y={1610} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={54} fill="#dfe6f5">VON 100 MÜTTERN</text>
+        </g>
+      );
+      break;
+    }
+    case "mock": // die Kollegen schütteln den Kopf
+      body = (
+        <g>
+          <Ward />
+          {[220, 540, 860].map((x, i) => <Man key={x} x={x} y={1720} s={1.0} t={t + i} coat={["#2f3340", "#3a2f33", "#2a3a50"][i]} shake glasses={i === 1} flip={i === 2} />)}
+          <Man x={540} y={1960} s={0.5} t={t} coat="#efeadb" glasses />
+        </g>
+      );
+      break;
+    case "asylum": // 1865: allein hinter Gittern
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#0c1018" />
+          <rect x={330} y={520} width={420} height={420} rx={20} fill="#18233f" /><circle cx={640} cy={640} r={50} fill="#f6f3e6" />
+          <Man x={540} y={1780} s={1.05} t={t} coat="#8a8f9a" glasses />
+          <Bars k={1} />
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={380} />}
+        </g>
+      );
+      break;
+    case "today": // heute waschen sich alle die Hände
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#22344a" /><rect x={0} y={1500} width={W} height={H} fill="#1a2838" />
+          {[230, 540, 850].map((x, i) => <g key={x}><Man x={x} y={1640} s={0.85} t={t + i} coat={["#efeadb", "#9fc4e0", "#efeadb"][i]} cap={false} glasses={i === 2} /><Bowl x={x} y={1560} s={0.8} t={t + i} hands /></g>)}
         </g>
       );
       break;

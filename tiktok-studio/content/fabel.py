@@ -73,6 +73,23 @@ FABELN = [
            F("Der Satellit hatte Sonnenlicht auf Wolken für Raketen gehalten.", "sun"),
            F("Ein Mann hat dem Computer nicht geglaubt. Hättest du es gemeldet?", "saved"),
        ])),
+    # Quellen: https://en.wikipedia.org/wiki/Ignaz_Semmelweis · https://en.wikipedia.org/wiki/Historical_mortality_rates_of_puerperal_fever
+    ("2026-11-28", "18:00",
+     V("schuessel-wasser", "Dieser Arzt rettet Tausenden Müttern das Leben – und landet dafür in einer Anstalt", "#ffd98a",
+       ("WIEN 1847", None),
+       ("EINE SCHÜSSEL", "WASSER", "WIEN 1847", "WAHRE GESCHICHTE", "room:dark"),
+       "Dieser Arzt rettet Tausenden Müttern das Leben. Und landet dafür in einer Anstalt. Wahre Geschichte aus Wien, 1847. 🧼",
+       ["geschichte", "medizin", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Arzt rettet Tausenden Müttern das Leben. Und landet dafür in einer Anstalt.", "wash-bars"),
+           F("Wien, 1847. Bei den Ärzten sterben viele Mütter nach der Geburt. Nebenan, bei den Hebammen, viel weniger.", "wards", "WIEN · 1847"),
+           F("Ignaz Semmelweis findet den Unterschied. Die Ärzte kommen direkt aus dem Leichensaal. Mit ungewaschenen Händen.", "morgue"),
+           F("Er stellt eine Schüssel Chlorwasser auf. Jeder muss sich die Hände waschen.", "bowl"),
+           F("Vorher starben achtzehn von hundert Müttern. Danach noch zwei.", "drop"),
+           F("Doch die Kollegen sind beleidigt. Sie sollen schuld sein? Das Händewaschen wird wieder abgeschafft.", "mock"),
+           F("Semmelweis verlässt Wien. Achtzehn Jahre später stirbt er in einer Anstalt.", "asylum", "1865"),
+           F("Heute lernt das jeder Arzt am ersten Tag. Hättest du ihm geglaubt?", "today"),
+       ])),
 ]
 
 
