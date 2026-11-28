@@ -3,6 +3,10 @@
 
 Wahre Geschichten mit einer Lehre, erzählt wie eine Fabel: Bild zeigt genau, was gesagt wird.
     python3 content/fabel.py   →  content/fabel.json
+Erkenntnisse (Stand 28.11.): Likes 7 % statt 3–4 % im alten Stil, ca. 10–12 % schauen ganz. Aber 0 Kommentare trotz
+Ja/Nein-Schlussfrage und angepinntem A/B-Kommentar → ab fb05 eine Frage, die man mit EINEM Wort/einer Zahl beantwortet
+(z. B. „Wie viele … schätzt du?“ oder „Welches Wort fällt dir ein?“). Video direkt nach der Schlussfrage enden lassen
+(kein Musik-Ausklang, dort springen Zuschauer ab).
 Quellen Hanoi 1902: https://en.wikipedia.org/wiki/Great_Hanoi_Rat_Massacre · https://www.atlasobscura.com/articles/hanoi-rat-massacre-1902
 """
 import datetime as dt
