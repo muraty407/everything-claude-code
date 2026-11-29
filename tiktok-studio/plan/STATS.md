@@ -92,3 +92,10 @@ Eigene Auswertung: Videos mit Finte im Schnitt ca. 44 % bis zum Ende, alte Fassu
 | 29.11. | Zeitzeuge YouTube | Fabel-Stil: Eine Schüssel Wasser | 17 h | 1.691 | – | – | – | 18 | – | – | +2 Abos | YouTube: „491 mehr Aufrufe als sonst“; Kurve steigt noch |
 | 29.11. | Daddyverse TikTok | Club Night 16 (ca. 30 s) | 21 h | 217 | 5,9 s | 16 % | 2,92 % | 1 | 2 | 0 | 0 | Umfrage 4 Stimmen ohne Nutzer, alle „Burgers“; Kanal: 48 Follower (unverändert), 390 Likes. Schwächste Wiedergabe seit Night 14 |
 | 29.11. | Daddyverse YouTube | Club Night 16 | 20 h | 958 | 35 s im Schnitt („mehr als sonst“) | – | – | 4 | 4 | – | 0 | Kanal: 69 Abos (unverändert). Night 15: 1.157 · Night 14: 1.239 · Night 13: 843. 1 Stimme C (Xyqos360); Marz: „I am still here“ |
+
+### Wochenübersicht 22.–28.11. (Screenshots vom 29.11., 19:45)
+- **Daddyverse TikTok, 7 Tage:** 2,4K Aufrufe (−57,3 %), 27 Profilaufrufe (−81,8 %), 54 Likes, 14 Kommentare, 0 geteilt. Quelle: Für dich 59,2 %, Suche 36,8 % (Suchbegriffe fast nur Dinosaurier → alte Merge-Videos), Profil 4,0 %. Zuschauer 1,7K (neu 1,3K), 59 % weiblich / 40 % männlich.
+- **Zeitzeuge TikTok, 7 Tage:** 4,6K Aufrufe (+205,2 %), 11 Profilaufrufe, 138 Likes (+375,9 %), 3 Kommentare, 1 geteilt. Quelle: Für dich 97,8 %. Top: Mond 685 · Hai/Flosse 677 · Asteroid 663 · Gagarin Teil 1 653 · Ratten von Hanoi (neu) 648. → Alter Stil und neuer Stil liegen bei den AUFRUFEN gleichauf (~650–690); neuer Stil ist nur bei Wiedergabe und Likes besser.
+- **Zeitzeuge YouTube, 7 Tage:** 10.240 Aufrufe. Top: Ameise 1.367 · Arzt/Schüssel Wasser (neu) 1.301 · 30 Tage nichts essen 1.212 · Bienen 1.150 · Hai 1.046 · Mond 941 · Flugzeugtür 925 · Aufzug 846 · Gagarin 1 618 · Gagarin 2 575. 28 Tage: 44.108 Aufrufe, 115 Std., +42 Abos; Top 28 T: Titanic 1.633 · Erde 1.480 · nie schlafen 1.462 · Mars 1.441.
+- **Daddyverse YouTube:** 69 Abos; 28 Tage 17.350 Aufrufe, 62,9 Std. Night 17 nach 1 h 56 min: 44 Aufrufe, 2 Likes, 0 Kommentare (Rang 9 von 10). Night 16 nach 23,5 h: 961 / 4 / 4.
+- Offen: Follower-Zahl Zeitzeuge (TikTok und YouTube) fehlt weiter.
