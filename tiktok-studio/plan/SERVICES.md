@@ -32,3 +32,8 @@ TikTok hat am 17.11. den Umfrage-Kommentar „What do I do with Marz? Ban him / 
 - **Ab Night 7 in jeder Folge:** (1) starkes Bild in der ersten Sekunde (volle Tanzfläche von oben, wachsende Schlange), (2) ein Satz am Anfang, der die Idee für neue Zuschauer erklärt, (3) Anlass zum Teilen („Tag a friend …“). Höchstens 5 Szenen.
 - Offene Bewerber: Timber, Escapo (Security), ANS (Barkeeper). Marz-Abstimmung in Night 7 freundlich auflösen.
 - Night 9 (geplant): Barkeeper-Wahl zwischen „Ezra“ (nottz_ezra) und „Headphones“ (TikTok-Nutzer mit Emoji-Namen 🏔🎧, Name vom Nutzer freigegeben: „wie du willst“), dazu ANS von früher. Marz baut laut eigenem Kommentar einen Club nebenan (Rivalen-Geschichte, freundlich halten).
+
+## Entscheidung 29.11.: Zeitzeuge nur noch im neuen Format
+- Wunsch des Nutzers: „Mach ab jetzt alle Zeitzeugen Video in dem neuen Format“.
+- Die vier Vorrats-Lieferungen (alter Stil, 12/17 Uhr und Sa/So 11/18 Uhr) sind abgeschaltet. Der Vorrat (45 Videos) bleibt liegen.
+- Es bleibt die tägliche Lieferung im neuen Format (10:07 Uhr), für TikTok und YouTube.
