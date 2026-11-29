@@ -17,3 +17,4 @@ b07-aufzug-seil
 f31-gagarin-teil-2
 b08-luft-anhalten
 f33-antarktis-schmilzt
+f34-jupiter-landung
