@@ -4653,5 +4653,247 @@
    "#series",
    "#fyp"
   ]
+ },
+ {
+  "slug": "club-night-17",
+  "title": "Club Daddyverse – Night 17",
+  "accent": "#d4af37",
+  "hud": {
+   "label": "TONIGHT",
+   "tick": null
+  },
+  "thumb": {
+   "top": "CLUB",
+   "bottom": "DADDYVERSE",
+   "tag": "NIGHT 17",
+   "kicker": "1 FOLLOWER = 1 GUEST",
+   "scene": "city:night"
+  },
+  "caption": "One word gets you into my VIP tonight. You picked it. It went wrong. Night 17 🪩",
+  "tags": [
+   "club",
+   "followers",
+   "nightclub",
+   "series"
+  ],
+  "segments": [
+   {
+    "text": "One word gets you into my VIP tonight. Say it wrong, and Vinnie does not move.",
+    "scene": "3d",
+    "clock": "THE DOOR",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "clubdoor",
+     "queue": 8,
+     "bouncers": 2,
+     "sign": "DADDYVERSE",
+     "cam": {
+      "pos": [
+       0.1,
+       1.7,
+       4.9
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": [
+       0.2,
+       0.0
+      ],
+      "walk": 1,
+      "move": [
+       0,
+       0,
+       -7.05
+      ]
+     },
+     "enter": true
+    },
+    "ctx": "CLUB DADDYVERSE · 1 FOLLOWER = 1 GUEST",
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "text": "Night 17. 117 guests. You voted four to one. The password is: Burgers.",
+    "scene": "3d",
+    "clock": "VIP LOUNGE",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 30,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       2.6,
+       2.6,
+       -4.6
+      ],
+      "yaw": [
+       -1.45,
+       -1.35
+      ],
+      "pitch": -0.25
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": false,
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "card": {
+     "kicker": "BURGERS 4 · CHAMPAGNE 1 · VINNIE 0",
+     "title": "PASSWORD: BURGERS"
+    }
+   },
+   {
+    "text": "I thought a password keeps the VIP quiet. Wrong. The kitchen heard every whisper. Alf made 412 burgers. Cash: 8,273.",
+    "scene": "3d",
+    "clock": "THE KITCHEN",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 30,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       3.4,
+       3.3,
+       2.6
+      ],
+      "yaw": [
+       -0.9,
+       -0.8
+      ],
+      "pitch": -0.5
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": false,
+     "fx3d": [
+      "money"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "big": {
+     "value": "+$2,060",
+     "sub": "412 BURGERS · NOBODY ORDERED THEM"
+    }
+   },
+   {
+    "text": "But nobody new came in tonight. Still 117. So you pick tomorrow's party. A: All gold. B: Foam party. C: Blackout. Follow, and you are on the list.",
+    "scene": "3d",
+    "clock": "YOU DECIDE",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 117,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       4.2,
+       3.8
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": [
+       -0.75,
+       -0.3
+      ],
+      "move": [
+       0,
+       -1.4,
+       -4.2
+      ]
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fov": 100,
+     "fx3d": [
+      "co2",
+      "strobe",
+      "confetti"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "stat": {
+     "title": "TOMORROW'S PARTY · COMMENT TO VOTE",
+     "rows": [
+      [
+       "A",
+       "ALL GOLD"
+      ],
+      [
+       "B",
+       "FOAM PARTY"
+      ],
+      [
+       "C",
+       "BLACKOUT"
+      ]
+     ]
+    }
+   }
+  ],
+  "day": 17,
+  "id": "club17",
+  "hook": true,
+  "series": "CLUB DADDYVERSE · NIGHT 17",
+  "badge": "NIGHT 17",
+  "brand": "DADDYVERSE",
+  "next": "Night 18: your party",
+  "next_label": "TOMORROW · NIGHT",
+  "followLabel": "FOLLOW = YOU'RE IN",
+  "punch": {
+   "word": "ONE WORD",
+   "match": "one"
+  },
+  "music": "club/deep.wav",
+  "followers": 117,
+  "cash": 8273,
+  "money": {
+   "label": "CLUB CASH",
+   "values": [
+    6213,
+    6213,
+    8273,
+    8273
+   ]
+  },
+  "hashtags": [
+   "#club",
+   "#nightclub",
+   "#followers",
+   "#series",
+   "#fyp"
+  ]
  }
 ]
