@@ -423,5 +423,111 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "emu-krieg",
+  "title": "Australien schickt Soldaten mit Maschinengewehren gegen Vögel – und verliert",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "AUSTRALIEN 1932",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DER EMU",
+   "bottom": "KRIEG",
+   "tag": "AUSTRALIEN 1932",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "mountains:day"
+  },
+  "caption": "Australien schickt Soldaten mit Maschinengewehren gegen Vögel. Und verliert. Wahre Geschichte von 1932. 🪶",
+  "tags": [
+   "geschichte",
+   "australien",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Australien schickt Soldaten mit Maschinengewehren gegen Vögel. Und verliert.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "emu-run"
+    }
+   },
+   {
+    "text": "1932. Zwanzigtausend Emus fressen im Westen Australiens die Weizenfelder leer.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "emu-field",
+     "label": "1932"
+    }
+   },
+   {
+    "text": "Die Bauern rufen die Armee. Sie schickt drei Soldaten. Zwei Maschinengewehre. Zehntausend Schuss.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "army"
+    }
+   },
+   {
+    "text": "Der Plan: Die Vögel stehen dicht zusammen. Ein paar Salven, und es ist vorbei.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "plan"
+    }
+   },
+   {
+    "text": "Doch beim ersten Schuss rennen die Emus in alle Richtungen. Kein Wagen holt sie ein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "scatter"
+    }
+   },
+   {
+    "text": "Nach gut einem Monat zieht die Armee ab.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "leave"
+    }
+   },
+   {
+    "text": "Von zwanzigtausend Emus fehlen keine tausend.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "tally"
+    }
+   },
+   {
+    "text": "Die Emus haben gewonnen. Gegen welches Tier würdest du verlieren? Schreib ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "emu-win"
+    }
+   }
+  ],
+  "day": 5,
+  "id": "fb05-emu-krieg",
+  "date": "2026-11-29",
+  "weekday": "So",
+  "post_time": "18:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 88,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#australien",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Australien schickt Soldaten mit Maschinengewehren gegen Vögel. Und verliert. Wahre Geschichte von 1932. 🪶\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #australien #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Australien schickt Soldaten mit Maschinengewehren gegen Vögel – und verliert #shorts",
+  "yt_description": "Australien schickt Soldaten mit Maschinengewehren gegen Vögel. Und… #geschichte #australien #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

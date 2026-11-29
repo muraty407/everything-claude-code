@@ -94,6 +94,23 @@ FABELN = [
            F("Semmelweis verlässt Wien. Achtzehn Jahre später stirbt er in einer Anstalt.", "asylum", "1865"),
            F("Heute lernt das jeder Arzt am ersten Tag. Hättest du ihm geglaubt?", "today"),
        ])),
+    # Quellen: https://en.wikipedia.org/wiki/Emu_War · https://www.britannica.com/topic/Emu-War
+    ("2026-11-29", "18:00",
+     V("emu-krieg", "Australien schickt Soldaten mit Maschinengewehren gegen Vögel – und verliert", "#ffd98a",
+       ("AUSTRALIEN 1932", None),
+       ("DER EMU", "KRIEG", "AUSTRALIEN 1932", "WAHRE GESCHICHTE", "mountains:day"),
+       "Australien schickt Soldaten mit Maschinengewehren gegen Vögel. Und verliert. Wahre Geschichte von 1932. 🪶",
+       ["geschichte", "australien", "wahregeschichte", "wissen"],
+       [
+           F("Australien schickt Soldaten mit Maschinengewehren gegen Vögel. Und verliert.", "emu-run"),
+           F("1932. Zwanzigtausend Emus fressen im Westen Australiens die Weizenfelder leer.", "emu-field", "1932"),
+           F("Die Bauern rufen die Armee. Sie schickt drei Soldaten. Zwei Maschinengewehre. Zehntausend Schuss.", "army"),
+           F("Der Plan: Die Vögel stehen dicht zusammen. Ein paar Salven, und es ist vorbei.", "plan"),
+           F("Doch beim ersten Schuss rennen die Emus in alle Richtungen. Kein Wagen holt sie ein.", "scatter"),
+           F("Nach gut einem Monat zieht die Armee ab.", "leave"),
+           F("Von zwanzigtausend Emus fehlen keine tausend.", "tally"),
+           F("Die Emus haben gewonnen. Gegen welches Tier würdest du verlieren? Schreib ein Wort.", "emu-win"),
+       ])),
 ]
 
 

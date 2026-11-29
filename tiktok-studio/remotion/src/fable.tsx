@@ -290,6 +290,51 @@ const Bars: React.FC<{ k: number }> = ({ k }) => (
   <g transform={`translate(0 ${lerp(-H, 0, ease(k))})`}>{Array.from({ length: 7 }, (_, i) => <rect key={i} x={70 + i * 150} y={0} width={34} height={H} rx={14} fill="#0a0d14" stroke="#394055" strokeWidth={5} />)}</g>
 );
 
+
+// ---------- Bausteine für „Der Emu-Krieg“ (Australien, 1932) ----------
+const Emu: React.FC<{ x: number; y: number; s?: number; t: number; run?: boolean; flip?: boolean; eat?: boolean; c?: string }> = ({ x, y, s = 1, t, run, flip, eat, c = "#5a4634" }) => {
+  const leg = run ? Math.sin(t * 18) * 34 : 0, bob = run ? Math.abs(Math.sin(t * 18)) * 10 : Math.sin(t * 2) * 3;
+  const nk = eat ? 0.5 + 0.5 * Math.sin(t * 3) : 0; // 0 = Hals oben, 1 = Kopf am Boden
+  const hx = lerp(96, 150, nk), hy = lerp(-330, -40, nk);
+  return (
+    <g transform={`translate(${x} ${y - bob}) scale(${flip ? -s : s} ${s})`}>
+      <ellipse cx={0} cy={8} rx={110} ry={12} fill="#000" opacity={0.22} />
+      <line x1={-20} y1={-120} x2={-20 + leg} y2={0} stroke="#3a2c20" strokeWidth={14} strokeLinecap="round" />
+      <line x1={24} y1={-120} x2={24 - leg} y2={0} stroke="#3a2c20" strokeWidth={14} strokeLinecap="round" />
+      <ellipse cx={0} cy={-170} rx={112} ry={78} fill={c} />
+      <path d="M-104 -170 Q-150 -150 -140 -110 Q-110 -130 -92 -140 Z" fill={c} />
+      <path d={`M70 -200 Q${lerp(96, 130, nk)} ${lerp(-270, -150, nk)} ${hx} ${hy}`} stroke={c} strokeWidth={30} fill="none" strokeLinecap="round" />
+      <circle cx={hx} cy={hy} r={26} fill="#3a4a5a" />
+      <path d={`M${hx + 20} ${hy - 8} L${hx + 58} ${hy + 4} L${hx + 20} ${hy + 12} Z`} fill="#2a2018" />
+      <circle cx={hx + 6} cy={hy - 6} r={6} fill="#e8b33a" /><circle cx={hx + 7} cy={hy - 6} r={3} fill="#111" />
+    </g>
+  );
+};
+const Field: React.FC<{ t: number; dusk?: boolean; eaten?: number }> = ({ t, dusk, eaten = 0 }) => (
+  <g>
+    <DaySky t={t} dusk={dusk} speed={0.08} />
+    <circle cx={840} cy={420} r={90} fill={dusk ? "#ffb347" : "#ffe9a8"} />
+    <rect x={0} y={1180} width={W} height={H} fill={dusk ? "#8a6a2a" : "#d9a93a"} />
+    {Array.from({ length: 60 }, (_, i) => {
+      const gx = (i * 97) % W, gy = 1200 + ((i * 53) % 640), gone = (i % 10) / 10 < eaten;
+      return gone ? <ellipse key={i} cx={gx} cy={gy + 30} rx={44} ry={12} fill="#6b4a1e" opacity={0.6} /> : <g key={i} stroke={dusk ? "#5a4416" : "#a87a1e"} strokeWidth={6} strokeLinecap="round"><line x1={gx} y1={gy + 34} x2={gx + Math.sin(t * 2 + i) * 6} y2={gy - 20} /><line x1={gx + 16} y1={gy + 34} x2={gx + 20 + Math.sin(t * 2 + i) * 6} y2={gy - 10} /></g>;
+    })}
+  </g>
+);
+const MGun: React.FC<{ x: number; y: number; s?: number; t: number; fire?: boolean }> = ({ x, y, s = 1, t, fire }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <line x1={0} y1={-70} x2={-60} y2={0} stroke="#2a2d38" strokeWidth={12} strokeLinecap="round" /><line x1={0} y1={-70} x2={60} y2={0} stroke="#2a2d38" strokeWidth={12} strokeLinecap="round" />
+    <g transform={`translate(${fire ? Math.sin(t * 60) * 5 : 0} 0)`}><rect x={-90} y={-100} width={230} height={34} rx={12} fill="#3a3f4a" /><ellipse cx={-20} cy={-116} rx={50} ry={16} fill="#2a2d38" /></g>
+    {fire && Math.sin(t * 40) > 0 && <path d="M146 -84 L210 -110 L190 -84 L214 -60 Z" fill="#ffd23f" />}
+  </g>
+);
+const Truck: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
+  <g transform={`translate(${x} ${y - Math.abs(Math.sin(t * 13)) * 16}) rotate(${Math.sin(t * 13) * 4}) scale(${s})`}>
+    <rect x={-190} y={-130} width={250} height={90} rx={10} fill="#5a6a3a" /><rect x={60} y={-170} width={120} height={130} rx={14} fill="#4a5a2e" /><rect x={84} y={-150} width={70} height={50} rx={8} fill="#bfe0ff" />
+    <circle cx={-110} cy={-30} r={40} fill="#15171c" /><circle cx={110} cy={-30} r={40} fill="#15171c" /><circle cx={-110} cy={-30} r={14} fill="#6b7386" /><circle cx={110} cy={-30} r={14} fill="#6b7386" />
+  </g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -669,6 +714,88 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
         <g>
           <rect width={W} height={H} fill="#22344a" /><rect x={0} y={1500} width={W} height={H} fill="#1a2838" />
           {[230, 540, 850].map((x, i) => <g key={x}><Man x={x} y={1640} s={0.85} t={t + i} coat={["#efeadb", "#9fc4e0", "#efeadb"][i]} cap={false} glasses={i === 2} /><Bowl x={x} y={1560} s={0.8} t={t + i} hands /></g>)}
+        </g>
+      );
+      break;
+    case "emu-run": // Hook: Emus rennen durchs Bild, Leuchtspur zischt daneben
+      body = (
+        <g>
+          <Field t={t} />
+          {Array.from({ length: 7 }, (_, i) => { const ph = (t * 3.2 + i * 0.31) % 1; return <line key={i} x1={lerp(-100, W + 100, ph)} y1={1160 + i * 70} x2={lerp(-100, W + 100, ph) + 130} y2={1160 + i * 70} stroke="#fff3c0" strokeWidth={8} strokeLinecap="round" opacity={0.9} />; })}
+          {[0, 1, 2, 3, 4].map((i) => <Emu key={i} x={((1300 - t * (330 + i * 60) + i * 260) % 1500 + 1500) % 1500 - 200} y={1460 + i * 100} s={0.75 + i * 0.12} t={t + i} run flip />)}
+        </g>
+      );
+      break;
+    case "emu-field": // 1932: Emus fressen die Weizenfelder leer
+      body = (
+        <g>
+          <Field t={t} eaten={clamp(t / Math.max(2, dur)) * 0.9} />
+          {Array.from({ length: 11 }, (_, i) => <Emu key={i} x={110 + (i % 4) * 280 + (Math.floor(i / 4) % 2) * 120} y={1340 + Math.floor(i / 4) * 210} s={0.62} t={t + i * 0.7} eat flip={i % 2 === 0} />)}
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={540} />}
+        </g>
+      );
+      break;
+    case "army": // drei Soldaten, zwei Maschinengewehre
+      body = (
+        <g>
+          <Field t={t} />
+          {[250, 540, 830].map((x, i) => <g key={x} opacity={clamp((t - 0.15 - i * 0.3) / 0.3)}><Man x={x} y={1700} s={0.85} t={t + i} coat="#6a7a4a" cap /></g>)}
+          {[395, 685].map((x, i) => <g key={x} opacity={clamp((t - 2.6 - i * 0.6) / 0.3)}><MGun x={x} y={1790} s={1.0} t={t} /></g>)}
+        </g>
+      );
+      break;
+    case "plan": // der Plan: alle dicht zusammen, ein Zielkreis
+      body = (
+        <g>
+          <Field t={t} />
+          {Array.from({ length: 9 }, (_, i) => <Emu key={i} x={360 + (i % 3) * 160} y={1300 + Math.floor(i / 3) * 110} s={0.5} t={t + i} flip={i % 2 === 0} />)}
+          <circle cx={530} cy={1300} r={300 * easeOut((t - 0.8) / 0.5)} fill="none" stroke="#e23b2e" strokeWidth={10} strokeDasharray="30 18" />
+          <line x1={540} y1={1720} x2={540} y2={1560} stroke="#e23b2e" strokeWidth={8} strokeDasharray="20 14" opacity={clamp((t - 1.4) / 0.3)} />
+          <MGun x={500} y={1840} s={1.2} t={t} />
+        </g>
+      );
+      break;
+    case "scatter": { // beim ersten Schuss rennen alle auseinander, der Wagen holpert hinterher
+      const go = clamp((t - 0.6) / Math.max(1.5, dur - 0.8));
+      body = (
+        <g>
+          <Field t={t} />
+          {Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2 + 0.4; return <Emu key={i} x={540 + Math.cos(a) * (60 + go * 900)} y={1420 + Math.sin(a) * (40 + go * 420)} s={0.55} t={t + i} run={go > 0} flip={Math.cos(a) < 0} />; })}
+          <Truck x={lerp(-260, 420, go)} y={1800} s={0.9} t={t} />
+          <MGun x={880} y={1860} s={0.9} t={t} fire={t < 2.2} />
+        </g>
+      );
+      break;
+    }
+    case "leave": // die Armee zieht ab, ein Emu schaut hinterher
+      body = (
+        <g>
+          <Field t={t} dusk />
+          <Truck x={lerp(520, 1400, ease(k))} y={1420} s={0.6} t={t} />
+          {[0, 1, 2].map((i) => <Man key={i} x={lerp(300 + i * 120, 1300 + i * 120, ease(k))} y={1500} s={0.5} t={t + i} coat="#6a7a4a" cap />)}
+          <Emu x={300} y={1880} s={1.5} t={t} />
+        </g>
+      );
+      break;
+    case "tally": { // von 20.000 fehlen keine 1.000
+      const n = Math.round(lerp(20000, 19014, ease((t - 0.6) / 1.6)));
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#141a23" />
+          <text x={540} y={620} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={190} fill="#fff">{n.toLocaleString("de-DE")}</text>
+          <text x={540} y={710} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={54} fill="#dfe6f5">EMUS SIND NOCH DA</text>
+          {Array.from({ length: 20 }, (_, i) => <g key={i} opacity={i === 19 ? 1 - clamp((t - 1.4) / 0.6) * 0.8 : 1}><Emu x={110 + (i % 5) * 215} y={1180 + Math.floor(i / 5) * 210} s={0.42} t={t + i} flip={i % 2 === 0} c={i === 19 ? "#3a3f4a" : undefined} /></g>)}
+        </g>
+      );
+      break;
+    }
+    case "emu-win": // die Sieger: ein Emu groß vor der Abendsonne
+      body = (
+        <g>
+          <Field t={t} dusk />
+          <circle cx={540} cy={900} r={lerp(240, 270, k)} fill="#ffb347" opacity={0.9} />
+          <Emu x={500} y={1500} s={1.9} t={t} c="#2a2018" />
+          <Emu x={170} y={1700} s={0.8} t={t + 1} c="#2a2018" flip /><Emu x={900} y={1720} s={0.8} t={t + 2} c="#2a2018" />
         </g>
       );
       break;
