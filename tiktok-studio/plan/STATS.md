@@ -99,3 +99,4 @@ Eigene Auswertung: Videos mit Finte im Schnitt ca. 44 % bis zum Ende, alte Fassu
 - **Zeitzeuge YouTube, 7 Tage:** 10.240 Aufrufe. Top: Ameise 1.367 · Arzt/Schüssel Wasser (neu) 1.301 · 30 Tage nichts essen 1.212 · Bienen 1.150 · Hai 1.046 · Mond 941 · Flugzeugtür 925 · Aufzug 846 · Gagarin 1 618 · Gagarin 2 575. 28 Tage: 44.108 Aufrufe, 115 Std., +42 Abos; Top 28 T: Titanic 1.633 · Erde 1.480 · nie schlafen 1.462 · Mars 1.441.
 - **Daddyverse YouTube:** 69 Abos; 28 Tage 17.350 Aufrufe, 62,9 Std. Night 17 nach 1 h 56 min: 44 Aufrufe, 2 Likes, 0 Kommentare (Rang 9 von 10). Night 16 nach 23,5 h: 961 / 4 / 4.
 - Offen: Follower-Zahl Zeitzeuge (TikTok und YouTube) fehlt weiter.
+- 29.11.: Follower Zeitzeuge laut Nutzer: TikTok 194, YouTube 51 Abos (= 245). Erster festgehaltener Stand, Vergleich ab nächster Woche.
