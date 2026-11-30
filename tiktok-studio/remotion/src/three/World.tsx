@@ -723,6 +723,19 @@ const ClubFx: React.FC<{ t: number; fx: string[]; beat: number; pulse: number; b
           })}
         </group>
       ))}
+      {has("foam") && parts.map(([a, b, c, d, e], i) => {
+        // Schaumparty: hüfthoher Schaumteppich über der Tanzfläche, dazu Flocken aus der Kanone an der Decke
+        const fall = i % 3 === 0;
+        const x = -5.2 + b * 10.4, z = -7.6 + d * 9.4;
+        const y = fall ? 4.6 - ((t * (0.7 + c) + a * 5) % 4.2) : 0.15 + c * 0.95 + Math.sin(t * 1.4 + i) * 0.08;
+        const r = fall ? 0.07 + e * 0.07 : 0.3 + e * 0.38;
+        return (
+          <mesh key={`fo${i}`} position={[x + (fall ? Math.sin(t + i) * 0.3 : 0), y, z]}>
+            <sphereGeometry args={[r, 10, 8]} />
+            <meshBasicMaterial color={["#ffffff", "#e3ecf8", "#cfdcf0"][i % 3]} transparent opacity={fall ? 0.9 : 0.82} depthWrite={!fall} />
+          </mesh>
+        );
+      })}
       {has("strobe") && <pointLight position={[0, 4.2, -3]} color="#ffffff" intensity={beat % 2 === 0 ? 60 * pulse : 0} distance={18} />}
     </group>
   );

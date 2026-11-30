@@ -4895,5 +4895,263 @@
    "#series",
    "#fyp"
   ]
+ },
+ {
+  "slug": "club-night-18",
+  "title": "Club Daddyverse – Night 18",
+  "accent": "#d4af37",
+  "hud": {
+   "label": "TONIGHT",
+   "tick": null
+  },
+  "thumb": {
+   "top": "CLUB",
+   "bottom": "DADDYVERSE",
+   "tag": "NIGHT 18",
+   "kicker": "1 FOLLOWER = 1 GUEST",
+   "scene": "city:night"
+  },
+  "caption": "You voted for a foam party. By midnight I lost my own dance floor. Night 18 🪩",
+  "tags": [
+   "club",
+   "followers",
+   "nightclub",
+   "series"
+  ],
+  "segments": [
+   {
+    "text": "You voted for a foam party. By midnight, I lost my own dance floor.",
+    "scene": "3d",
+    "clock": "NIGHT 18",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 120,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       4.2,
+       3.8
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": [
+       -0.75,
+       -0.3
+      ],
+      "move": [
+       0,
+       -1.4,
+       -4.2
+      ]
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fov": 100,
+     "fx3d": [
+      "foam",
+      "strobe"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "ctx": "CLUB DADDYVERSE · 1 FOLLOWER = 1 GUEST",
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "text": "Night 18. 120 guests. Three new faces. Foam seven. Blackout four. Gold two.",
+    "scene": "3d",
+    "clock": "FOAM PARTY",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 120,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       2.9,
+       0
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": -0.28,
+      "orbit": [
+       0,
+       -3.2,
+       6.2,
+       -0.5,
+       0.5
+      ]
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fx3d": [
+      "foam"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "card": {
+     "kicker": "FOAM 7 · BLACKOUT 4 · GOLD 2",
+     "title": "YOU PICKED: FOAM"
+    }
+   },
+   {
+    "text": "I thought foam would empty my club. Wrong. Nobody could find the exit. So nobody left. The bar never closed. Cash: 10,753.",
+    "scene": "3d",
+    "clock": "THE BAR",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 60,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       -3.4,
+       2.3,
+       1.6
+      ],
+      "yaw": [
+       0.7,
+       0.8
+      ],
+      "pitch": -0.25
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": false,
+     "fx3d": [
+      "foam",
+      "money"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "big": {
+     "value": "+$2,480",
+     "sub": "NOBODY FOUND THE EXIT",
+     "delay": 6.2
+    }
+   },
+   {
+    "text": "One problem. The foam machine will not stop. You decide. A: Vinnie fixes it. B: Call the fire department. C: Foam forever. Follow, before it reaches the roof.",
+    "scene": "3d",
+    "clock": "YOU DECIDE",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 120,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       5.2,
+       3.0,
+       3.6
+      ],
+      "yaw": [
+       0.62,
+       0.48
+      ],
+      "pitch": -0.32
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fx3d": [
+      "foam",
+      "co2"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "stat": {
+     "title": "THE FOAM WILL NOT STOP · COMMENT TO VOTE",
+     "rows": [
+      [
+       "A",
+       "VINNIE FIXES IT"
+      ],
+      [
+       "B",
+       "FIRE DEPARTMENT"
+      ],
+      [
+       "C",
+       "FOAM FOREVER"
+      ]
+     ]
+    }
+   }
+  ],
+  "day": 18,
+  "id": "club18",
+  "hook": true,
+  "series": "CLUB DADDYVERSE · NIGHT 18",
+  "badge": "NIGHT 18",
+  "brand": "DADDYVERSE",
+  "next": "Night 19: the foam problem",
+  "next_label": "TOMORROW · NIGHT",
+  "followLabel": "FOLLOW = YOU'RE IN",
+  "punch": {
+   "word": "FOAM PARTY",
+   "match": "you"
+  },
+  "music": "club/deep.wav",
+  "followers": 120,
+  "cash": 10753,
+  "money": {
+   "label": "CLUB CASH",
+   "values": [
+    8273,
+    8273,
+    8273,
+    10753
+   ]
+  },
+  "hashtags": [
+   "#club",
+   "#nightclub",
+   "#followers",
+   "#series",
+   "#fyp"
+  ]
  }
 ]

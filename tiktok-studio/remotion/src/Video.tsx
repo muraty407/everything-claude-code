@@ -138,7 +138,7 @@ const SegmentView: React.FC<{ props: Props; i: number }> = ({ props, i }) => {
       {seg.phone && <PhoneBanner phone={seg.phone} t={ot - 0.05} dur={dur} />}
       {seg.stat && <Stat title={seg.stat.title} rows={seg.stat.rows} t={ot - 0.15} accent={day.accent} />}
       {seg.card && <Card kicker={seg.card.kicker} title={seg.card.title} t={ot - 0.1} accent={day.accent} />}
-      {seg.big && <Big value={seg.big.value} sub={seg.big.sub} t={ot - 0.05} accent={day.accent} />}
+      {seg.big && ot >= (seg.big.delay ?? 0) && <Big value={seg.big.value} sub={seg.big.sub} t={ot - 0.05 - (seg.big.delay ?? 0)} accent={day.accent} />}
       {seg.quote && <Quote text={seg.quote.text} who={seg.quote.who} t={ot - 0.05} accent={day.accent} />}
     </AbsoluteFill>
   );

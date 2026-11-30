@@ -73,7 +73,7 @@ export type Seg = {
   ctx?: string;
   card?: { kicker: string; title: string };
   stat?: { title: string; rows: [string, string][] };
-  big?: { value: string; sub: string };
+  big?: { value: string; sub: string; delay?: number };
   quote?: { text: string; who: string };
   map?: { label: string; sub: string };
   fx?: string[];

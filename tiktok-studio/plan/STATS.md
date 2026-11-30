@@ -100,3 +100,5 @@ Eigene Auswertung: Videos mit Finte im Schnitt ca. 44 % bis zum Ende, alte Fassu
 - **Daddyverse YouTube:** 69 Abos; 28 Tage 17.350 Aufrufe, 62,9 Std. Night 17 nach 1 h 56 min: 44 Aufrufe, 2 Likes, 0 Kommentare (Rang 9 von 10). Night 16 nach 23,5 h: 961 / 4 / 4.
 - Offen: Follower-Zahl Zeitzeuge (TikTok und YouTube) fehlt weiter.
 - 29.11.: Follower Zeitzeuge laut Nutzer: TikTok 194, YouTube 51 Abos (= 245). Erster festgehaltener Stand, Vergleich ab nächster Woche.
+| 30.11. | Daddyverse TikTok | Club Night 17 (33 s, Start an der Tür) | 25 h | 230 | 9,2 s | 27 % | 6,98 % | 15 | 3 | 1 | 1 | 2 gespeichert; bester Like-Wert der Serie auf TikTok seit Langem (6,5 %); Umfrage 10 Stimmen ohne Nutzer: Foam 7, All Gold 2, Blackout 1; Kanal: 49 Follower (+1), 407 Likes |
+| 30.11. | Daddyverse YouTube | Club Night 17 | 1 Tag | 1.125 | – | – | – | 11 | 3 | – | +2 Abos | Kanal: 71 Abos. Night 16: 1.044 · Night 15: 1.157 · Night 14: 1.240. Stimmen: C 2 (B.Erhesgun, Xyqos360), harleycharest unklar („blackout. B.“) |
