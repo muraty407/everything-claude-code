@@ -529,5 +529,111 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "sitzplatz-im-bus",
+  "title": "Diese Frau bleibt einfach sitzen – und genau deshalb steht eine ganze Stadt auf",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "MONTGOMERY 1955",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DER SITZPLATZ",
+   "bottom": "IM BUS",
+   "tag": "MONTGOMERY 1955",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Diese Frau bleibt einfach sitzen. Und genau deshalb steht eine ganze Stadt auf. Wahre Geschichte von 1955. 🚌",
+  "tags": [
+   "geschichte",
+   "mut",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Diese Frau bleibt einfach sitzen. Und genau deshalb steht eine ganze Stadt auf.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "bus-sit"
+    }
+   },
+   {
+    "text": "Montgomery, Alabama. Dezember 1955. Im Bus gilt ein Gesetz: Schwarze sitzen hinten. Weiße vorn.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "bus-rule",
+     "label": "MONTGOMERY · 1955"
+    }
+   },
+   {
+    "text": "Der Bus wird voll. Der Fahrer verlangt: Steh auf. Mach Platz für einen Weißen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "bus-driver"
+    }
+   },
+   {
+    "text": "Rosa Parks ist zweiundvierzig. Sie sagt nur ein Wort. Nein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "bus-no"
+    }
+   },
+   {
+    "text": "Sie wird verhaftet. Doch vier Tage später bleiben die Busse leer. Zehntausende gehen zu Fuß.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "bus-empty"
+    }
+   },
+   {
+    "text": "Bei Regen. Bei Hitze. Dreihunderteinundachtzig Tage lang.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "walk-days"
+    }
+   },
+   {
+    "text": "Dann entscheidet das höchste Gericht: Die Trennung im Bus ist verboten.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "court"
+    }
+   },
+   {
+    "text": "Manchmal reicht ein Nein. Wozu hast du zuletzt Nein gesagt? Schreib ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "bus-front"
+    }
+   }
+  ],
+  "day": 6,
+  "id": "fb06-sitzplatz-im-bus",
+  "date": "2026-11-30",
+  "weekday": "Mo",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 97,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#mut",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Diese Frau bleibt einfach sitzen. Und genau deshalb steht eine ganze Stadt auf. Wahre Geschichte von 1955. 🚌\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #mut #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Diese Frau bleibt einfach sitzen – und genau deshalb steht eine ganze Stadt auf #shorts",
+  "yt_description": "Diese Frau bleibt einfach sitzen. Und genau deshalb steht eine ganze… #geschichte #mut #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

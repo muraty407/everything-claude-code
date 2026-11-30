@@ -111,6 +111,24 @@ FABELN = [
            F("Von zwanzigtausend Emus fehlen keine tausend.", "tally"),
            F("Die Emus haben gewonnen. Gegen welches Tier würdest du verlieren? Schreib ein Wort.", "emu-win"),
        ])),
+    # Quellen: https://www.britannica.com/event/Montgomery-bus-boycott · https://kinginstitute.stanford.edu/montgomery-bus-boycott
+    # · https://en.wikipedia.org/wiki/Montgomery_bus_boycott (1.12.1955 Festnahme, Boykott ab 5.12., 381 Tage, Browder v. Gayle)
+    ("2026-11-30", "20:00",
+     V("sitzplatz-im-bus", "Diese Frau bleibt einfach sitzen – und genau deshalb steht eine ganze Stadt auf", "#ffd98a",
+       ("MONTGOMERY 1955", None),
+       ("DER SITZPLATZ", "IM BUS", "MONTGOMERY 1955", "WAHRE GESCHICHTE", "city:night"),
+       "Diese Frau bleibt einfach sitzen. Und genau deshalb steht eine ganze Stadt auf. Wahre Geschichte von 1955. 🚌",
+       ["geschichte", "mut", "wahregeschichte", "wissen"],
+       [
+           F("Diese Frau bleibt einfach sitzen. Und genau deshalb steht eine ganze Stadt auf.", "bus-sit"),
+           F("Montgomery, Alabama. Dezember 1955. Im Bus gilt ein Gesetz: Schwarze sitzen hinten. Weiße vorn.", "bus-rule", "MONTGOMERY · 1955"),
+           F("Der Bus wird voll. Der Fahrer verlangt: Steh auf. Mach Platz für einen Weißen.", "bus-driver"),
+           F("Rosa Parks ist zweiundvierzig. Sie sagt nur ein Wort. Nein.", "bus-no"),
+           F("Sie wird verhaftet. Doch vier Tage später bleiben die Busse leer. Zehntausende gehen zu Fuß.", "bus-empty"),
+           F("Bei Regen. Bei Hitze. Dreihunderteinundachtzig Tage lang.", "walk-days"),
+           F("Dann entscheidet das höchste Gericht: Die Trennung im Bus ist verboten.", "court"),
+           F("Manchmal reicht ein Nein. Wozu hast du zuletzt Nein gesagt? Schreib ein Wort.", "bus-front"),
+       ])),
 ]
 
 

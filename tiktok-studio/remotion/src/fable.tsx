@@ -335,6 +335,69 @@ const Truck: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y
   </g>
 );
 
+// ---------- Bausteine für „Der Sitzplatz im Bus“ (Rosa Parks, 1955) ----------
+type Rider = { seat: number; skin: string; coat: string; hat?: boolean; glasses?: boolean };
+const DARK = "#8a5a3c", LIGHT = "#e6b89a";
+const BusSide: React.FC<{ x: number; y: number; s?: number; t: number; riders?: Rider[]; drive?: boolean; zones?: boolean }> = ({ x, y, s = 1, t, riders = [], drive, zones }) => (
+  <g transform={`translate(${x} ${y + (drive ? Math.sin(t * 9) * 3 : 0)}) scale(${s})`}>
+    <ellipse cx={0} cy={52} rx={450} ry={20} fill="#000" opacity={0.3} />
+    <rect x={-430} y={-340} width={860} height={340} rx={46} fill="#efe6c8" />
+    <rect x={-430} y={-150} width={860} height={150} rx={30} fill="#3f7a5a" /><rect x={-430} y={-150} width={860} height={40} fill="#3f7a5a" />
+    <rect x={-430} y={-160} width={860} height={14} fill="#e0b040" />
+    {[0, 1, 2, 3, 4].map((i) => { const wx = -400 + i * 150; const r = riders.find((q) => q.seat === i); return (
+      <g key={i}>
+        <rect x={wx} y={-300} width={126} height={130} rx={14} fill={zones ? (i >= 3 ? "#f6f1dc" : "#3a4660") : "#2a3550"} />
+        {r && <g>
+          <rect x={wx + 28} y={-208} width={70} height={40} rx={16} fill={r.coat} />
+          <circle cx={wx + 63} cy={-236} r={34} fill={r.skin} />
+          {r.hat ? <g><path d={`M${wx + 27} -250 Q${wx + 63} -300 ${wx + 99} -250 Z`} fill="#2a2d38" /><rect x={wx + 20} y={-254} width={86} height={10} rx={5} fill="#2a2d38" /></g> : <path d={`M${wx + 30} -246 Q${wx + 63} -286 ${wx + 96} -246 Q${wx + 63} -262 ${wx + 30} -246 Z`} fill="#2a2018" />}
+          <circle cx={wx + 74} cy={-236} r={4} fill="#111" />
+          {r.glasses && <circle cx={wx + 74} cy={-236} r={11} fill="none" stroke="#111" strokeWidth={3} />}
+        </g>}
+      </g>); })}
+    <rect x={350} y={-300} width={62} height={150} rx={14} fill="#2a3550" />
+    <rect x={418} y={-90} width={20} height={34} rx={8} fill="#ffe9a0" />
+    {[-270, 270].map((wx) => <g key={wx} transform={`translate(${wx} 10)`}><circle r={62} fill="#15171d" /><g transform={`rotate(${drive ? t * 420 : 0})`}><circle r={28} fill="#8a8f9a" /><rect x={-4} y={-28} width={8} height={56} fill="#15171d" /></g></g>)}
+  </g>
+);
+const Road: React.FC<{ t: number; y: number; speed?: number }> = ({ t, y, speed = 0 }) => (
+  <g>
+    <rect x={0} y={y} width={W} height={H - y} fill="#2a2d38" />
+    {Array.from({ length: 7 }, (_, i) => <rect key={i} x={((i * 220 - t * speed) % 1540 + 1540) % 1540 - 230} y={y + 150} width={120} height={14} rx={7} fill="#e8e2c8" opacity={0.7} />)}
+  </g>
+);
+// sitzende Frau mit Hut und Brille (innen im Bus)
+const Seated: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-150} y={-330} width={60} height={340} rx={20} fill="#5a3a2a" /><rect x={-150} y={-70} width={300} height={80} rx={24} fill="#6a4632" />
+    <rect x={40} y={-90} width={60} height={210} rx={22} fill="#2a2d38" /><rect x={30} y={100} width={110} height={40} rx={18} fill="#1a1c22" />
+    <rect x={-80} y={-110} width={190} height={70} rx={30} fill="#3a4a6a" />
+    <rect x={-90} y={-330} width={150} height={270} rx={40} fill="#4a5a7a" />
+    <rect x={-20} y={-290} width={44} height={190} rx={20} fill="#3a4a6a" transform="rotate(-18 2 -290)" /><circle cx={66} cy={-112} r={22} fill={DARK} />
+    <g transform={`translate(0 ${Math.sin(t * 1.6) * 3})`}>
+      <circle cx={-10} cy={-400} r={70} fill={DARK} />
+      <path d="M-84 -420 Q-10 -520 64 -420 Z" fill="#2a2d38" /><rect x={-96} y={-428} width={176} height={18} rx={9} fill="#2a2d38" />
+      <circle cx={18} cy={-396} r={6} fill="#111" /><circle cx={18} cy={-396} r={20} fill="none" stroke="#111" strokeWidth={5} /><line x1={-2} y1={-396} x2={-70} y2={-404} stroke="#111" strokeWidth={5} />
+      <path d="M8 -360 L36 -360" stroke="#4a2a1a" strokeWidth={6} strokeLinecap="round" />
+    </g>
+  </g>
+);
+const Walker: React.FC<{ x: number; y: number; s?: number; t: number; skin?: string; coat: string; hat?: boolean; flip?: boolean }> = ({ x, y, s = 1, t, skin = DARK, coat, hat, flip }) => {
+  const sw = Math.sin(t * 6) * 22;
+  return (
+    <g transform={`translate(${x} ${y + Math.abs(Math.sin(t * 6)) * -6}) scale(${flip ? -s : s} ${s})`}>
+      <ellipse cx={0} cy={6} rx={70} ry={10} fill="#000" opacity={0.3} />
+      <g transform={`rotate(${sw} 0 -170)`}><rect x={-20} y={-170} width={40} height={170} rx={16} fill="#2a2d38" /></g>
+      <g transform={`rotate(${-sw} 0 -170)`}><rect x={-20} y={-170} width={40} height={170} rx={16} fill="#22252e" /></g>
+      <rect x={-56} y={-400} width={112} height={250} rx={34} fill={coat} />
+      <g transform={`rotate(${-sw * 0.8} 0 -380)`}><rect x={-16} y={-384} width={32} height={170} rx={15} fill={coat} /><circle cx={0} cy={-208} r={17} fill={skin} /></g>
+      <circle cx={0} cy={-456} r={54} fill={skin} />
+      {hat ? <g><path d="M-58 -474 Q0 -550 58 -474 Z" fill="#2a2d38" /><rect x={-66} y={-480} width={132} height={14} rx={7} fill="#2a2d38" /></g> : <path d="M-54 -464 Q0 -534 54 -464 Q0 -492 -54 -464 Z" fill="#2a2018" />}
+      <circle cx={20} cy={-456} r={5} fill="#111" />
+    </g>
+  );
+};
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -796,6 +859,115 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           <circle cx={540} cy={900} r={lerp(240, 270, k)} fill="#ffb347" opacity={0.9} />
           <Emu x={500} y={1500} s={1.9} t={t} c="#2a2018" />
           <Emu x={170} y={1700} s={0.8} t={t + 1} c="#2a2018" flip /><Emu x={900} y={1720} s={0.8} t={t + 2} c="#2a2018" />
+        </g>
+      );
+      break;
+    case "bus-sit": { // Hook: fahrender Bus, eine Frau sitzt am Fenster – die anderen Plätze leeren sich
+      const gone = clamp((t - 1.6) / 1.2);
+      body = (
+        <g>
+          <DaySky t={t * 0.15} dusk />
+          <g transform={`translate(${-t * 60} 0)`}><City y={1260} t={t} dim={0.6} /></g>
+          <Road t={t} y={1500} speed={520} />
+          <BusSide x={500} y={1560} s={1.5} t={t} drive riders={[{ seat: 2, skin: DARK, coat: "#4a5a7a", hat: true, glasses: true }, ...(gone < 1 ? [{ seat: 0, skin: DARK, coat: "#7a4a3a" }, { seat: 4, skin: LIGHT, coat: "#8a8f9a" }] : [])]} />
+        </g>
+      );
+      break;
+    }
+    case "bus-rule": // 1955: hinten und vorn
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Road t={t} y={1500} />
+          <BusSide x={540} y={1520} s={1.12} t={t} zones riders={[{ seat: 0, skin: DARK, coat: "#7a4a3a" }, { seat: 1, skin: DARK, coat: "#4a5a7a", hat: true }, { seat: 2, skin: DARK, coat: "#5a6a4a" }, { seat: 3, skin: LIGHT, coat: "#8a8f9a" }, { seat: 4, skin: LIGHT, coat: "#b0a080", hat: true }]} />
+          <g opacity={clamp((t - 2.4) / 0.4)} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={60} textAnchor="middle">
+            <text x={300} y={1700} fill="#dfe6f5">HINTEN</text><text x={820} y={1700} fill="#ffd98a">VORN</text>
+            <line x1={612} y1={1120} x2={612} y2={1720} stroke="#e23b2e" strokeWidth={8} strokeDasharray="22 16" />
+          </g>
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={540} />}
+        </g>
+      );
+      break;
+    case "bus-driver": // der Fahrer verlangt den Platz
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#22344a" />
+          {[90, 410, 730].map((wx) => <rect key={wx} x={wx} y={960} width={260} height={300} rx={24} fill="#9fc4e0" opacity={0.5} />)}
+          <rect x={0} y={1640} width={W} height={H} fill="#1a2838" />
+          <Seated x={760} y={1640} s={1.05} t={t} />
+          <g opacity={clamp((t - 0.9) / 0.3)}><Man x={lerp(-120, 290, easeOut((t - 0.9) / 0.7))} y={1700} s={1.0} t={t} coat="#3a4a3a" cap arm={clamp((t - 1.9) / 0.4) * 62 + Math.sin(t * 8) * 4} /></g>
+        </g>
+      );
+      break;
+    case "bus-no": // „Nein.“
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#16202e" />
+          <rect x={140} y={920} width={800} height={520} rx={40} fill="#9fc4e0" opacity={0.25} />
+          <rect x={0} y={1700} width={W} height={H} fill="#101823" />
+          <Seated x={520} y={1700} s={1.5} t={t} />
+          <text x={540} y={560} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={300} fill="#ffd98a" opacity={clamp((k - 0.72) / 0.05)}>NEIN</text>
+        </g>
+      );
+      break;
+    case "bus-empty": { // verhaftet – dann leere Busse, alle gehen zu Fuß
+      const jail = t < 1.5;
+      body = jail ? (
+        <g>
+          <rect width={W} height={H} fill="#0c1018" />
+          <Seated x={520} y={1700} s={1.3} t={t} />
+          <Bars k={easeOut(t / 0.4)} />
+        </g>
+      ) : (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Road t={t} y={1320} />
+          <BusSide x={lerp(-500, 1500, clamp((t - 1.5) / Math.max(3, dur - 1.5)))} y={1340} s={0.8} t={t} drive />
+          <rect x={0} y={1560} width={W} height={H} fill="#3a3f4a" />
+          {Array.from({ length: 7 }, (_, i) => <Walker key={i} x={((1300 - (t - 1.5) * 150 - i * 210) % 1500 + 1500) % 1500 - 200} y={1760 + (i % 2) * 90} s={0.62 + (i % 2) * 0.1} t={t + i * 0.4} coat={["#4a5a7a", "#7a4a3a", "#5a6a4a", "#8a6a3a"][i % 4]} hat={i % 3 === 0} flip />)}
+        </g>
+      );
+      break;
+    }
+    case "walk-days": { // 381 Tage zu Fuß, bei Regen und Hitze
+      const n = Math.round(lerp(1, 381, ease((t - 0.3) / Math.max(2.5, dur - 1.2))));
+      const rain = k < 0.5;
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk={rain} />
+          {!rain && <circle cx={860} cy={960} r={110} fill="#ffcf5a" />}
+          <rect x={0} y={1560} width={W} height={H} fill="#3a3f4a" />
+          {rain && Array.from({ length: 40 }, (_, i) => { const ry = ((i * 97 + t * 1400) % 1100) + 880; return <line key={i} x1={(i * 173) % W} y1={ry} x2={(i * 173) % W - 16} y2={ry + 50} stroke="#cfe0f5" strokeWidth={4} opacity={0.5} />; })}
+          {Array.from({ length: 6 }, (_, i) => <Walker key={i} x={((1300 - t * 150 - i * 250) % 1500 + 1500) % 1500 - 200} y={1760 + (i % 2) * 90} s={0.7 + (i % 2) * 0.1} t={t + i * 0.4} coat={["#4a5a7a", "#7a4a3a", "#5a6a4a", "#8a6a3a"][i % 4]} hat={i % 3 === 0} flip />)}
+          <text x={540} y={560} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={260} fill="#fff">{n}</text>
+          <text x={540} y={650} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={60} letterSpacing={8} fill="#ffd98a">TAGE</text>
+        </g>
+      );
+      break;
+    }
+    case "court": { // das höchste Gericht entscheidet
+      const hit = clamp((t - 1.6) / 0.25);
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <rect x={0} y={1640} width={W} height={H} fill="#55606e" />
+          <path d="M140 1090 L540 900 L940 1090 Z" fill="#efeadb" /><rect x={140} y={1090} width={800} height={50} fill="#d8d2c0" />
+          {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={180 + i * 140} y={1140} width={60} height={440} rx={10} fill="#efeadb" />)}
+          <rect x={110} y={1580} width={860} height={70} fill="#d8d2c0" />
+          <g transform={`translate(540 1760) rotate(${lerp(-50, 0, hit)} 160 0)`}><rect x={-150} y={-50} width={170} height={100} rx={22} fill="#6a4632" /><rect x={10} y={-12} width={260} height={24} rx={12} fill="#8a5e42" /></g>
+          <rect x={300} y={1818} width={300} height={36} rx={14} fill="#3a2a1e" />
+          {hit >= 1 && <circle cx={450} cy={1800} r={lerp(40, 260, clamp((t - 1.85) / 0.5))} fill="none" stroke="#ffd98a" strokeWidth={10} opacity={1 - clamp((t - 1.85) / 0.5)} />}
+        </g>
+      );
+      break;
+    }
+    case "bus-front": // Schluss: sie sitzt vorn am Fenster, der Bus fährt in die Abendsonne
+      body = (
+        <g>
+          <DaySky t={t * 0.15} dusk />
+          <circle cx={780} cy={1000} r={lerp(170, 195, k)} fill="#ffb347" opacity={0.9} />
+          <Road t={t} y={1500} speed={420} />
+          <BusSide x={lerp(420, 520, ease(k))} y={1560} s={1.35} t={t} drive riders={[{ seat: 4, skin: DARK, coat: "#4a5a7a", hat: true, glasses: true }, { seat: 1, skin: LIGHT, coat: "#8a8f9a" }, { seat: 2, skin: DARK, coat: "#7a4a3a" }]} />
         </g>
       );
       break;
