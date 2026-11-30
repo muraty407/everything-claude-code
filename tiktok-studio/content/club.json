@@ -5021,7 +5021,7 @@
     }
    },
    {
-    "text": "I thought foam would empty my club. Wrong. Nobody could find the exit. So nobody left. The bar never closed. Cash: 10,753.",
+    "text": "I thought foam would empty my club. Wrong. Nobody could find the exit. So nobody left. The bar never closed. Cash: 10,800.",
     "scene": "3d",
     "clock": "THE BAR",
     "voice": "bouncer",
@@ -5059,7 +5059,7 @@
      ]
     },
     "big": {
-     "value": "+$2,480",
+     "value": "+$2,527",
      "sub": "NOBODY FOUND THE EXIT",
      "delay": 6.2
     }
@@ -5136,14 +5136,14 @@
   },
   "music": "club/deep.wav",
   "followers": 120,
-  "cash": 10753,
+  "cash": 10800,
   "money": {
    "label": "CLUB CASH",
    "values": [
     8273,
     8273,
     8273,
-    10753
+    10800
    ]
   },
   "hashtags": [
