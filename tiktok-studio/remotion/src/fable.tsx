@@ -398,6 +398,45 @@ const Walker: React.FC<{ x: number; y: number; s?: number; t: number; skin?: str
   );
 };
 
+// ---------- Bausteine für „Das Feuer im Feuer“ (Mann Gulch, 1949) ----------
+const Flames: React.FC<{ x: number; y: number; w: number; h: number; t: number; n?: number }> = ({ x, y, w, h, t, n = 8 }) => (
+  <g>
+    <ellipse cx={x + w / 2} cy={y - h * 0.3} rx={w * 0.7} ry={h * 0.9} fill="#ff7a2a" opacity={0.16} />
+    {Array.from({ length: n }, (_, i) => {
+      const fx = x + (i + 0.5) * (w / n), wd = (w / n) * 0.8, fh = h * (0.62 + 0.38 * Math.abs(Math.sin(t * 6 + i * 1.9))), sw = Math.sin(t * 5 + i) * wd * 0.5;
+      const d = (k: number) => `M${fx - wd * k} ${y} Q${fx - wd * 1.3 * k} ${y - fh * 0.5 * k} ${fx + sw * k} ${y - fh * k} Q${fx + wd * 1.3 * k} ${y - fh * 0.5 * k} ${fx + wd * k} ${y} Z`;
+      return <g key={i}><path d={d(1)} fill={i % 2 ? "#ff5c2a" : "#f0421e"} /><path d={d(0.55)} fill="#ffcf5a" /></g>;
+    })}
+  </g>
+);
+// Hang: alles um 9° gekippt, damit „bergauf“ nach rechts oben geht
+const Hill: React.FC<{ t: number; burnt?: boolean; calm?: boolean; children?: React.ReactNode }> = ({ t, burnt, calm, children }) => (
+  <g>
+    <defs><linearGradient id="fsmoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={calm ? "#3a4660" : "#2a1c1c"} /><stop offset="1" stopColor={calm ? "#c08a5a" : "#a8502a"} /></linearGradient></defs>
+    <rect width={W} height={H} fill="url(#fsmoke)" />
+    {!calm && Array.from({ length: 6 }, (_, i) => <ellipse key={i} cx={((i * 260 + t * 50) % 1500) - 200} cy={980 + (i % 3) * 90} rx={260} ry={70} fill="#1a1414" opacity={0.35} />)}
+    <g transform="rotate(-9 540 1500)">
+      <rect x={-400} y={1500} width={1900} height={900} fill={burnt ? "#2a2420" : "#b89a52"} />
+      {!burnt && Array.from({ length: 26 }, (_, i) => <path key={i} d={`M${-300 + i * 68} 1500 l8 -34 l8 34 Z`} fill="#9a7e3c" />)}
+      {children}
+    </g>
+  </g>
+);
+const Ash: React.FC<{ x: number; r: number }> = ({ x, r }) => <ellipse cx={x} cy={1530} rx={r} ry={r * 0.16 + 20} fill="#1c1917" />;
+const Chute: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
+  <g transform={`translate(${x + Math.sin(t * 1.3 + x) * 14} ${y}) scale(${s})`}>
+    <path d="M-110 0 Q0 -150 110 0 Q55 -26 0 0 Q-55 -26 -110 0 Z" fill="#f4f1ea" /><path d="M-36 -8 Q0 -120 36 -8 Z" fill="#e2732a" />
+    <line x1={-108} y1={0} x2={-8} y2={150} stroke="#ddd" strokeWidth={3} /><line x1={108} y1={0} x2={8} y2={150} stroke="#ddd" strokeWidth={3} /><line x1={0} y1={0} x2={0} y2={150} stroke="#ddd" strokeWidth={3} />
+    <rect x={-18} y={150} width={36} height={62} rx={14} fill="#a8842a" /><circle cx={0} cy={138} r={18} fill="#e6b89a" />
+  </g>
+);
+const Lying: React.FC<{ x: number }> = ({ x }) => (
+  <g transform={`translate(${x} 1522)`}>
+    <rect x={-150} y={-44} width={200} height={50} rx={22} fill="#a8842a" /><rect x={40} y={-36} width={130} height={40} rx={18} fill="#2a2d38" />
+    <circle cx={-176} cy={-22} r={32} fill="#e6b89a" /><path d="M-208 -30 Q-176 -70 -144 -30 Z" fill="#5a4a2a" />
+  </g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -969,6 +1008,85 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           <Road t={t} y={1500} speed={420} />
           <BusSide x={lerp(420, 520, ease(k))} y={1560} s={1.35} t={t} drive riders={[{ seat: 4, skin: DARK, coat: "#4a5a7a", hat: true, glasses: true }, { seat: 1, skin: LIGHT, coat: "#8a8f9a" }, { seat: 2, skin: DARK, coat: "#7a4a3a" }]} />
         </g>
+      );
+      break;
+    case "fire-light": // Hook: hinter ihm die Feuerwand – er zündet selbst das Gras an
+      body = (
+        <Hill t={t}>
+          <Flames x={lerp(-420, -260, k)} y={1505} w={620} h={820} t={t} n={7} />
+          <Ash x={860} r={lerp(0, 190, k)} />
+          <Flames x={lerp(840, 760, k)} y={1508} w={lerp(40, 240, k)} h={lerp(40, 230, easeOut(t / 1.6))} t={t + 3} n={3} />
+          <Man x={600} y={1512} s={0.78} t={t} coat="#a8842a" cap arm={-28} />
+        </Hill>
+      );
+      break;
+    case "jump": // 1949: Fallschirmspringer über dem Waldbrand
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <path d="M0 1600 L260 1320 L520 1560 L800 1260 L1080 1520 L1080 1920 L0 1920 Z" fill="#35523a" />
+          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${40 + i * 92} ${1700 + (i % 3) * 40} l40 -150 l40 150 Z`} fill="#24402c" />)}
+          {[0, 1, 2].map((i) => <ellipse key={i} cx={830 + Math.sin(t + i) * 20} cy={1150 - i * 150 - t * 20} rx={90 + i * 40} ry={60 + i * 20} fill="#3a3432" opacity={0.75} />)}
+          <Flames x={760} y={1300} w={150} h={110} t={t} n={3} />
+          {[0, 1, 2, 3, 4].map((i) => <Chute key={i} x={170 + i * 180} y={lerp(700 - i * 60, 1150 + (i % 2) * 120, clamp((t - i * 0.25) / Math.max(3, dur)))} s={0.8} t={t + i} />)}
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={540} />}
+        </g>
+      );
+      break;
+    case "fire-chase": // der Wind dreht, das Feuer rast den Hang hinauf
+      body = (
+        <Hill t={t}>
+          <Flames x={lerp(-900, -60, k)} y={1505} w={860} h={900} t={t} n={9} />
+          {[0, 1, 2, 3, 4].map((i) => <Walker key={i} x={lerp(520 + i * 110, 700 + i * 110, k)} y={1512} s={0.5} t={t * 1.7 + i * 0.5} skin={LIGHT} coat="#a8842a" hat />)}
+        </Hill>
+      );
+      break;
+    case "dodge-stop": // alle rennen – einer bleibt stehen
+      body = (
+        <Hill t={t}>
+          <Flames x={lerp(-700, -420, k)} y={1505} w={760} h={860} t={t} n={8} />
+          {[0, 1, 2, 3].map((i) => <Walker key={i} x={lerp(640 + i * 110, 1250 + i * 110, k)} y={1512} s={0.5} t={t * 1.7 + i * 0.5} skin={LIGHT} coat="#a8842a" hat />)}
+          <Man x={520} y={1512} s={0.78} t={t} coat="#a8842a" cap />
+        </Hill>
+      );
+      break;
+    case "ash": { // er zündet das Gras an und legt sich in die Asche
+      const down = k > 0.62;
+      body = (
+        <Hill t={t}>
+          <Flames x={-560} y={1505} w={620} h={840} t={t} n={7} />
+          <Ash x={720} r={lerp(30, 330, k)} />
+          <Flames x={720 + lerp(20, 320, k)} y={1508} w={90} h={130} t={t + 2} n={2} />
+          {down ? <Lying x={700} /> : <Man x={460} y={1512} s={0.78} t={t} coat="#a8842a" cap arm={-28} />}
+        </Hill>
+      );
+      break;
+    }
+    case "call": // er ruft – keiner folgt
+      body = (
+        <Hill t={t}>
+          <Flames x={lerp(-560, -380, k)} y={1505} w={640} h={860} t={t} n={7} />
+          <Ash x={620} r={330} />
+          <Man x={600} y={1512} s={0.78} t={t} coat="#a8842a" cap arm={120 + Math.sin(t * 7) * 14} />
+          {[0, 1, 2, 3].map((i) => <Walker key={i} x={lerp(900 + i * 70, 1160 + i * 70, k)} y={1512} s={0.34} t={t * 1.7 + i * 0.5} skin={LIGHT} coat="#a8842a" hat />)}
+        </Hill>
+      );
+      break;
+    case "around": // das große Feuer findet nichts mehr und zieht vorbei
+      body = (
+        <Hill t={t}>
+          <Flames x={lerp(-900, 1100, k)} y={1440} w={900} h={900} t={t} n={9} />
+          <Ash x={600} r={360} />
+          <Lying x={600} />
+        </Hill>
+      );
+      break;
+    case "after": // danach: verbrannter Hang, ein Mann steht auf
+      body = (
+        <Hill t={t} burnt calm>
+          {[0, 1, 2].map((i) => <ellipse key={i} cx={200 + i * 340} cy={1380 - ((t * 40 + i * 70) % 300)} rx={50} ry={34} fill="#55504c" opacity={0.4} />)}
+          <Man x={560} y={1512} s={lerp(0.9, 1.0, k)} t={t} coat="#a8842a" cap />
+        </Hill>
       );
       break;
     default: { // "moral": eine Ratte als Silhouette vor dem Mond, die Stadt klein darunter

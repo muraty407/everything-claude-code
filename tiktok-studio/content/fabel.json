@@ -635,5 +635,111 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "feuer-im-feuer",
+  "title": "Dieser Feuerwehrmann zündet selbst ein Feuer an – und genau deshalb überlebt er",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "MONTANA 1949",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DAS FEUER",
+   "bottom": "IM FEUER",
+   "tag": "MONTANA 1949",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "mountains:day"
+  },
+  "caption": "Dieser Feuerwehrmann zündet selbst ein Feuer an. Und genau deshalb überlebt er. Wahre Geschichte von 1949. 🔥",
+  "tags": [
+   "geschichte",
+   "feuerwehr",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Feuerwehrmann zündet selbst ein Feuer an. Und genau deshalb überlebt er.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fire-light"
+    }
+   },
+   {
+    "text": "Montana, im August 1949. Fünfzehn Männer springen mit Fallschirmen zu einem Waldbrand.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "jump",
+     "label": "MONTANA · 1949"
+    }
+   },
+   {
+    "text": "Dann dreht der Wind. Das Feuer rast den Hang hinauf. Schneller, als ein Mensch rennen kann.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fire-chase"
+    }
+   },
+   {
+    "text": "Alle rennen um ihr Leben. Nur der Anführer bleibt stehen. Wag Dodge.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dodge-stop"
+    }
+   },
+   {
+    "text": "Er zündet das Gras vor sich an. Und legt sich in die Asche.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ash"
+    }
+   },
+   {
+    "text": "Er ruft seine Männer. Keiner folgt ihm. Sie rennen weiter.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "call"
+    }
+   },
+   {
+    "text": "Das große Feuer findet bei ihm nichts mehr zu brennen. Es zieht einfach vorbei.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "around"
+    }
+   },
+   {
+    "text": "Manchmal rettet dich das, wovor alle weglaufen. Wärst du stehen geblieben? Ja oder nein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "after"
+    }
+   }
+  ],
+  "day": 7,
+  "id": "fb07-feuer-im-feuer",
+  "date": "2026-12-01",
+  "weekday": "Di",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 103,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#feuerwehr",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Feuerwehrmann zündet selbst ein Feuer an. Und genau deshalb überlebt er. Wahre Geschichte von 1949. 🔥\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #feuerwehr #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Feuerwehrmann zündet selbst ein Feuer an – und genau deshalb überlebt er #shorts",
+  "yt_description": "Dieser Feuerwehrmann zündet selbst ein Feuer an. Und genau deshalb… #geschichte #feuerwehr #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

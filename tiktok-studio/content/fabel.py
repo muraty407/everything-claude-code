@@ -129,6 +129,24 @@ FABELN = [
            F("Dann entscheidet das höchste Gericht: Die Trennung im Bus ist verboten.", "court"),
            F("Manchmal reicht ein Nein. Wozu hast du zuletzt Nein gesagt? Schreib ein Wort.", "bus-front"),
        ])),
+    # Quellen: https://en.wikipedia.org/wiki/Mann_Gulch_fire · https://www.fs.usda.gov/science-technology/fire/smokejumpers/missoula/history/mann-gulch
+    # · https://lessons.wildfire.gov/incident/mann-gulch-fire-entrapment-fatalities-1949 (5.8.1949, 15 Springer, Wag Dodge, Gegenfeuer)
+    ("2026-12-01", "20:00",
+     V("feuer-im-feuer", "Dieser Feuerwehrmann zündet selbst ein Feuer an – und genau deshalb überlebt er", "#ffd98a",
+       ("MONTANA 1949", None),
+       ("DAS FEUER", "IM FEUER", "MONTANA 1949", "WAHRE GESCHICHTE", "mountains:day"),
+       "Dieser Feuerwehrmann zündet selbst ein Feuer an. Und genau deshalb überlebt er. Wahre Geschichte von 1949. 🔥",
+       ["geschichte", "feuerwehr", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Feuerwehrmann zündet selbst ein Feuer an. Und genau deshalb überlebt er.", "fire-light"),
+           F("Montana, im August 1949. Fünfzehn Männer springen mit Fallschirmen zu einem Waldbrand.", "jump", "MONTANA · 1949"),
+           F("Dann dreht der Wind. Das Feuer rast den Hang hinauf. Schneller, als ein Mensch rennen kann.", "fire-chase"),
+           F("Alle rennen um ihr Leben. Nur der Anführer bleibt stehen. Wag Dodge.", "dodge-stop"),
+           F("Er zündet das Gras vor sich an. Und legt sich in die Asche.", "ash"),
+           F("Er ruft seine Männer. Keiner folgt ihm. Sie rennen weiter.", "call"),
+           F("Das große Feuer findet bei ihm nichts mehr zu brennen. Es zieht einfach vorbei.", "around"),
+           F("Manchmal rettet dich das, wovor alle weglaufen. Wärst du stehen geblieben? Ja oder nein.", "after"),
+       ])),
 ]
 
 
