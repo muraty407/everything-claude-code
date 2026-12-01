@@ -5153,5 +5153,248 @@
    "#series",
    "#fyp"
   ]
+ },
+ {
+  "slug": "club-night-19",
+  "title": "Club Daddyverse – Night 19",
+  "accent": "#d4af37",
+  "hud": {
+   "label": "TONIGHT",
+   "tick": null
+  },
+  "thumb": {
+   "top": "CLUB",
+   "bottom": "DADDYVERSE",
+   "tag": "NIGHT 19",
+   "kicker": "1 FOLLOWER = 1 GUEST",
+   "scene": "city:night"
+  },
+  "caption": "You sent a bouncer to fix a foam machine. I have never fixed anything in my life. Night 19 🪩",
+  "tags": [
+   "club",
+   "followers",
+   "nightclub",
+   "series"
+  ],
+  "segments": [
+   {
+    "text": "You sent a bouncer to fix a foam machine. I have never fixed anything in my life.",
+    "scene": "3d",
+    "clock": "NIGHT 19",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 123,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       4.2,
+       3.8
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": [
+       -0.75,
+       -0.3
+      ],
+      "move": [
+       0,
+       -1.4,
+       -4.2
+      ]
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fov": 100,
+     "fx3d": [
+      "foam",
+      "strobe"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "ctx": "CLUB DADDYVERSE · 1 FOLLOWER = 1 GUEST",
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "text": "Night 19. 123 guests. Three new faces. You voted six to four: Vinnie fixes it.",
+    "scene": "3d",
+    "clock": "THE FOAM",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 123,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       2.9,
+       0
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": -0.28,
+      "orbit": [
+       0,
+       -3.2,
+       6.2,
+       -0.5,
+       0.5
+      ]
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fx3d": [
+      "foam"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "card": {
+     "kicker": "VINNIE 6 · FOAM FOREVER 4 · FIRE DEPT 0",
+     "title": "VINNIE FIXES IT"
+    }
+   },
+   {
+    "text": "I looked for the off switch. There is none. So I did what a bouncer does. I threw the machine out.",
+    "scene": "3d",
+    "clock": "THE MACHINE",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 40,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       2.6,
+       -4.2
+      ],
+      "yaw": [
+       -0.08,
+       0.08
+      ],
+      "pitch": -0.12
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": false,
+     "fx3d": [
+      "foam",
+      "sparks"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    }
+   },
+   {
+    "text": "Now the foam party is on the street. And the line has never been longer. Cash: 13,000. But they all want in. You decide. A: Open a second door. B: Raise the price. C: Let them wait.",
+    "scene": "3d",
+    "clock": "THE DOOR",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "clubdoor",
+     "queue": 14,
+     "bouncers": 2,
+     "sign": "DADDYVERSE",
+     "cam": {
+      "pos": [
+       0.2,
+       1.7,
+       5.6
+      ],
+      "yaw": [
+       0.0,
+       0.0
+      ],
+      "pitch": 0.0,
+      "move": [
+       0,
+       0,
+       -1.4
+      ]
+     }
+    },
+    "stat": {
+     "title": "THE LINE IS TOO LONG · COMMENT TO VOTE",
+     "rows": [
+      [
+       "A",
+       "SECOND DOOR"
+      ],
+      [
+       "B",
+       "RAISE THE PRICE"
+      ],
+      [
+       "C",
+       "LET THEM WAIT"
+      ]
+     ]
+    }
+   }
+  ],
+  "day": 19,
+  "id": "club19",
+  "hook": true,
+  "series": "CLUB DADDYVERSE · NIGHT 19",
+  "badge": "NIGHT 19",
+  "brand": "DADDYVERSE",
+  "next": "Night 20: the line",
+  "next_label": "TOMORROW · NIGHT",
+  "followLabel": "FOLLOW = YOU'RE IN",
+  "punch": {
+   "word": "FIX IT, VINNIE",
+   "match": "you"
+  },
+  "music": "club/deep.wav",
+  "followers": 123,
+  "cash": 13000,
+  "money": {
+   "label": "CLUB CASH",
+   "values": [
+    10800,
+    10800,
+    10800,
+    13000
+   ]
+  },
+  "hashtags": [
+   "#club",
+   "#nightclub",
+   "#followers",
+   "#series",
+   "#fyp"
+  ]
  }
 ]

@@ -723,12 +723,12 @@ const ClubFx: React.FC<{ t: number; fx: string[]; beat: number; pulse: number; b
           })}
         </group>
       ))}
-      {has("foam") && parts.map(([a, b, c, d, e], i) => {
+      {has("foam") && [...parts, ...parts.map(([a, b, c, d, e]) => [d, 1 - b, e, a, c])].map(([a, b, c, d, e], i) => {
         // Schaumparty: hüfthoher Schaumteppich über der Tanzfläche, dazu Flocken aus der Kanone an der Decke
         const fall = i % 3 === 0;
         const x = -5.2 + b * 10.4, z = -7.6 + d * 9.4;
-        const y = fall ? 4.6 - ((t * (0.7 + c) + a * 5) % 4.2) : 0.15 + c * 0.95 + Math.sin(t * 1.4 + i) * 0.08;
-        const r = fall ? 0.07 + e * 0.07 : 0.3 + e * 0.38;
+        const y = fall ? 4.6 - ((t * (0.7 + c) + a * 5) % 4.2) : 0.1 + c * 0.75 + Math.sin(t * 1.4 + i) * 0.06;
+        const r = fall ? 0.06 + e * 0.06 : 0.17 + e * 0.2;
         return (
           <mesh key={`fo${i}`} position={[x + (fall ? Math.sin(t + i) * 0.3 : 0), y, z]}>
             <sphereGeometry args={[r, 10, 8]} />
