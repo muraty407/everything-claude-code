@@ -741,5 +741,217 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "pumpengriff",
+  "title": "Dieser Arzt lässt einen Pumpengriff abschrauben – und genau deshalb hört das Sterben auf",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "LONDON 1854",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DER",
+   "bottom": "PUMPENGRIFF",
+   "tag": "LONDON 1854",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Dieser Arzt lässt einen Pumpengriff abschrauben. Und genau deshalb hört das Sterben auf. Wahre Geschichte von 1854. 💧",
+  "tags": [
+   "geschichte",
+   "medizin",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Arzt lässt einen Pumpengriff abschrauben. Und genau deshalb hört das Sterben auf.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pump-handle"
+    }
+   },
+   {
+    "text": "London, vor gut hundertsiebzig Jahren. In einem einzigen Viertel sterben in wenigen Tagen Hunderte an Cholera.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "soho",
+     "label": "LONDON · 1854"
+    }
+   },
+   {
+    "text": "Alle sind sicher: Es liegt an der schlechten Luft.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "miasma"
+    }
+   },
+   {
+    "text": "Der Arzt John Snow glaubt das nicht. Er zeichnet jeden Toten in eine Karte ein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "map"
+    }
+   },
+   {
+    "text": "Fast alle Striche liegen um eine einzige Wasserpumpe.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "map-pump"
+    }
+   },
+   {
+    "text": "Nur die Arbeiter der Brauerei nebenan bleiben gesund. Sie trinken Bier. Kein Wasser.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "brewery"
+    }
+   },
+   {
+    "text": "Snow lässt den Griff der Pumpe entfernen. Kurz darauf ist die Seuche vorbei.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pump-off"
+    }
+   },
+   {
+    "text": "Alle schauten in die Luft. Einer schaute auf die Zahlen. Luft oder Wasser: Was hättest du geglaubt?",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "snow-end"
+    }
+   }
+  ],
+  "day": 8,
+  "id": "fb08-pumpengriff",
+  "date": "2026-12-02",
+  "weekday": "Mi",
+  "post_time": "12:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 104,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#medizin",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Arzt lässt einen Pumpengriff abschrauben. Und genau deshalb hört das Sterben auf. Wahre Geschichte von 1854. 💧\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #medizin #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Arzt lässt einen Pumpengriff abschrauben – und genau deshalb hört das Sterben auf #shorts",
+  "yt_description": "Dieser Arzt lässt einen Pumpengriff abschrauben. Und genau deshalb… #geschichte #medizin #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "achtzehn-tage",
+  "title": "Dieses Herz schlägt in einem fremden Körper – nur achtzehn Tage. Genau deshalb leben heute Tausende",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "KAPSTADT 1967",
+   "tick": null
+  },
+  "thumb": {
+   "top": "ACHTZEHN",
+   "bottom": "TAGE",
+   "tag": "KAPSTADT 1967",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "room:dark"
+  },
+  "caption": "Dieses Herz schlägt in einem fremden Körper. Nur achtzehn Tage. Und genau deshalb leben heute Tausende. ❤️",
+  "tags": [
+   "geschichte",
+   "medizin",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieses Herz schlägt in einem fremden Körper. Nur achtzehn Tage. Und genau deshalb leben heute Tausende.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "heart-beat"
+    }
+   },
+   {
+    "text": "Kapstadt, im Dezember 1967. Louis Washkansky liegt im Krankenhaus. Sein Herz gibt auf.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "patient",
+     "label": "KAPSTADT · 1967"
+    }
+   },
+   {
+    "text": "Noch nie hat ein Mensch mit dem Herzen eines anderen gelebt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "never"
+    }
+   },
+   {
+    "text": "Dann stirbt eine junge Frau nach einem Unfall. Ihr Vater erlaubt, ihr Herz zu spenden.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "donor"
+    }
+   },
+   {
+    "text": "In der Nacht setzt der Chirurg Christiaan Barnard das fremde Herz ein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "surgery"
+    }
+   },
+   {
+    "text": "Am Morgen schlägt es. Die ganze Welt staunt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "new-beat"
+    }
+   },
+   {
+    "text": "Washkansky lebt nur achtzehn Tage. Viele nennen es einen Fehlschlag.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "eighteen"
+    }
+   },
+   {
+    "text": "Heute bekommen jedes Jahr Tausende ein neues Herz. Hättest du es gewagt? Ja oder nein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hearts"
+    }
+   }
+  ],
+  "day": 9,
+  "id": "fb09-achtzehn-tage",
+  "date": "2026-12-02",
+  "weekday": "Mi",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 100,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#medizin",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieses Herz schlägt in einem fremden Körper. Nur achtzehn Tage. Und genau deshalb leben heute Tausende. ❤️\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #medizin #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieses Herz schlägt in einem fremden Körper – nur achtzehn Tage. Genau deshalb leben heute… #shorts",
+  "yt_description": "Dieses Herz schlägt in einem fremden Körper. Nur achtzehn Tage. Und… #geschichte #medizin #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

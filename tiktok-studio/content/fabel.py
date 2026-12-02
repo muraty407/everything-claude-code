@@ -147,6 +147,42 @@ FABELN = [
            F("Das große Feuer findet bei ihm nichts mehr zu brennen. Es zieht einfach vorbei.", "around"),
            F("Manchmal rettet dich das, wovor alle weglaufen. Wärst du stehen geblieben? Ja oder nein.", "after"),
        ])),
+    # Quellen: https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5334a1.htm · https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/
+    # · https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_c.html (Brauerei: 70 Arbeiter, keiner gestorben; Griff am 8.9.1854 entfernt)
+    ("2026-12-02", "12:00",
+     V("pumpengriff", "Dieser Arzt lässt einen Pumpengriff abschrauben – und genau deshalb hört das Sterben auf", "#ffd98a",
+       ("LONDON 1854", None),
+       ("DER", "PUMPENGRIFF", "LONDON 1854", "WAHRE GESCHICHTE", "city:night"),
+       "Dieser Arzt lässt einen Pumpengriff abschrauben. Und genau deshalb hört das Sterben auf. Wahre Geschichte von 1854. 💧",
+       ["geschichte", "medizin", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Arzt lässt einen Pumpengriff abschrauben. Und genau deshalb hört das Sterben auf.", "pump-handle"),
+           F("London, vor gut hundertsiebzig Jahren. In einem einzigen Viertel sterben in wenigen Tagen Hunderte an Cholera.", "soho", "LONDON · 1854"),
+           F("Alle sind sicher: Es liegt an der schlechten Luft.", "miasma"),
+           F("Der Arzt John Snow glaubt das nicht. Er zeichnet jeden Toten in eine Karte ein.", "map"),
+           F("Fast alle Striche liegen um eine einzige Wasserpumpe.", "map-pump"),
+           F("Nur die Arbeiter der Brauerei nebenan bleiben gesund. Sie trinken Bier. Kein Wasser.", "brewery"),
+           F("Snow lässt den Griff der Pumpe entfernen. Kurz darauf ist die Seuche vorbei.", "pump-off"),
+           F("Alle schauten in die Luft. Einer schaute auf die Zahlen. Luft oder Wasser: Was hättest du geglaubt?", "snow-end"),
+       ])),
+    # Quellen: https://www.history.com/this-day-in-history/december-3/first-human-heart-transplant · https://pmc.ncbi.nlm.nih.gov/articles/PMC6062759
+    # · https://en.wikipedia.org/wiki/Denise_Darvall (3.12.1967, Groote Schuur, Kapstadt; 18 Tage; Vater gab die Erlaubnis)
+    ("2026-12-02", "20:00",
+     V("achtzehn-tage", "Dieses Herz schlägt in einem fremden Körper – nur achtzehn Tage. Genau deshalb leben heute Tausende", "#ffd98a",
+       ("KAPSTADT 1967", None),
+       ("ACHTZEHN", "TAGE", "KAPSTADT 1967", "WAHRE GESCHICHTE", "room:dark"),
+       "Dieses Herz schlägt in einem fremden Körper. Nur achtzehn Tage. Und genau deshalb leben heute Tausende. ❤️",
+       ["geschichte", "medizin", "wahregeschichte", "wissen"],
+       [
+           F("Dieses Herz schlägt in einem fremden Körper. Nur achtzehn Tage. Und genau deshalb leben heute Tausende.", "heart-beat"),
+           F("Kapstadt, im Dezember 1967. Louis Washkansky liegt im Krankenhaus. Sein Herz gibt auf.", "patient", "KAPSTADT · 1967"),
+           F("Noch nie hat ein Mensch mit dem Herzen eines anderen gelebt.", "never"),
+           F("Dann stirbt eine junge Frau nach einem Unfall. Ihr Vater erlaubt, ihr Herz zu spenden.", "donor"),
+           F("In der Nacht setzt der Chirurg Christiaan Barnard das fremde Herz ein.", "surgery"),
+           F("Am Morgen schlägt es. Die ganze Welt staunt.", "new-beat"),
+           F("Washkansky lebt nur achtzehn Tage. Viele nennen es einen Fehlschlag.", "eighteen"),
+           F("Heute bekommen jedes Jahr Tausende ein neues Herz. Hättest du es gewagt? Ja oder nein.", "hearts"),
+       ])),
 ]
 
 

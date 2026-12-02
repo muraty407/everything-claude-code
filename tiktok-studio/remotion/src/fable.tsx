@@ -437,6 +437,48 @@ const Lying: React.FC<{ x: number }> = ({ x }) => (
   </g>
 );
 
+// ---------- Bausteine für „Der Pumpengriff“ (John Snow, 1854) und „Achtzehn Tage“ (erstes Spenderherz, 1967) ----------
+const Pump: React.FC<{ x: number; y: number; s?: number; t: number; handle?: boolean; pump?: boolean; fall?: number }> = ({ x, y, s = 1, t, handle = true, pump, fall = 0 }) => {
+  const a = pump ? Math.sin(t * 4) * 22 : 0;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={8} rx={170} ry={22} fill="#000" opacity={0.3} />
+      <rect x={-90} y={-30} width={180} height={34} rx={8} fill="#4a4f5a" />
+      <rect x={-46} y={-470} width={92} height={450} rx={16} fill="#2f3440" /><rect x={-58} y={-500} width={116} height={44} rx={14} fill="#3a404e" />
+      <path d="M-46 -330 L-150 -330 Q-176 -330 -176 -300 L-176 -276 L-140 -276 L-140 -296 L-46 -296 Z" fill="#3a404e" />
+      {pump && handle && [0, 1, 2].map((i) => { const ph = (t * 1.6 + i / 3) % 1; return <ellipse key={i} cx={-158} cy={-260 + ph * 240} rx={9} ry={15} fill="#7fb6e6" opacity={1 - ph} />; })}
+      {handle && <g transform={`translate(0 ${fall * 520}) rotate(${a + fall * 70} 46 -420)`}><rect x={40} y={-436} width={250} height={30} rx={14} fill="#7a4a2a" /><circle cx={46} cy={-420} r={18} fill="#5a3a22" /></g>}
+      {!handle && <circle cx={46} cy={-420} r={14} fill="#1a1d24" />}
+    </g>
+  );
+};
+const MAPPTS: [number, number][] = [[-60, -40], [40, -70], [90, 30], [-110, 50], [10, 90], [-30, -120], [130, -60], [-150, -30], [70, 130], [-80, 140], [160, 70], [-10, -10], [50, 10], [-200, 90], [210, -10], [-40, 200], [120, -150], [-170, -140], [300, 220], [-330, -260], [340, -280], [-300, 300]];
+const SnowMap: React.FC<{ t: number; n: number; ring?: number }> = ({ t, n, ring = 0 }) => (
+  <g>
+    <rect width={W} height={H} fill="#d9cfb4" />
+    <g transform="translate(540 1340)">
+      {[-420, -210, 0, 210, 420].map((v, i) => <g key={i}><rect x={v - 16} y={-640} width={32} height={1280} fill="#f3ecd8" transform={`rotate(${i % 2 ? 4 : -3})`} /><rect x={-640} y={v - 16} width={1280} height={32} fill="#f3ecd8" transform={`rotate(${i % 2 ? -3 : 2})`} /></g>)}
+      {MAPPTS.slice(0, n).map(([mx, my], i) => <rect key={i} x={mx - 14} y={my - 5} width={28} height={10} fill="#1a1a1a" />)}
+      <circle cx={0} cy={0} r={22} fill="#2a6fb0" stroke="#fff" strokeWidth={6} />
+      {ring > 0 && <circle cx={0} cy={0} r={lerp(600, 260, ring)} fill="none" stroke="#e23b2e" strokeWidth={12} opacity={ring} />}
+    </g>
+  </g>
+);
+const HEART = "M0 60 C-120 -30 -170 -120 -90 -170 C-40 -200 0 -160 0 -130 C0 -160 40 -200 90 -170 C170 -120 120 -30 0 60 Z";
+const Heart: React.FC<{ x: number; y: number; s?: number; t: number; bps?: number; c?: string; still?: boolean }> = ({ x, y, s = 1, t, bps = 1.2, c = "#e23b4e", still }) => {
+  const ph = (t * bps) % 1, b = still ? 1 : 1 + 0.16 * Math.max(0, 1 - ph * 5) + 0.08 * Math.max(0, 1 - Math.abs(ph - 0.3) * 8);
+  return <g transform={`translate(${x} ${y}) scale(${s * b})`}><path d={HEART} fill={c} /><path d="M-70 -120 Q-100 -100 -92 -60" stroke="#fff" strokeWidth={12} strokeLinecap="round" fill="none" opacity={0.5} /></g>;
+};
+const Ecg: React.FC<{ y: number; t: number; amp?: number; c?: string; bps?: number }> = ({ y, t, amp = 1, c = "#4ee08a", bps = 1.2 }) => {
+  const pts: string[] = [];
+  for (let px = 0; px <= W; px += 12) {
+    const ph = ((px / 360 - t * bps) % 1 + 1) % 1;
+    const v = ph < 0.08 ? -30 * Math.sin((ph / 0.08) * Math.PI) : ph < 0.12 ? 40 : ph < 0.16 ? -210 : ph < 0.2 ? 90 : ph < 0.34 ? -40 * Math.sin(((ph - 0.2) / 0.14) * Math.PI) : 0;
+    pts.push(`${px},${y + v * amp}`);
+  }
+  return <polyline points={pts.join(" ")} fill="none" stroke={c} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />;
+};
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -1087,6 +1129,164 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           {[0, 1, 2].map((i) => <ellipse key={i} cx={200 + i * 340} cy={1380 - ((t * 40 + i * 70) % 300)} rx={50} ry={34} fill="#55504c" opacity={0.4} />)}
           <Man x={560} y={1512} s={lerp(0.9, 1.0, k)} t={t} coat="#a8842a" cap />
         </Hill>
+      );
+      break;
+    case "pump-handle": // Hook: die Pumpe läuft – dann fällt der Griff ab
+      body = (
+        <g>
+          <Night t={t} moon={[820, 380]} />
+          <City y={1180} t={t} dim={0.6} />
+          <Ground y={1560} />
+          <Pump x={560} y={1640} s={1.5} t={t} pump={k < 0.5} fall={ease((k - 0.5) / 0.25)} />
+        </g>
+      );
+      break;
+    case "soho": // London 1854: die Fenster gehen aus
+      body = (
+        <g>
+          <Night t={t} moon={[800, 360]} />
+          <City y={1240} t={t} dim={lerp(1, 0.15, k)} />
+          <Ground y={1620} />
+          {[0, 1, 2, 3, 4].map((i) => <g key={i} opacity={clamp((t - 1.5 - i * 0.6) / 0.4)} stroke="#cfd6e6" strokeWidth={10} strokeLinecap="round"><line x1={170 + i * 185} y1={1700} x2={170 + i * 185} y2={1800} /><line x1={140 + i * 185} y1={1730} x2={200 + i * 185} y2={1730} /></g>)}
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={540} />}
+        </g>
+      );
+      break;
+    case "miasma": // alle glauben an die schlechte Luft
+      body = (
+        <g>
+          <Night t={t} moon={[800, 360]} />
+          <City y={1240} t={t} dim={0.5} />
+          <Ground y={1620} />
+          {Array.from({ length: 9 }, (_, i) => <ellipse key={i} cx={((i * 190 + t * 70) % 1500) - 200} cy={1080 + (i % 4) * 130 + Math.sin(t + i) * 20} rx={230} ry={70} fill="#7fae4a" opacity={0.32} />)}
+          {[300, 560, 800].map((x, i) => <Man key={x} x={x} y={1800} s={0.62} t={t + i} coat={["#4a4f5a", "#5a3a2a", "#3a4a3a"][i]} arm={150} />)}
+        </g>
+      );
+      break;
+    case "map": // jeder Tote ein Strich auf der Karte
+      body = <SnowMap t={t} n={Math.floor(clamp((t - 0.6) / Math.max(2.5, dur - 1)) * MAPPTS.length)} />;
+      break;
+    case "map-pump": // fast alle Striche liegen um eine Pumpe
+      body = <g transform={`translate(540 1340) scale(${lerp(1, 1.35, ease(k))}) translate(-540 -1340)`}><SnowMap t={t} n={MAPPTS.length} ring={easeOut((t - 0.5) / 0.8)} /></g>;
+      break;
+    case "brewery": // die Brauerei nebenan: Bier statt Wasser
+      body = (
+        <g>
+          <Night t={t} moon={[840, 340]} warm />
+          <rect x={150} y={980} width={780} height={640} fill="#5a3a2a" /><path d="M110 980 L540 800 L970 980 Z" fill="#3a2418" />
+          <rect x={440} y={1280} width={200} height={340} rx={16} fill="#2a1a10" />
+          {[230, 740].map((x) => <rect key={x} x={x} y={1090} width={130} height={150} rx={10} fill="#ffcf7a" />)}
+          <Ground y={1620} />
+          {[250, 830].map((x, i) => <g key={x}><Man x={x} y={1820} s={0.7} t={t + i} coat={i ? "#6a5a3a" : "#4a5a6a"} arm={95 + Math.sin(t * 2 + i) * 14} flip={i === 1} /><g transform={`translate(${x + (i ? -110 : 110)} ${1560 + Math.sin(t * 2 + i) * 14})`}><rect x={-26} y={-40} width={52} height={74} rx={8} fill="#e0a83a" /><rect x={-28} y={-54} width={56} height={20} rx={10} fill="#fff" /></g></g>)}
+          {[470, 610].map((x) => <g key={x}><ellipse cx={x} cy={1790} rx={60} ry={80} fill="#7a4a2a" /><rect x={x - 62} y={1764} width={124} height={10} fill="#3a2418" /><rect x={x - 62} y={1810} width={124} height={10} fill="#3a2418" /></g>)}
+        </g>
+      );
+      break;
+    case "pump-off": // Griff ab – die Krankheit verschwindet
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <g opacity={0.5}><City y={1180} t={t} dim={0.2} /></g>
+          <rect x={0} y={1560} width={W} height={H} fill="#55606e" />
+          <Pump x={540} y={1640} s={1.4} t={t} handle={false} />
+          {[0, 1, 2].map((i) => <Walker key={i} x={((t * 130 + i * 480) % 1500) - 200} y={1840} s={0.6} t={t + i} skin={LIGHT} coat={["#4a5a7a", "#7a4a3a", "#5a6a4a"][i]} hat={i === 1} />)}
+        </g>
+      );
+      break;
+    case "snow-end": // einer schaute auf die Zahlen
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#22344a" /><rect x={0} y={1640} width={W} height={H} fill="#1a2838" />
+          <g transform="translate(700 1250) scale(0.42) translate(-540 -1340)"><SnowMap t={t} n={18} ring={1} /></g>
+          <rect x={470} y={690} width={460} height={810} fill="none" stroke="#5a4030" strokeWidth={24} />
+          <Man x={280} y={1800} s={1.0} t={t} coat="#2f3440" glasses arm={70} />
+        </g>
+      );
+      break;
+    case "heart-beat": // Hook: ein Herz schlägt
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#0e141d" />
+          <Heart x={540} y={1380} s={2.2} t={t} />
+          <Ecg y={1760} t={t} />
+        </g>
+      );
+      break;
+    case "patient": // 1967: sein Herz gibt auf
+      body = (
+        <g>
+          <Ward />
+          <Bed x={540} y={1560} s={1.7} />
+          <Heart x={640} y={1180} s={0.5} t={t} bps={0.7} c="#8a4a55" />
+          <Ecg y={1000} t={t} amp={lerp(0.6, 0.2, k)} c="#e0b44e" bps={0.7} />
+          {fab.label && <Label text={fab.label} t={t - 0.2} y={540} />}
+        </g>
+      );
+      break;
+    case "never": // noch nie: zwei Menschen, ein Herz dazwischen
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#141a23" />
+          <Man x={230} y={1800} s={0.9} t={t} coat="#4a5a6a" /><Man x={850} y={1800} s={0.9} t={t + 1} coat="#6a5a4a" flip />
+          <Heart x={lerp(300, 780, (Math.sin(t * 1.4) + 1) / 2)} y={1300} s={0.6} t={t} />
+          <text x={540} y={1120} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={220} fill="#ffd98a" opacity={clamp((t - 1.2) / 0.3)}>?</text>
+        </g>
+      );
+      break;
+    case "donor": // der Vater erlaubt es
+      body = (
+        <g>
+          <Ward />
+          <Bed x={300} y={1560} s={1.2} dead={0.6} />
+          <Man x={760} y={1800} s={1.0} t={t} coat="#3a3f4a" arm={clamp((t - 1.8) / 0.5) * 60} flip />
+          <g opacity={clamp((t - 1.6) / 0.4)}><circle cx={lerp(330, 560, ease((t - 1.8) / 1.6))} cy={1300} r={130} fill="#ffcf7a" opacity={0.18} /><Heart x={lerp(330, 560, ease((t - 1.8) / 1.6))} y={1330} s={0.55} t={t} still /></g>
+        </g>
+      );
+      break;
+    case "surgery": // die Operation in der Nacht
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#12202a" />
+          <path d="M380 0 L700 0 L960 1560 L120 1560 Z" fill="#dff4ff" opacity={0.1} /><rect x={420} y={0} width={240} height={70} rx={20} fill="#cfe6f2" />
+          <rect x={220} y={1500} width={640} height={50} rx={14} fill="#8a9aa6" /><rect x={500} y={1550} width={80} height={220} fill="#6a7a86" />
+          <rect x={300} y={1440} width={480} height={64} rx={24} fill="#9fd0c0" />
+          {[200, 540, 880].map((x, i) => <Man key={x} x={x} y={i === 1 ? 1420 : 1800} s={i === 1 ? 0.6 : 0.85} t={t + i} coat="#3f8a78" cap arm={i === 1 ? 0 : 70 + Math.sin(t * 5 + i) * 10} flip={i === 2} />)}
+          <g transform="translate(880 520)"><circle r={90} fill="#f4f1ea" stroke="#2a2d38" strokeWidth={10} /><line x1={0} y1={0} x2={0} y2={-62} stroke="#111" strokeWidth={8} strokeLinecap="round" transform={`rotate(${t * 220})`} /><line x1={0} y1={0} x2={0} y2={-40} stroke="#111" strokeWidth={10} strokeLinecap="round" transform={`rotate(${t * 18 + 30})`} /></g>
+        </g>
+      );
+      break;
+    case "new-beat": // am Morgen schlägt das neue Herz
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk />
+          <circle cx={540} cy={1040} r={lerp(120, 200, k)} fill="#ffb347" opacity={0.85} />
+          <rect x={0} y={1500} width={W} height={H} fill="#141a23" />
+          <Bed x={540} y={1640} s={1.6} />
+          <Heart x={600} y={1300} s={0.7} t={t} />
+          <Ecg y={1840} t={t} />
+        </g>
+      );
+      break;
+    case "eighteen": { // nur achtzehn Tage
+      const n = Math.min(18, 1 + Math.floor(clamp(t / Math.max(2, dur * 0.6)) * 17));
+      const end = clamp((k - 0.7) / 0.2);
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#0e141d" />
+          <text x={540} y={560} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={280} fill="#fff">{n}</text>
+          <text x={540} y={650} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={60} letterSpacing={8} fill="#ffd98a">TAGE</text>
+          <Heart x={540} y={1340} s={1.5} t={t} still={end >= 1} c={end >= 1 ? "#5a3a42" : "#e23b4e"} />
+          <Ecg y={1760} t={t} amp={1 - end} c={end >= 1 ? "#8a8f9a" : "#4ee08a"} />
+        </g>
+      );
+      break;
+    }
+    case "hearts": // heute: Tausende
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#141a23" />
+          {Array.from({ length: 30 }, (_, i) => <g key={i} opacity={clamp((t - i * 0.07) / 0.2)}><Heart x={130 + (i % 5) * 205} y={1060 + Math.floor(i / 5) * 150} s={0.36} t={t + i * 0.13} /></g>)}
+        </g>
       );
       break;
     default: { // "moral": eine Ratte als Silhouette vor dem Mond, die Stadt klein darunter
