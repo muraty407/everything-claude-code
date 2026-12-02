@@ -5396,5 +5396,234 @@
    "#series",
    "#fyp"
   ]
+ },
+ {
+  "slug": "club-night-20",
+  "title": "Club Daddyverse – Night 20",
+  "accent": "#d4af37",
+  "hud": {
+   "label": "TONIGHT",
+   "tick": null
+  },
+  "thumb": {
+   "top": "CLUB",
+   "bottom": "DADDYVERSE",
+   "tag": "NIGHT 20",
+   "kicker": "1 FOLLOWER = 1 GUEST",
+   "scene": "city:night"
+  },
+  "caption": "You wanted a second door. I don't have one. So I made one. Night 20 🪩",
+  "tags": [
+   "club",
+   "followers",
+   "nightclub",
+   "series"
+  ],
+  "segments": [
+   {
+    "text": "You told me to open a second door. I don't have a second door. So I made one.",
+    "scene": "3d",
+    "clock": "NIGHT 20",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "clubdoor",
+     "queue": 14,
+     "bouncers": 2,
+     "sign": "DADDYVERSE",
+     "cam": {
+      "pos": [
+       0.2,
+       1.7,
+       5.6
+      ],
+      "yaw": [
+       0.0,
+       0.0
+      ],
+      "pitch": 0.0,
+      "move": [
+       0,
+       0,
+       -1.4
+      ]
+     }
+    },
+    "ctx": "CLUB DADDYVERSE · 1 FOLLOWER = 1 GUEST",
+    "fx": [
+     "shake"
+    ]
+   },
+   {
+    "text": "Night 20. 124 guests. You voted three to one: Second door. I used a sledgehammer.",
+    "scene": "3d",
+    "clock": "YOUR VOTE",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 124,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       0,
+       2.9,
+       0
+      ],
+      "yaw": [
+       0,
+       0
+      ],
+      "pitch": -0.28,
+      "orbit": [
+       0,
+       -3.2,
+       6.2,
+       -0.5,
+       0.5
+      ]
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fx3d": [
+      "sparks",
+      "confetti"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "card": {
+     "kicker": "SECOND DOOR 3 · LET THEM WAIT 1 · RAISE THE PRICE 0",
+     "title": "SECOND DOOR"
+    }
+   },
+   {
+    "text": "Two doors. Two lines. Double the money. Cash: 15,000. Twenty nights ago, this place was empty.",
+    "scene": "3d",
+    "clock": "20 NIGHTS",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "club",
+     "guests": 124,
+     "dj": true,
+     "bpm": 122,
+     "cam": {
+      "pos": [
+       5.2,
+       3.0,
+       3.6
+      ],
+      "yaw": [
+       0.62,
+       0.48
+      ],
+      "pitch": -0.32
+     },
+     "tower": true,
+     "fame": 100,
+     "laser": true,
+     "fx3d": [
+      "money"
+     ],
+     "kitchen": 2,
+     "lounge": true,
+     "loungeBar": true,
+     "stage": true,
+     "smoke": [
+      0.2,
+      0.2
+     ]
+    },
+    "big": {
+     "value": "+$2,000",
+     "sub": "TONIGHT",
+     "delay": 3.2
+    }
+   },
+   {
+    "text": "One problem. Two doors. One Vinnie. Who guards door two? You decide. A: A new bouncer. B: A robot. C: A guard dog.",
+    "scene": "3d",
+    "clock": "DOOR TWO",
+    "voice": "bouncer",
+    "s3d": {
+     "room": "clubdoor",
+     "queue": 12,
+     "bouncers": 1,
+     "sign": "DADDYVERSE",
+     "cam": {
+      "pos": [
+       0.2,
+       1.7,
+       5.6
+      ],
+      "yaw": [
+       -0.06,
+       0.06
+      ],
+      "pitch": 0.0,
+      "move": [
+       0,
+       0,
+       -1.4
+      ]
+     }
+    },
+    "stat": {
+     "title": "WHO GUARDS DOOR TWO · COMMENT TO VOTE",
+     "rows": [
+      [
+       "A",
+       "NEW BOUNCER"
+      ],
+      [
+       "B",
+       "A ROBOT"
+      ],
+      [
+       "C",
+       "A GUARD DOG"
+      ]
+     ]
+    }
+   }
+  ],
+  "day": 20,
+  "id": "club20",
+  "hook": true,
+  "series": "CLUB DADDYVERSE · NIGHT 20",
+  "badge": "NIGHT 20",
+  "brand": "DADDYVERSE",
+  "next": "Night 21: door two",
+  "next_label": "TOMORROW · NIGHT",
+  "followLabel": "FOLLOW = YOU'RE IN",
+  "punch": {
+   "word": "SO I MADE ONE",
+   "match": "you"
+  },
+  "music": "club/deep.wav",
+  "followers": 124,
+  "cash": 15000,
+  "money": {
+   "label": "CLUB CASH",
+   "values": [
+    13000,
+    13000,
+    15000,
+    15000
+   ]
+  },
+  "hashtags": [
+   "#club",
+   "#nightclub",
+   "#followers",
+   "#series",
+   "#fyp"
+  ]
  }
 ]
