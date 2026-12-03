@@ -953,5 +953,217 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "vier-minuten",
+  "title": "Dieser Mann läuft eine Meile unter vier Minuten – alle hielten das für unmöglich",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "OXFORD 1954",
+   "tick": null
+  },
+  "thumb": {
+   "top": "VIER",
+   "bottom": "MINUTEN",
+   "tag": "OXFORD 1954",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Alle hielten es für unmöglich. Und genau deshalb schaffte es keiner. Bis einer es einfach tat. Wahre Geschichte von 1954. 🏃",
+  "tags": [
+   "geschichte",
+   "motivation",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Mann läuft eine Meile in unter vier Minuten. Alle hielten das für unmöglich. Und genau deshalb schaffte es vorher keiner.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-hook"
+    }
+   },
+   {
+    "text": "England, im Mai 1954. Seit Jahren scheitern die besten Läufer der Welt an dieser Grenze.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-wall",
+     "label": "ENGLAND · 1954"
+    }
+   },
+   {
+    "text": "Viele glauben: Der Körper schafft das einfach nicht.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-body"
+    }
+   },
+   {
+    "text": "Roger Bannister ist Medizinstudent. Er trainiert nur in der Mittagspause.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-student"
+    }
+   },
+   {
+    "text": "Dann läuft er. Drei Minuten, neunundfünfzig Sekunden.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-run"
+    }
+   },
+   {
+    "text": "Die Grenze ist gefallen. Und jetzt passiert das Seltsame.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-break"
+    }
+   },
+   {
+    "text": "Nur sechsundvierzig Tage später läuft der Nächste noch schneller. Danach immer mehr.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-many"
+    }
+   },
+   {
+    "text": "Die Grenze war nie in den Beinen. Sie war im Kopf. Was hältst du für unmöglich? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "mile-head"
+    }
+   }
+  ],
+  "day": 10,
+  "id": "fb10-vier-minuten",
+  "date": "2026-12-03",
+  "weekday": "Do",
+  "post_time": "12:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 100,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#motivation",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Alle hielten es für unmöglich. Und genau deshalb schaffte es keiner. Bis einer es einfach tat. Wahre Geschichte von 1954. 🏃\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #motivation #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Mann läuft eine Meile unter vier Minuten – alle hielten das für unmöglich #shorts",
+  "yt_description": "Alle hielten es für unmöglich. Und genau deshalb schaffte es… #geschichte #motivation #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "bruecke-ohne-fluss",
+  "title": "Diese Brücke übersteht den Sturm – aber der Fluss ist weg",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "HONDURAS 1998",
+   "tick": null
+  },
+  "thumb": {
+   "top": "BRÜCKE",
+   "bottom": "OHNE FLUSS",
+   "tag": "HONDURAS 1998",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Diese Brücke übersteht den Sturm. Aber der Fluss ist weg. Und genau deshalb kennt sie heute die halbe Welt. 🌉",
+  "tags": [
+   "geschichte",
+   "veränderung",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Diese Brücke steht. Nur der Fluss ist weg. Und genau deshalb kennt sie heute die halbe Welt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-dry"
+    }
+   },
+   {
+    "text": "Honduras, Ende der Neunziger. Über den Fluss Choluteca wird eine neue Brücke gebaut. Stark und modern.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-build",
+     "label": "HONDURAS · 1998"
+    }
+   },
+   {
+    "text": "Kurz danach kommt Hurrikan Mitch. Tagelang fällt Regen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-storm"
+    }
+   },
+   {
+    "text": "Straßen und Häuser werden weggespült.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-flood"
+    }
+   },
+   {
+    "text": "Als das Wasser geht, steht die neue Brücke noch.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-stands"
+    }
+   },
+   {
+    "text": "Aber der Fluss hat sich ein neues Bett gegraben. Er fließt jetzt neben der Brücke.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-moves"
+    }
+   },
+   {
+    "text": "Sie führt über trockenes Land. Ohne Straße. Ohne Fluss.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-nowhere"
+    }
+   },
+   {
+    "text": "Sie war gebaut für gestern. Die Welt hat sich einfach bewegt. Was ändert sich gerade bei dir? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "br-end"
+    }
+   }
+  ],
+  "day": 11,
+  "id": "fb11-bruecke-ohne-fluss",
+  "date": "2026-12-03",
+  "weekday": "Do",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 98,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#veränderung",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Diese Brücke übersteht den Sturm. Aber der Fluss ist weg. Und genau deshalb kennt sie heute die halbe Welt. 🌉\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #veränderung #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Diese Brücke übersteht den Sturm – aber der Fluss ist weg #shorts",
+  "yt_description": "Diese Brücke übersteht den Sturm. Aber der Fluss ist weg. Und… #geschichte #veränderung #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

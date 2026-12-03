@@ -183,6 +183,42 @@ FABELN = [
            F("Washkansky lebt nur achtzehn Tage. Viele nennen es einen Fehlschlag.", "eighteen"),
            F("Heute bekommen jedes Jahr Tausende ein neues Herz. Hättest du es gewagt? Ja oder nein.", "hearts"),
        ])),
+    # Quellen: https://en.wikipedia.org/wiki/Four-minute_mile · https://www.history.com/articles/the-first-4-minute-mile-60-years-ago
+    # · https://worldathletics.org/heritage/plaque/news/roger-bannister-sub-four-minute-mile-70-years (6.5.1954 Oxford 3:59,4; Landy 21.6.1954 Turku, 46 Tage später)
+    ("2026-12-03", "12:00",
+     V("vier-minuten", "Dieser Mann läuft eine Meile unter vier Minuten – alle hielten das für unmöglich", "#ffd98a",
+       ("OXFORD 1954", None),
+       ("VIER", "MINUTEN", "OXFORD 1954", "WAHRE GESCHICHTE", "city:night"),
+       "Alle hielten es für unmöglich. Und genau deshalb schaffte es keiner. Bis einer es einfach tat. Wahre Geschichte von 1954. 🏃",
+       ["geschichte", "motivation", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Mann läuft eine Meile in unter vier Minuten. Alle hielten das für unmöglich. Und genau deshalb schaffte es vorher keiner.", "mile-hook"),
+           F("England, im Mai 1954. Seit Jahren scheitern die besten Läufer der Welt an dieser Grenze.", "mile-wall", "ENGLAND · 1954"),
+           F("Viele glauben: Der Körper schafft das einfach nicht.", "mile-body"),
+           F("Roger Bannister ist Medizinstudent. Er trainiert nur in der Mittagspause.", "mile-student"),
+           F("Dann läuft er. Drei Minuten, neunundfünfzig Sekunden.", "mile-run"),
+           F("Die Grenze ist gefallen. Und jetzt passiert das Seltsame.", "mile-break"),
+           F("Nur sechsundvierzig Tage später läuft der Nächste noch schneller. Danach immer mehr.", "mile-many"),
+           F("Die Grenze war nie in den Beinen. Sie war im Kopf. Was hältst du für unmöglich? Ein Wort.", "mile-head"),
+       ])),
+    # Quellen: https://en.wikipedia.org/wiki/Choluteca_Bridge · https://structurae.net/structures/20008020 · https://en.wikipedia.org/wiki/Choluteca_River
+    # (neue Brücke 1996–1998, Hurrikan Mitch Okt. 1998; Fluss grub neues Bett, Brücke stand über trockenem Grund; Details in Quellen uneinheitlich → vorsichtig formuliert)
+    ("2026-12-03", "20:00",
+     V("bruecke-ohne-fluss", "Diese Brücke übersteht den Sturm – aber der Fluss ist weg", "#ffd98a",
+       ("HONDURAS 1998", None),
+       ("BRÜCKE", "OHNE FLUSS", "HONDURAS 1998", "WAHRE GESCHICHTE", "city:night"),
+       "Diese Brücke übersteht den Sturm. Aber der Fluss ist weg. Und genau deshalb kennt sie heute die halbe Welt. 🌉",
+       ["geschichte", "veränderung", "wahregeschichte", "wissen"],
+       [
+           F("Diese Brücke steht. Nur der Fluss ist weg. Und genau deshalb kennt sie heute die halbe Welt.", "br-dry"),
+           F("Honduras, Ende der Neunziger. Über den Fluss Choluteca wird eine neue Brücke gebaut. Stark und modern.", "br-build", "HONDURAS · 1998"),
+           F("Kurz danach kommt Hurrikan Mitch. Tagelang fällt Regen.", "br-storm"),
+           F("Straßen und Häuser werden weggespült.", "br-flood"),
+           F("Als das Wasser geht, steht die neue Brücke noch.", "br-stands"),
+           F("Aber der Fluss hat sich ein neues Bett gegraben. Er fließt jetzt neben der Brücke.", "br-moves"),
+           F("Sie führt über trockenes Land. Ohne Straße. Ohne Fluss.", "br-nowhere"),
+           F("Sie war gebaut für gestern. Die Welt hat sich einfach bewegt. Was ändert sich gerade bei dir? Ein Wort.", "br-end"),
+       ])),
 ]
 
 

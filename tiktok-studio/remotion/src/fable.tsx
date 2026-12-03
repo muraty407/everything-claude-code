@@ -479,6 +479,77 @@ const Ecg: React.FC<{ y: number; t: number; amp?: number; c?: string; bps?: numb
   return <polyline points={pts.join(" ")} fill="none" stroke={c} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />;
 };
 
+// ---------- Bausteine für „Vier Minuten“ (Roger Bannister, 1954) ----------
+const Runner: React.FC<{ x: number; y: number; s?: number; t: number; shirt?: string; skin?: string; flip?: boolean; sp?: number }> = ({ x, y, s = 1, t, shirt = "#f4f1ea", skin = LIGHT, flip, sp = 11 }) => {
+  const a = Math.sin(t * sp) * 48, b = -a;
+  return (
+    <g transform={`translate(${x} ${y - Math.abs(Math.cos(t * sp)) * 16}) scale(${flip ? -s : s} ${s}) rotate(9 0 -200)`}>
+      <ellipse cx={0} cy={10} rx={80} ry={10} fill="#000" opacity={0.25} />
+      <g transform={`rotate(${a} 0 -180)`}><rect x={-18} y={-180} width={36} height={100} rx={16} fill={skin} /><g transform={`rotate(${Math.max(0, a) * 0.9 + 12} 0 -84)`}><rect x={-15} y={-90} width={30} height={92} rx={14} fill={skin} /><rect x={-16} y={-8} width={50} height={18} rx={9} fill="#1c1917" /></g></g>
+      <g transform={`rotate(${b} 0 -180)`}><rect x={-18} y={-180} width={36} height={100} rx={16} fill={skin} /><g transform={`rotate(${Math.max(0, b) * 0.9 + 12} 0 -84)`}><rect x={-15} y={-90} width={30} height={92} rx={14} fill={skin} /><rect x={-16} y={-8} width={50} height={18} rx={9} fill="#1c1917" /></g></g>
+      <rect x={-46} y={-230} width={92} height={70} rx={20} fill="#22252e" />
+      <rect x={-48} y={-400} width={96} height={190} rx={30} fill={shirt} />
+      <g transform={`rotate(${b * 0.9} 0 -380)`}><rect x={-14} y={-384} width={28} height={84} rx={13} fill={skin} /><g transform="rotate(-70 0 -304)"><rect x={-13} y={-308} width={26} height={80} rx={12} fill={skin} /></g></g>
+      <circle cx={8} cy={-452} r={52} fill={skin} />
+      <path d="M-44 -468 Q0 -530 56 -470 Q10 -494 -44 -468 Z" fill="#3a3028" />
+      <circle cx={30} cy={-452} r={5} fill="#111" />
+    </g>
+  );
+};
+const Track: React.FC<{ t: number; speed?: number; y?: number }> = ({ t, speed = 0, y = 1500 }) => (
+  <g>
+    <rect x={0} y={y - 60} width={W} height={70} fill="#3f7a4a" />
+    <rect x={0} y={y} width={W} height={H} fill="#b5523a" />
+    {[0, 1, 2].map((i) => <rect key={i} x={0} y={y + 70 + i * 130} width={W} height={8} fill="#f4f1ea" opacity={0.8} />)}
+    {Array.from({ length: 7 }, (_, i) => <rect key={i} x={(((i * 220 - t * speed) % 1540) + 1540) % 1540 - 220} y={y + 20} width={10} height={36} fill="#f4f1ea" opacity={0.7} />)}
+  </g>
+);
+const fmtMile = (sec: number) => `${Math.floor(sec / 60)}:${(sec % 60).toFixed(1).padStart(4, "0").replace(".", ",")}`;
+const BigClock: React.FC<{ text: string; sub?: string; c?: string }> = ({ text, sub, c = "#fff" }) => (
+  <g>
+    <text x={540} y={560} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={230} fill={c}>{text}</text>
+    {sub && <text x={540} y={650} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={56} letterSpacing={8} fill="#ffd98a">{sub}</text>}
+  </g>
+);
+const MileWall: React.FC<{ x: number; y: number; o?: number; brk?: number }> = ({ x, y, o = 1, brk = 0 }) => (
+  <g opacity={o}>
+    {Array.from({ length: 6 }, (_, i) => (
+      <g key={i} transform={`translate(${x + brk * (60 + i * 50) * (i % 2 ? 1 : 0.5)} ${y - 560 + i * 94 + brk * brk * (300 + i * 60)}) rotate(${brk * (i % 2 ? 50 : -40) * (i + 1) * 0.4})`}>
+        <rect x={-45} y={0} width={90} height={90} fill="#d9dde8" stroke="#8a90a0" strokeWidth={5} />
+      </g>
+    ))}
+    {brk < 0.05 && <text x={x} y={y - 610} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={110} fill="#ffd98a">4:00</text>}
+  </g>
+);
+
+// ---------- Bausteine für „Die Brücke ohne Fluss“ (Choluteca, 1998) ----------
+const River: React.FC<{ cx: number; t: number; w?: number; c?: string; top?: number }> = ({ cx, t, w = 1, c = "#3f8fc4", top = 1180 }) => (
+  <g>
+    <path d={`M${cx - 50 * w} ${top} L${cx + 50 * w} ${top} L${cx + 330 * w} ${H} L${cx - 330 * w} ${H} Z`} fill={c} />
+    {Array.from({ length: 7 }, (_, i) => { const p = ((i / 7 + t * 0.25) % 1); const yy = top + p * p * (H - top); const ww = (50 + 280 * p * p) * w * 0.6; return <path key={i} d={`M${cx - ww} ${yy} q${ww / 2} -14 ${ww} 0 q${ww / 2} 14 ${ww} 0`} stroke="#fff" strokeWidth={5} fill="none" opacity={0.35} transform={`translate(${-ww / 2} 0)`} />; })}
+  </g>
+);
+const Land: React.FC<{ c?: string; top?: number }> = ({ c = "#7a8a4a", top = 1180 }) => (
+  <g><rect x={0} y={top} width={W} height={H} fill={c} /><path d={`M0 ${top} Q270 ${top - 90} 540 ${top} T${W} ${top} L${W} ${top + 10} L0 ${top + 10} Z`} fill="#5a6a3a" /></g>
+);
+const Bridge: React.FC<{ x: number; y: number; w?: number; build?: number; c?: string; glow?: number }> = ({ x, y, w = 640, build = 1, c = "#e8eaf0", glow = 0 }) => (
+  <g>
+    {glow > 0 && <rect x={x - 30} y={y - 200} width={w + 60} height={260} rx={40} fill="#ffd98a" opacity={glow * 0.25} />}
+    {[0.12, 0.5, 0.88].map((p, i) => { const h = 300 * clamp(build * 2 - i * 0.2); return <rect key={i} x={x + w * p - 22} y={y + 300 - h} width={44} height={h} fill="#aab0bf" />; })}
+    {Array.from({ length: 8 }, (_, i) => (build * 10 >= i + 3 ? <g key={i}>
+      <rect x={x + (w / 8) * i} y={y - 20} width={w / 8 + 1} height={34} fill={c} />
+      <path d={`M${x + (w / 8) * i} ${y - 20} L${x + (w / 8) * (i + 0.5)} ${y - 130} L${x + (w / 8) * (i + 1)} ${y - 20}`} stroke={c} strokeWidth={12} fill="none" />
+    </g> : null))}
+    {build >= 1 && <rect x={x} y={y - 136} width={w} height={14} fill={c} />}
+  </g>
+);
+const Rain: React.FC<{ t: number; n?: number }> = ({ t, n = 60 }) => (
+  <g>{Array.from({ length: n }, (_, i) => { const ry = ((i * 97 + t * 1900) % 1500) + 500; const rx = (i * 173) % (W + 200); return <line key={i} x1={rx} y1={ry} x2={rx - 40} y2={ry + 80} stroke="#cfe0f5" strokeWidth={4} opacity={0.5} />; })}</g>
+);
+const Hut: React.FC<{ x: number; y: number; rot?: number; s?: number }> = ({ x, y, rot = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><rect x={-70} y={-90} width={140} height={90} fill="#d8c8a8" /><path d="M-90 -90 L0 -160 L90 -90 Z" fill="#a8502a" /><rect x={-16} y={-50} width={32} height={50} fill="#5a4634" /></g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -1289,6 +1360,233 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
         </g>
       );
       break;
+    case "mile-hook": { // Hook: Läufer sprintet, Uhr läuft auf 3:59,4
+      const sec = lerp(232, 239.4, clamp(t / Math.max(1, dur * 0.55)));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Track t={t} speed={900} />
+          <BigClock text={fmtMile(sec)} c={sec >= 239.4 ? "#ffd98a" : "#fff"} />
+          <Runner x={lerp(380, 600, ease(k))} y={1700} s={1.25} t={t} />
+        </g>
+      );
+      break;
+    }
+    case "mile-wall": { // die besten Läufer prallen an der 4-Minuten-Grenze ab
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk />
+          <Track t={t} />
+          {fab.label && <Label text={fab.label} t={t} />}
+          {[0, 1, 2].map((i) => { const ph = ((t * 0.55 + i * 0.33) % 1); const fwd = ph < 0.6; const x = fwd ? lerp(-150, 640, ph / 0.6) : lerp(640, 300, (ph - 0.6) / 0.4); return <Runner key={i} x={x} y={1640 + i * 110} s={0.8 + i * 0.1} t={t + i} flip={!fwd} sp={fwd ? 11 : 5} shirt={["#f4f1ea", "#4a7ac0", "#d9a13a"][i]} skin={i === 1 ? DARK : LIGHT} />; })}
+          <MileWall x={800} y={1930} />
+        </g>
+      );
+      break;
+    }
+    case "mile-body": { // „Der Körper schafft das nicht“: Herz mit rotem Kreuz
+      const x = clamp((t - 0.9) / 0.4);
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk />
+          <Track t={t} />
+          <g transform={`translate(${Math.sin(t * 9) * 4} 0)`}><Runner x={540} y={1760} s={1.5} t={0.14} sp={0} /></g>
+          <Heart x={520} y={1300} s={0.55} t={t} bps={2.6} />
+          <g stroke="#e23b2e" strokeWidth={34} strokeLinecap="round" opacity={x}><line x1={300} y1={1000} x2={lerp(300, 780, x)} y2={lerp(1000, 1480, x)} /><line x1={780} y1={1000} x2={lerp(780, 300, x)} y2={lerp(1000, 1480, x)} /></g>
+        </g>
+      );
+      break;
+    }
+    case "mile-student": { // Medizinstudent im Kittel – dann Training in der Mittagspause (Uhr 12 bis 1)
+      const run = k > 0.45;
+      const m = lerp(0, 45, clamp((k - 0.45) / 0.5));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Track t={t} speed={run ? 700 : 0} />
+          <g transform="translate(540 500)">
+            <circle r={150} fill="#f4f1ea" stroke="#2a2d38" strokeWidth={14} />
+            {Array.from({ length: 12 }, (_, i) => <rect key={i} x={-5} y={-132} width={10} height={24} fill="#2a2d38" transform={`rotate(${i * 30})`} />)}
+            <rect x={-8} y={-80} width={16} height={86} rx={8} fill="#2a2d38" transform={`rotate(${m * 0.5})`} />
+            <rect x={-5} y={-116} width={10} height={122} rx={5} fill="#e23b2e" transform={`rotate(${m * 6})`} />
+          </g>
+          {!run ? <Man x={540} y={1760} s={1.15} t={t} coat="#f4f1ea" glasses arm={20} /> : <Runner x={lerp(300, 620, ease((k - 0.45) / 0.55))} y={1720} s={1.2} t={t} />}
+        </g>
+      );
+      break;
+    }
+    case "mile-run": { // der Lauf: Uhr bleibt bei 3:59,4 stehen, Zielband reißt
+      const p = clamp(t / Math.max(1, dur * 0.7));
+      const sec = lerp(225, 239.4, p);
+      const done = p >= 1;
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Track t={t} speed={done ? 200 : 1100} />
+          <BigClock text={fmtMile(sec)} sub={done ? "WELTREKORD" : undefined} c={done ? "#ffd98a" : "#fff"} />
+          {!done && <rect x={lerp(1300, 700, p)} y={1330} width={10} height={380} fill="#f4f1ea" />}
+          {!done && <rect x={lerp(1300, 700, p) - 0} y={1400} width={400} height={10} fill="#e23b2e" />}
+          <Runner x={560} y={1720} s={1.3} t={t} sp={done ? 6 : 13} />
+          {done && Array.from({ length: 14 }, (_, i) => <rect key={i} x={540 + Math.cos(i * 2.4) * (t - dur * 0.7) * 500} y={1300 + Math.sin(i * 2.4) * (t - dur * 0.7) * 400 + (t - dur * 0.7) ** 2 * 300} width={18} height={18} fill={["#ffd98a", "#e23b2e", "#f4f1ea"][i % 3]} />)}
+        </g>
+      );
+      break;
+    }
+    case "mile-break": { // die Grenze zerbricht
+      const brk = clamp((t - 0.5) / 1.2);
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Track t={t} speed={300} />
+          <MileWall x={640} y={1930} brk={brk} />
+          <Runner x={lerp(200, 900, ease(k))} y={1720} s={1.2} t={t} />
+        </g>
+      );
+      break;
+    }
+    case "mile-many": { // 46 Tage später: der nächste, dann immer mehr
+      const n = Math.round(lerp(1, 46, ease((t - 0.2) / 1.6)));
+      const cnt = 1 + Math.floor(clamp((k - 0.4) / 0.6) * 7);
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Track t={t} speed={500} />
+          <BigClock text={String(n)} sub="TAGE SPÄTER" />
+          {Array.from({ length: cnt }, (_, i) => <Runner key={i} x={(((t * 420 + 300 - i * 210) % 1500) + 1500) % 1500 - 200} y={1640 + (i % 3) * 100} s={0.8 + (i % 3) * 0.1} t={t + i * 0.3} shirt={["#4a7ac0", "#f4f1ea", "#d9a13a", "#5aa06a", "#c0504a"][i % 5]} skin={i % 3 === 1 ? DARK : LIGHT} />)}
+        </g>
+      );
+      break;
+    }
+    case "mile-head": { // die Grenze war im Kopf: Mauer im Kopf löst sich auf, Läufer läuft durch
+      const o = 1 - clamp((t - 1.2) / 1.5);
+      body = (
+        <g>
+          <Night t={t} moon={[860, 300]} />
+          <ellipse cx={128} cy={1400} rx={52} ry={90} fill="#1c2540" stroke="#3a4a78" strokeWidth={8} /><ellipse cx={952} cy={1400} rx={52} ry={90} fill="#1c2540" stroke="#3a4a78" strokeWidth={8} />
+          <path d="M330 1920 L330 1780 L750 1780 L750 1920 Z" fill="#1c2540" />
+          <path d="M330 1700 L330 1700 Q120 1560 130 1330 Q150 980 540 960 Q930 980 950 1330 Q960 1560 750 1700 Z" fill="#1c2540" stroke="#3a4a78" strokeWidth={8} />
+          <clipPath id="fhead"><path d="M130 1330 Q150 980 540 960 Q930 980 950 1330 Q960 1560 830 1700 L250 1700 Q120 1560 130 1330 Z" /></clipPath>
+          <g clipPath="url(#fhead)">
+            <rect x={130} y={1560} width={820} height={12} fill="#b5523a" />
+            <g transform="translate(0 -190) scale(0.5) translate(540 3600)"><MileWall x={700} y={0} o={o} /></g>
+            <Runner x={lerp(240, 860, ease(k))} y={1560} s={0.5} t={t} />
+          </g>
+          <circle cx={400} cy={1150} r={16} fill="#3a4a78" /><circle cx={680} cy={1150} r={16} fill="#3a4a78" />
+        </g>
+      );
+      break;
+    }
+    case "br-dry": { // Hook: perfekte Brücke über trockenem Land, der Fluss fließt daneben
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Land />
+          <path d="M360 1180 L440 1180 L640 1920 L60 1920 Z" fill="#b89a6a" opacity={0.7} />
+          <River cx={900} t={t} w={0.8} />
+          <Bridge x={90} y={1330} w={600} />
+          <Walker x={lerp(150, 560, k)} y={1316} s={0.28} t={t} coat="#7a4a3a" skin={DARK} />
+          {[0, 1].map((i) => <path key={i} d={`M${200 + i * 300 + t * 60} ${1000 + i * 60} q20 -24 40 0 q20 -24 40 0`} stroke="#22252e" strokeWidth={6} fill="none" />)}
+        </g>
+      );
+      break;
+    }
+    case "br-build": { // die neue Brücke wächst über den Fluss
+      const b = clamp(t / Math.max(1.5, dur * 0.75));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Land />
+          <River cx={400} t={t} />
+          {fab.label && <Label text={fab.label} t={t} />}
+          <Bridge x={90} y={1330} w={600} build={b} />
+          <g transform="translate(860 1330)"><rect x={-14} y={-420} width={28} height={420} fill="#d9a13a" /><rect x={-330} y={-430} width={420} height={22} fill="#d9a13a" /><line x1={lerp(-300, -60, b)} y1={-410} x2={lerp(-300, -60, b)} y2={-250 + Math.sin(t * 2) * 20} stroke="#22252e" strokeWidth={6} /><rect x={lerp(-300, -60, b) - 30} y={-250 + Math.sin(t * 2) * 20} width={60} height={30} fill="#e8eaf0" /></g>
+        </g>
+      );
+      break;
+    }
+    case "br-storm": { // Hurrikan Mitch: Wirbel am Himmel, Dauerregen, der Fluss schwillt an
+      body = (
+        <g>
+          <DaySky t={t * 0.4} dusk />
+          <rect width={W} height={H} fill="#0b101c" opacity={0.45} />
+          <g transform={`translate(540 520) rotate(${-t * 80})`}>
+            {[0, 1, 2, 3].map((i) => <path key={i} d="M0 0 Q120 -60 150 -200 Q200 -40 60 40 Z" fill="#cfd6e6" opacity={0.75} transform={`rotate(${i * 90})`} />)}
+            <circle r={34} fill="#1c2540" />
+          </g>
+          <Land c="#56633a" />
+          <River cx={400} t={t * 2.4} w={lerp(1, 1.9, k)} c="#6a6a52" />
+          <Bridge x={90} y={1330} w={600} />
+          <Rain t={t} />
+        </g>
+      );
+      break;
+    }
+    case "br-flood": { // Straßen und Häuser werden weggespült
+      body = (
+        <g>
+          <DaySky t={t * 0.4} dusk />
+          <rect width={W} height={H} fill="#0b101c" opacity={0.45} />
+          <Land c="#56633a" />
+          <rect x={0} y={lerp(1560, 1330, ease(k))} width={W} height={H} fill="#7a6a4a" />
+          {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${((i * 260 + t * 500) % 1500) - 300} ${lerp(1600, 1380, ease(k)) + i * 80} q60 -24 120 0 q60 24 120 0`} stroke="#b8a888" strokeWidth={8} fill="none" opacity={0.6} />)}
+          {[0, 1, 2].map((i) => <Hut key={i} x={200 + i * 330 + t * (120 + i * 60) * k} y={lerp(1500, 1560, k) + i * 120 + Math.sin(t * 3 + i) * 12} rot={Math.sin(t * 2 + i) * 14 * k + k * 12} s={1 + i * 0.15} />)}
+          <Rain t={t} />
+        </g>
+      );
+      break;
+    }
+    case "br-stands": { // das Wasser geht zurück – die neue Brücke hält
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <circle cx={840} cy={520} r={lerp(70, 110, k)} fill="#ffcf5a" />
+          <Land c="#6a6a44" />
+          <rect x={0} y={lerp(1380, 1920, ease(k))} width={W} height={H} fill="#7a6a4a" opacity={0.9} />
+          <Bridge x={90} y={1330} w={600} glow={0.6 + Math.sin(t * 4) * 0.4} />
+        </g>
+      );
+      break;
+    }
+    case "br-moves": { // der Fluss hat sich ein neues Bett gegraben: er wandert neben die Brücke
+      const m = ease((t - 0.4) / Math.max(1.5, dur - 1.6));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Land c="#6a6a44" />
+          <path d="M360 1180 L440 1180 L640 1920 L60 1920 Z" fill="#b89a6a" opacity={0.7 * m} />
+          <River cx={lerp(400, 900, m)} t={t} w={lerp(1, 0.8, m)} />
+          <Bridge x={90} y={1330} w={600} />
+          <path d={`M430 1640 L${lerp(430, 760, m)} 1640`} stroke="#ffd98a" strokeWidth={18} strokeLinecap="round" opacity={m} />
+          <path d={`M${lerp(430, 760, m)} 1600 l60 40 l-60 40 Z`} fill="#ffd98a" opacity={m} />
+        </g>
+      );
+      break;
+    }
+    case "br-nowhere": { // Brücke über trockenem Land, keine Straße an den Enden
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <Land c="#6a6a44" />
+          <path d="M360 1180 L440 1180 L640 1920 L60 1920 Z" fill="#b89a6a" opacity={0.7} />
+          <River cx={900} t={t} w={0.8} />
+          <Bridge x={90} y={1330} w={600} />
+          {[[40, 1312], [700, 1312]].map(([bx, by], i) => <g key={i} opacity={clamp((t - 1.2 - i * 0.5) / 0.3)} stroke="#e23b2e" strokeWidth={14} strokeLinecap="round"><line x1={bx - 28} y1={by - 28} x2={bx + 28} y2={by + 28} /><line x1={bx + 28} y1={by - 28} x2={bx - 28} y2={by + 28} /></g>)}
+          <Walker x={lerp(300, 640, clamp(k * 1.6))} y={1316} s={0.28} t={k < 0.62 ? t : 0} coat="#7a4a3a" skin={DARK} />
+        </g>
+      );
+      break;
+    }
+    case "br-end": { // Abend: die Brücke steht still, der Fluss fließt weiter
+      body = (
+        <g>
+          <Night t={t} moon={[820, 340]} warm />
+          <Land c="#1c2540" />
+          <River cx={lerp(860, 900, k)} t={t} w={0.8} c="#3a5a8a" />
+          <Bridge x={90} y={1330} w={600} c="#0b101c" />
+        </g>
+      );
+      break;
+    }
     default: { // "moral": eine Ratte als Silhouette vor dem Mond, die Stadt klein darunter
       body = (
         <g>
