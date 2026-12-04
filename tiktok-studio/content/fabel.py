@@ -219,6 +219,42 @@ FABELN = [
            F("Sie führt über trockenes Land. Ohne Straße. Ohne Fluss.", "br-nowhere"),
            F("Sie war gebaut für gestern. Die Welt hat sich einfach bewegt. Was ändert sich gerade bei dir? Ein Wort.", "br-end"),
        ])),
+    # Quellen: https://www.history.com/this-day-in-history/October-20/fosbury-flops-to-an-olympic-record · https://en.wikipedia.org/wiki/Dick_Fosbury
+    # · https://olympics.com/ioc/news/richard-fosbury-high-jump-revolution (20.10.1968 Gold, 2,24 m olympischer Rekord; 1972: 28 von 40 Springern mit Flop)
+    ("2026-12-04", "12:00",
+     V("rueckwaerts", "Dieser Mann springt rückwärts über die Latte – alle lachen, dann gewinnt er Gold", "#ffd98a",
+       ("MEXIKO 1968", None),
+       ("RÜCK", "WÄRTS", "MEXIKO 1968", "WAHRE GESCHICHTE", "city:night"),
+       "Dieser Mann springt rückwärts über die Latte. Alle lachen. Und genau deshalb gewinnt er Gold. Wahre Geschichte von 1968. 🥇",
+       ["geschichte", "motivation", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Mann springt rückwärts über die Latte. Alle lachen. Und genau deshalb gewinnt er Gold.", "fos-hook"),
+           F("Amerika, in den Sechzigern. Dick Fosbury ist ein schlechter Hochspringer. Die normale Technik liegt ihm nicht.", "fos-fail", "USA · 1960ER"),
+           F("Also dreht er sich in der Luft um. Rücken zuerst.", "fos-turn"),
+           F("Trainer schütteln den Kopf. Zuschauer lachen.", "fos-laugh"),
+           F("Dann kommt Olympia in Mexiko. Er springt zwei Meter vierundzwanzig.", "fos-olymp"),
+           F("Gold. Und olympischer Rekord.", "fos-gold"),
+           F("Vier Jahre später springen achtundzwanzig von vierzig Springern wie er.", "fos-many"),
+           F("Heute springt fast jeder so. Falsch war nie er. Nur die Gewohnheit. Was machst du anders als alle? Ein Wort.", "fos-end"),
+       ])),
+    # Quellen: https://www.culture.gouv.fr/actualites/plus-de-cent-ans-de-reve-avec-le-palais-ideal-du-facteur-cheval · https://www.facteurcheval.com/en/?p=1322
+    # · https://www.mentalfloss.com/culture/architecture/palace-built-postman-using-stones-his-route (April 1879 Stein, 33 Jahre bis 1912, ca. 26 m lang, 1969 Denkmal)
+    ("2026-12-04", "20:00",
+     V("ein-stein", "Dieser Briefträger stolpert über einen Stein – heute steht dort ein Palast", "#ffd98a",
+       ("FRANKREICH 1879", None),
+       ("EIN", "STEIN", "FRANKREICH 1879", "WAHRE GESCHICHTE", "city:night"),
+       "Dieser Briefträger stolpert über einen Stein. Und genau deshalb steht heute ein Palast in seinem Garten. 🪨",
+       ["geschichte", "motivation", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Briefträger stolpert über einen Stein. Und genau deshalb steht heute ein Palast in seinem Garten.", "ch-trip"),
+           F("Frankreich, vor knapp hundertfünfzig Jahren. Ferdinand Cheval trägt jeden Tag die Post aus. Zu Fuß.", "ch-route", "FRANKREICH · 1879"),
+           F("Der Stein hat eine seltsame Form. Er nimmt ihn mit.", "ch-stone"),
+           F("Am nächsten Tag sammelt er mehr. Und fängt an zu bauen.", "ch-wall"),
+           F("Die Nachbarn halten ihn für verrückt.", "ch-neighbors"),
+           F("Er baut weiter. Allein. Dreiunddreißig Jahre lang.", "ch-years"),
+           F("Dann ist er fertig. Ein Palast. Sechsundzwanzig Meter lang.", "ch-palace"),
+           F("Heute steht er unter Denkmalschutz. Alles begann mit einem Stein. Was baust du gerade? Ein Wort.", "ch-end"),
+       ])),
 ]
 
 

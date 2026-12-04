@@ -550,6 +550,71 @@ const Hut: React.FC<{ x: number; y: number; rot?: number; s?: number }> = ({ x, 
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><rect x={-70} y={-90} width={140} height={90} fill="#d8c8a8" /><path d="M-90 -90 L0 -160 L90 -90 Z" fill="#a8502a" /><rect x={-16} y={-50} width={32} height={50} fill="#5a4634" /></g>
 );
 
+// ---------- Bausteine für „Rückwärts“ (Dick Fosbury, 1968) ----------
+const JumpSet: React.FC<{ bar: number; fall?: number; x?: number }> = ({ bar, fall = 0, x = 640 }) => (
+  <g>
+    <rect x={x + 60} y={1420} width={380} height={130} rx={24} fill="#3f6fb0" /><rect x={x + 60} y={1420} width={380} height={30} rx={14} fill="#5a8fd0" />
+    <rect x={x - 12} y={bar - 40} width={16} height={1550 - bar + 40} fill="#d9dde8" />
+    <rect x={x + 30} y={bar - 60} width={16} height={1550 - bar + 60} fill="#aab0bf" />
+    <g transform={`translate(0 ${fall * fall * (1500 - bar)}) rotate(${fall * 14} ${x} ${bar})`}><rect x={x - 70} y={bar - 6} width={190} height={12} rx={6} fill="#e23b2e" /><rect x={x - 10} y={bar - 6} width={60} height={12} fill="#f4f1ea" /></g>
+  </g>
+);
+const Flopper: React.FC<{ x: number; y: number; rot: number; s?: number; shirt?: string }> = ({ x, y, rot, s = 1, shirt = "#f4f1ea" }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M-120 20 Q-60 -50 0 -50 Q70 -50 120 10" stroke={LIGHT} strokeWidth={34} fill="none" strokeLinecap="round" />
+    <path d="M-40 -34 Q10 -62 70 -40" stroke={shirt} strokeWidth={64} fill="none" strokeLinecap="round" />
+    <path d="M-90 -6 Q-60 -40 -30 -42" stroke="#22252e" strokeWidth={48} fill="none" strokeLinecap="round" />
+    <circle cx={128} cy={-8} r={40} fill={LIGHT} /><path d="M104 -36 Q140 -64 166 -22 Q140 -40 104 -36 Z" fill="#3a3028" />
+    <path d="M60 -50 Q110 -110 150 -90" stroke={LIGHT} strokeWidth={22} fill="none" strokeLinecap="round" />
+  </g>
+);
+// Sprungablauf p 0..1: Anlauf, dann Flug rückwärts über die Latte auf die Matte
+const FlopJump: React.FC<{ p: number; t: number; bar: number; x?: number; shirt?: string }> = ({ p, t, bar, x = 640, shirt }) => {
+  if (p < 0.4) return <Runner x={lerp(-80, x - 190, p / 0.4)} y={1550} s={0.75} t={t} shirt={shirt} />;
+  const q = clamp((p - 0.4) / 0.45);
+  const fx = lerp(x - 170, x + 240, q), top = bar - 110;
+  const fy = q < 0.5 ? lerp(1380, top, ease(q * 2) ** 0.7) : lerp(top, 1400, ((q - 0.5) * 2) ** 2);
+  return <Flopper x={fx} y={fy} rot={lerp(-70, 170, q)} s={0.95} shirt={shirt} />;
+};
+const Crowd: React.FC<{ t: number; y?: number; laugh?: boolean }> = ({ t, y = 1290, laugh }) => (
+  <g>
+    <rect x={0} y={y - 150} width={W} height={160} fill="#2a3146" />
+    {Array.from({ length: 16 }, (_, i) => <g key={i} transform={`translate(${34 + i * 68} ${y - 30 - (i % 2) * 50 + (laugh ? Math.abs(Math.sin(t * 9 + i)) * -14 : 0)})`}><circle r={24} fill={i % 3 ? LIGHT : DARK} /><rect x={-26} y={22} width={52} height={50} rx={14} fill={["#7a4a3a", "#4a5a7a", "#5a6a4a", "#8a6a3a"][i % 4]} /></g>)}
+  </g>
+);
+
+// ---------- Bausteine für „Ein Stein“ (Ferdinand Cheval, 1879–1912) ----------
+const Stone: React.FC<{ x: number; y: number; s?: number; glow?: number }> = ({ x, y, s = 1, glow = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {glow > 0 && <circle r={90} fill="#ffd98a" opacity={glow * 0.35} />}
+    <path d="M-44 0 Q-52 -30 -24 -40 Q-8 -64 18 -44 Q50 -46 46 -14 Q58 4 30 6 Z" fill="#b8a888" stroke="#8a7a5a" strokeWidth={5} />
+    <path d="M-20 -24 q14 -10 26 0" stroke="#8a7a5a" strokeWidth={4} fill="none" />
+  </g>
+);
+const Postman: React.FC<{ x: number; y: number; s?: number; t: number; rot?: number; walk?: boolean }> = ({ x, y, s = 1, t, rot = 0, walk = true }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <Walker x={0} y={0} s={s} t={walk ? t : 0} skin={LIGHT} coat="#2f4a7a" hat />
+    <g transform={`scale(${s})`}><rect x={-78} y={-300} width={70} height={84} rx={12} fill="#8a5a2a" /><path d="M-60 -300 L30 -400" stroke="#8a5a2a" strokeWidth={10} /></g>
+  </g>
+);
+const PALACE: [number, number, number, number, string, number][] = [ // x, y(oben), w, h, Farbe, ab Baufortschritt
+  [200, 1420, 680, 110, "#b8a888", 0.02], [220, 1320, 300, 100, "#c8b898", 0.12], [540, 1300, 320, 120, "#a89878", 0.2],
+  [230, 1200, 120, 120, "#b8a888", 0.32], [400, 1180, 100, 140, "#a89878", 0.4], [580, 1160, 110, 140, "#c8b898", 0.48], [740, 1190, 110, 110, "#b8a888", 0.56],
+  [250, 1080, 80, 120, "#c8b898", 0.66], [600, 1020, 70, 140, "#b8a888", 0.74], [760, 1090, 70, 100, "#a89878", 0.82],
+];
+const Palace: React.FC<{ b: number; dark?: boolean }> = ({ b, dark }) => (
+  <g>
+    {PALACE.map(([x, y, w, h, c, th], i) => b >= th ? <g key={i} opacity={clamp((b - th) / 0.05)}>
+      <rect x={x} y={y} width={w} height={h} rx={10} fill={dark ? "#0b101c" : c} stroke={dark ? "#0b101c" : "#8a7a5a"} strokeWidth={4} />
+      {!dark && h >= 110 && <path d={`M${x + w / 2 - 18} ${y + h} v-50 q18 -30 36 0 v50 Z`} fill="#5a4a3a" />}
+    </g> : null)}
+    {b >= 0.9 && [[290, 1080], [635, 1020], [795, 1090]].map(([x, y], i) => <path key={i} d={`M${x - 46} ${y} Q${x} ${y - 150} ${x + 46} ${y} Z`} fill={dark ? "#0b101c" : "#a89878"} stroke={dark ? "#0b101c" : "#8a7a5a"} strokeWidth={4} opacity={clamp((b - 0.9) / 0.06)} />)}
+  </g>
+);
+const Garden: React.FC<{ t: number; dusk?: boolean }> = ({ t, dusk }) => (
+  <g><DaySky t={t * 0.1} dusk={dusk} /><rect x={0} y={1500} width={W} height={H} fill={dusk ? "#3a4a34" : "#6a8a4a"} /><path d={`M0 1500 Q270 1440 540 1500 T${W} 1500 L${W} 1520 L0 1520 Z`} fill={dusk ? "#2a3a2a" : "#5a7a3a"} /></g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -1583,6 +1648,194 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           <Land c="#1c2540" />
           <River cx={lerp(860, 900, k)} t={t} w={0.8} c="#3a5a8a" />
           <Bridge x={90} y={1330} w={600} c="#0b101c" />
+        </g>
+      );
+      break;
+    }
+    case "fos-hook": { // Hook: er fliegt rückwärts über die Latte
+      const p = clamp(0.3 + t / Math.max(1.6, dur * 0.45) * 0.7);
+      body = (<g><DaySky t={t * 0.1} /><Crowd t={t} laugh /><Track t={t} y={1550} /><g transform="translate(540 1550) scale(1.35) translate(-640 -1550)"><JumpSet bar={1130} /><FlopJump p={(p * 1.0) % 1.001} t={t} bar={1130} /></g></g>);
+      break;
+    }
+    case "fos-fail": { // normale Technik: er reißt die Latte
+      const p = clamp(t / Math.max(1.5, dur * 0.5));
+      const fall = clamp((p - 0.62) / 0.3);
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk /><Crowd t={t} /><Track t={t} y={1550} />
+          {fab.label && <Label text={fab.label} t={t} />}
+          <g transform="translate(540 1550) scale(1.35) translate(-640 -1550)">
+          <JumpSet bar={1240} fall={fall} />
+          {p < 0.55 ? <Runner x={lerp(-80, 500, p / 0.55)} y={1550} s={0.75} t={t} /> : <Runner x={lerp(500, 780, clamp((p - 0.55) / 0.3))} y={lerp(1550, 1260, Math.sin(clamp((p - 0.55) / 0.3) * Math.PI)) - (p > 0.85 ? -0 : 0) + (p > 0.85 ? -130 : 0)} s={0.75} t={p > 0.85 ? 0.1 : t} sp={p > 0.85 ? 0 : 11} />}
+          </g>
+        </g>
+      );
+      break;
+    }
+    case "fos-turn": { // Zeitlupe: Drehung in der Luft, Rücken zuerst
+      const q = clamp(t / Math.max(1.5, dur - 0.4));
+      body = (
+        <g>
+          <DaySky t={t * 0.05} /><Track t={t} y={1700} />
+          <rect x={150} y={1190} width={780} height={14} rx={7} fill="#e23b2e" />
+          <Flopper x={lerp(330, 760, q)} y={lerp(1300, 1090, Math.sin(q * Math.PI))} rot={lerp(-80, 150, ease(q))} s={1.9} />
+          <path d={`M300 1420 Q540 ${lerp(1420, 900, q)} ${lerp(300, 800, q)} ${lerp(1420, 1380, q)}`} stroke="#ffd98a" strokeWidth={8} strokeDasharray="20 18" fill="none" opacity={0.7} />
+        </g>
+      );
+      break;
+    }
+    case "fos-laugh": { // Trainer schütteln den Kopf, Zuschauer lachen
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk /><Crowd t={t} laugh y={1250} /><Track t={t} y={1550} />
+          <Man x={330} y={1800} s={1.1} t={t} coat="#3a4a6a" cap shake />
+          <Man x={760} y={1800} s={1.1} t={t + 0.4} coat="#6a3a3a" glasses shake flip />
+          {[0, 1, 2].map((i) => <text key={i} x={200 + i * 300} y={1010 - ((t * 60 + i * 40) % 120)} fontFamily="Anton, sans-serif" fontSize={64} fill="#ffd98a" opacity={0.8}>HA</text>)}
+        </g>
+      );
+      break;
+    }
+    case "fos-olymp": { // Olympia 1968: 2,24 Meter
+      const p = clamp(t / Math.max(1.8, dur * 0.7));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} /><Crowd t={t} /><Track t={t} y={1550} />
+          <BigClock text={p > 0.6 ? "2,24 m" : "1968"} sub={p > 0.6 ? "OLYMPISCHER REKORD" : "MEXIKO · OLYMPIA"} c={p > 0.6 ? "#ffd98a" : "#fff"} />
+          <g transform="translate(540 1550) scale(1.35) translate(-640 -1550)"><JumpSet bar={1060} /><FlopJump p={p} t={t} bar={1060} /></g>
+        </g>
+      );
+      break;
+    }
+    case "fos-gold": { // Gold: Siegerpodest
+      const m = clamp(t / 0.8);
+      body = (
+        <g>
+          <DaySky t={t * 0.1} /><Crowd t={t} laugh /><Track t={t} y={1550} />
+          <rect x={180} y={1560} width={240} height={150} fill="#aab0bf" /><rect x={420} y={1470} width={240} height={240} fill="#d9a13a" /><rect x={660} y={1600} width={240} height={110} fill="#a8703a" />
+          <text x={540} y={1640} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={130} fill="#fff">1</text>
+          <Man x={540} y={1470} s={0.85} t={t} coat="#f4f1ea" arm={lerp(0, 150, m)} />
+          <g transform={`translate(540 ${lerp(900, 1170, ease(m))})`}><rect x={-8} y={-200} width={16} height={200} fill="#4a7ac0" /><circle r={44} fill="#ffcf5a" stroke="#d9a13a" strokeWidth={8} /></g>
+          {Array.from({ length: 16 }, (_, i) => <rect key={i} x={(i * 71) % W} y={((i * 131 + t * 500) % 900) + 800} width={16} height={16} fill={["#ffd98a", "#e23b2e", "#f4f1ea"][i % 3]} transform={`rotate(${t * 200 + i * 40} ${(i * 71) % W} ${((i * 131 + t * 500) % 900) + 800})`} />)}
+        </g>
+      );
+      break;
+    }
+    case "fos-many": { // 1972: 28 von 40 springen wie er
+      const n = Math.round(lerp(1, 28, ease((t - 0.3) / 1.8)));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} /><Crowd t={t} /><Track t={t} y={1550} />
+          <BigClock text={String(n)} sub="VON 40 SPRINGERN" />
+          <g transform="translate(540 1550) scale(1.35) translate(-640 -1550)"><JumpSet bar={1130} />
+          {[0, 1, 2].map((i) => <FlopJump key={i} p={((t * 0.45 + i * 0.33) % 1)} t={t + i} bar={1130} shirt={["#4a7ac0", "#d9a13a", "#5aa06a"][i]} />)}</g>
+        </g>
+      );
+      break;
+    }
+    case "fos-end": { // Abend: ein Sprung als Silhouette vor dem Mond
+      const q = (t * 0.4) % 1;
+      body = (
+        <g>
+          <Night t={t} moon={[540, 1050]} /><circle cx={540} cy={1050} r={200} fill="#f6f3e6" />
+          <rect x={0} y={1550} width={W} height={H} fill="#0b101c" />
+          <rect x={300} y={1200} width={480} height={12} rx={6} fill="#0b101c" /><rect x={300} y={1200} width={14} height={360} fill="#0b101c" /><rect x={766} y={1200} width={14} height={360} fill="#0b101c" />
+          <g filter="brightness(0)"><Flopper x={lerp(360, 720, q)} y={lerp(1260, 1090, Math.sin(q * Math.PI))} rot={lerp(-80, 150, q)} s={1.3} shirt="#000" /></g>
+        </g>
+      );
+      break;
+    }
+    case "ch-trip": { // Hook: der Briefträger stolpert über einen Stein
+      const p = clamp(t / 1.3);
+      const trip = clamp((t - 1.3) / 0.35) * (1 - clamp((t - 2.6) / 0.6));
+      body = (
+        <g>
+          <Garden t={t} />
+          <rect x={0} y={1640} width={W} height={90} fill="#b89a6a" />
+          <Stone x={640} y={1690} s={1.2} glow={clamp((t - 1.3) / 0.5) * (0.6 + Math.sin(t * 5) * 0.4)} />
+          <Postman x={lerp(120, 520, p) + trip * 40} y={1700} s={0.95} t={t} rot={trip * 38} walk={trip < 0.1} />
+        </g>
+      );
+      break;
+    }
+    case "ch-route": { // er trägt die Post aus, zu Fuß von Dorf zu Dorf
+      body = (
+        <g>
+          <Garden t={t} />
+          {fab.label && <Label text={fab.label} t={t} />}
+          <rect x={0} y={1640} width={W} height={90} fill="#b89a6a" />
+          {[0, 1, 2].map((i) => <Hut key={i} x={(((i * 520 - t * 170) % 1560) + 1560) % 1560 - 200} y={1530} s={1.5} />)}
+          <Postman x={500} y={1700} s={0.95} t={t} />
+          <g transform={`translate(${lerp(1200, 620, clamp((t - 1) / 1.5))} 1420)`} opacity={clamp((t - 1) / 0.4)}><rect x={-40} y={-28} width={80} height={56} rx={6} fill="#f4f1ea" /><path d="M-40 -28 L0 6 L40 -28" stroke="#b8a888" strokeWidth={5} fill="none" /></g>
+        </g>
+      );
+      break;
+    }
+    case "ch-stone": { // der seltsame Stein: er hebt ihn auf
+      const up = ease((t - 1.2) / 1.0);
+      body = (
+        <g>
+          <Garden t={t} dusk />
+          <Postman x={360} y={1820} s={1.5} t={t} walk={false} />
+          <Stone x={lerp(700, 560, up)} y={lerp(1760, 1260, up)} s={lerp(2.6, 1.6, up)} glow={0.7 + Math.sin(t * 4) * 0.3} />
+        </g>
+      );
+      break;
+    }
+    case "ch-wall": { // er sammelt mehr Steine und beginnt im Garten zu bauen
+      const n = Math.floor(clamp(t / Math.max(1.5, dur - 0.6)) * 12);
+      body = (
+        <g>
+          <Garden t={t} />
+          {Array.from({ length: n }, (_, i) => <Stone key={i} x={520 + (i % 4) * 100 + (Math.floor(i / 4) % 2) * 40} y={1640 - Math.floor(i / 4) * 80} s={1.25} />)}
+          <Postman x={300} y={1720} s={0.95} t={t} walk={false} />
+          <Stone x={lerp(340, 620, (t * 0.9) % 1)} y={1380 - Math.sin(((t * 0.9) % 1) * Math.PI) * 180} s={1} />
+        </g>
+      );
+      break;
+    }
+    case "ch-neighbors": { // die Nachbarn halten ihn für verrückt
+      body = (
+        <g>
+          <Garden t={t} />
+          <Palace b={0.3} />
+          <rect x={0} y={1560} width={W} height={16} fill="#8a6a3a" />{Array.from({ length: 10 }, (_, i) => <rect key={i} x={30 + i * 110} y={1500} width={22} height={140} rx={8} fill="#a8824a" />)}
+          <Man x={300} y={1860} s={1.05} t={t} coat="#6a3a3a" cap shake />
+          <Man x={760} y={1860} s={1.05} t={t + 0.5} coat="#3a5a4a" shake flip />
+        </g>
+      );
+      break;
+    }
+    case "ch-years": { // 33 Jahre: der Palast wächst, Tag und Nacht wechseln
+      const p = clamp((t - 0.2) / Math.max(1.8, dur - 0.8));
+      body = (
+        <g>
+          <Garden t={t * 6} dusk={Math.sin(t * 5) > 0} />
+          <BigClock text={String(Math.round(lerp(1, 33, p)))} sub="JAHRE" />
+          <Palace b={lerp(0.3, 0.88, p)} />
+          <Postman x={120} y={1720} s={0.6} t={t * 2} />
+        </g>
+      );
+      break;
+    }
+    case "ch-palace": { // fertig: der ganze Palast, 26 Meter lang
+      const m = clamp((t - 1.6) / 0.6);
+      body = (
+        <g>
+          <Garden t={t} />
+          <Palace b={lerp(0.88, 1, clamp(t / 0.8))} />
+          {Array.from({ length: 8 }, (_, i) => <path key={i} d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6 Z" fill="#ffd98a" opacity={0.5 + Math.sin(t * 5 + i * 1.7) * 0.5} transform={`translate(${220 + i * 92} ${1000 + ((i * 137) % 300)})`} />)}
+          <g opacity={m}><path d={`M200 1610 L${lerp(200, 880, m)} 1610`} stroke="#ffd98a" strokeWidth={10} /><path d="M200 1586 v48 M880 1586 v48" stroke="#ffd98a" strokeWidth={10} /><text x={540} y={1700} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={84} fill="#ffd98a">26 METER</text></g>
+        </g>
+      );
+      break;
+    }
+    case "ch-end": { // Abend: der Palast als Silhouette, davor der eine Stein
+      body = (
+        <g>
+          <Night t={t} moon={[820, 340]} warm />
+          <rect x={0} y={1500} width={W} height={H} fill="#141a2a" />
+          <Palace b={1} dark />
+          <Stone x={540} y={1740} s={lerp(2, 2.4, k)} glow={0.6 + Math.sin(t * 3) * 0.3} />
         </g>
       );
       break;

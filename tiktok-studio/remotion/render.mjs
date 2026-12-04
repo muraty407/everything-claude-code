@@ -13,9 +13,14 @@ const browserExecutable =
   (() => {
     const base = "/opt/pw-browsers";
     try {
-      const d = fs.readdirSync(base).find((x) => x.startsWith("chromium_headless_shell"));
-      const sub = fs.readdirSync(path.join(base, d)).find((x) => fs.existsSync(path.join(base, d, x, "chrome-headless-shell")));
-      return path.join(base, d, sub, "chrome-headless-shell");
+      for (const d of fs.readdirSync(base).filter((x) => x.startsWith("chromium_headless_shell"))) {
+        const dir = path.join(base, d);
+        if (!fs.statSync(dir).isDirectory()) continue;
+        if (fs.existsSync(path.join(dir, "chrome-headless-shell"))) return path.join(dir, "chrome-headless-shell");
+        const sub = fs.readdirSync(dir).find((x) => fs.existsSync(path.join(dir, x, "chrome-headless-shell")));
+        if (sub) return path.join(dir, sub, "chrome-headless-shell");
+      }
+      return null;
     } catch {
       return null;
     }

@@ -1165,5 +1165,217 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "rueckwaerts",
+  "title": "Dieser Mann springt rückwärts über die Latte – alle lachen, dann gewinnt er Gold",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "MEXIKO 1968",
+   "tick": null
+  },
+  "thumb": {
+   "top": "RÜCK",
+   "bottom": "WÄRTS",
+   "tag": "MEXIKO 1968",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Dieser Mann springt rückwärts über die Latte. Alle lachen. Und genau deshalb gewinnt er Gold. Wahre Geschichte von 1968. 🥇",
+  "tags": [
+   "geschichte",
+   "motivation",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Mann springt rückwärts über die Latte. Alle lachen. Und genau deshalb gewinnt er Gold.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-hook"
+    }
+   },
+   {
+    "text": "Amerika, in den Sechzigern. Dick Fosbury ist ein schlechter Hochspringer. Die normale Technik liegt ihm nicht.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-fail",
+     "label": "USA · 1960ER"
+    }
+   },
+   {
+    "text": "Also dreht er sich in der Luft um. Rücken zuerst.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-turn"
+    }
+   },
+   {
+    "text": "Trainer schütteln den Kopf. Zuschauer lachen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-laugh"
+    }
+   },
+   {
+    "text": "Dann kommt Olympia in Mexiko. Er springt zwei Meter vierundzwanzig.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-olymp"
+    }
+   },
+   {
+    "text": "Gold. Und olympischer Rekord.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-gold"
+    }
+   },
+   {
+    "text": "Vier Jahre später springen achtundzwanzig von vierzig Springern wie er.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-many"
+    }
+   },
+   {
+    "text": "Heute springt fast jeder so. Falsch war nie er. Nur die Gewohnheit. Was machst du anders als alle? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "fos-end"
+    }
+   }
+  ],
+  "day": 12,
+  "id": "fb12-rueckwaerts",
+  "date": "2026-12-04",
+  "weekday": "Fr",
+  "post_time": "12:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 91,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#motivation",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Mann springt rückwärts über die Latte. Alle lachen. Und genau deshalb gewinnt er Gold. Wahre Geschichte von 1968. 🥇\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #motivation #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Mann springt rückwärts über die Latte – alle lachen, dann gewinnt er Gold #shorts",
+  "yt_description": "Dieser Mann springt rückwärts über die Latte. Alle lachen. Und… #geschichte #motivation #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "ein-stein",
+  "title": "Dieser Briefträger stolpert über einen Stein – heute steht dort ein Palast",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "FRANKREICH 1879",
+   "tick": null
+  },
+  "thumb": {
+   "top": "EIN",
+   "bottom": "STEIN",
+   "tag": "FRANKREICH 1879",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Dieser Briefträger stolpert über einen Stein. Und genau deshalb steht heute ein Palast in seinem Garten. 🪨",
+  "tags": [
+   "geschichte",
+   "motivation",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Briefträger stolpert über einen Stein. Und genau deshalb steht heute ein Palast in seinem Garten.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-trip"
+    }
+   },
+   {
+    "text": "Frankreich, vor knapp hundertfünfzig Jahren. Ferdinand Cheval trägt jeden Tag die Post aus. Zu Fuß.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-route",
+     "label": "FRANKREICH · 1879"
+    }
+   },
+   {
+    "text": "Der Stein hat eine seltsame Form. Er nimmt ihn mit.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-stone"
+    }
+   },
+   {
+    "text": "Am nächsten Tag sammelt er mehr. Und fängt an zu bauen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-wall"
+    }
+   },
+   {
+    "text": "Die Nachbarn halten ihn für verrückt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-neighbors"
+    }
+   },
+   {
+    "text": "Er baut weiter. Allein. Dreiunddreißig Jahre lang.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-years"
+    }
+   },
+   {
+    "text": "Dann ist er fertig. Ein Palast. Sechsundzwanzig Meter lang.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-palace"
+    }
+   },
+   {
+    "text": "Heute steht er unter Denkmalschutz. Alles begann mit einem Stein. Was baust du gerade? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "ch-end"
+    }
+   }
+  ],
+  "day": 13,
+  "id": "fb13-ein-stein",
+  "date": "2026-12-04",
+  "weekday": "Fr",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 90,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#motivation",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Briefträger stolpert über einen Stein. Und genau deshalb steht heute ein Palast in seinem Garten. 🪨\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #motivation #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Briefträger stolpert über einen Stein – heute steht dort ein Palast #shorts",
+  "yt_description": "Dieser Briefträger stolpert über einen Stein. Und genau deshalb… #geschichte #motivation #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]
