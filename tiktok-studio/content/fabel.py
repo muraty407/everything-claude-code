@@ -255,6 +255,42 @@ FABELN = [
            F("Dann ist er fertig. Ein Palast. Sechsundzwanzig Meter lang.", "ch-palace"),
            F("Heute steht er unter Denkmalschutz. Alles begann mit einem Stein. Was baust du gerade? Ein Wort.", "ch-end"),
        ])),
+    # Quellen: https://d23.com/a-to-z/oswald-the-lucky-rabbit/ · https://thewaltdisneycompany.com/news/happy-85th-anniversary-oswald-the-lucky-rabbit/
+    # · https://www.waltdisney.org/podcast/10-losing-oswald-lucky-rabbit (1928: Rechte bei Mintz/Universal, Zeichner abgeworben; neue Figur, Erfolg im Nov. 1928). Keine Markenfigur im Bild.
+    ("2026-12-05", "12:00",
+     V("verlorener-hase", "Diesem Zeichner wird seine beste Figur weggenommen – und genau deshalb kennt ihn heute die ganze Welt", "#ffd98a",
+       ("USA 1928", None),
+       ("DER VERLORENE", "HASE", "USA 1928", "WAHRE GESCHICHTE", "city:night"),
+       "Diesem Zeichner wird seine beste Figur weggenommen. Und genau deshalb kennt ihn heute die ganze Welt. Walt Disney, 1928. ✏️",
+       ["geschichte", "motivation", "wahregeschichte", "wissen"],
+       [
+           F("Diesem Zeichner wird seine beste Figur weggenommen. Und genau deshalb kennt ihn heute die ganze Welt.", "dis-hook"),
+           F("Amerika, vor knapp hundert Jahren. Walt Disney hat Erfolg mit einem Zeichentrick-Hasen.", "dis-rabbit", "USA · 1928"),
+           F("Er fährt nach New York. Er will einen neuen Vertrag.", "dis-train"),
+           F("Doch die Rechte am Hasen gehören nicht ihm. Sie gehören seinem Auftraggeber.", "dis-contract"),
+           F("Und der hat auch schon fast alle seine Zeichner abgeworben.", "dis-leave"),
+           F("Disney fährt mit leeren Händen nach Hause.", "dis-empty"),
+           F("Er fängt neu an. Mit einer neuen Figur. Diesmal gehört sie ihm.", "dis-new"),
+           F("Noch im selben Jahr wird sie ein Riesenerfolg. Manchmal ist ein Verlust der Anfang. Was hast du verloren? Ein Wort.", "dis-end"),
+       ])),
+    # Quellen: https://www.history.com/articles/shackleton-endurance-survival · https://en.wikipedia.org/wiki/Voyage_of_the_James_Caird
+    # · https://www.rmg.co.uk/discover/explore/sir-ernest-shackleton (Jan. 1915 im Eis, 21.11.1915 gesunken, 28 Mann, ca. 800 Seemeilen im Boot, 30.8.1916 alle gerettet)
+    ("2026-12-05", "20:00",
+     V("alle-achtundzwanzig", "Dieser Mann erreicht sein Ziel nie – und genau deshalb gilt er als großer Anführer", "#ffd98a",
+       ("ANTARKTIS 1915", None),
+       ("ALLE", "28", "ANTARKTIS 1915", "WAHRE GESCHICHTE", "city:night"),
+       "Dieser Mann erreicht sein Ziel nie. Und genau deshalb gilt er als einer der größten Anführer. Shackleton, 1915. 🧊",
+       ["geschichte", "führung", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Mann erreicht sein Ziel nie. Und genau deshalb gilt er als einer der größten Anführer.", "sh-hook"),
+           F("Vor gut hundertzehn Jahren. Ernest Shackleton will als Erster die Antarktis durchqueren.", "sh-sail", "ANTARKTIS · 1915"),
+           F("Doch sein Schiff friert im Eis fest. Monate später wird es zerdrückt und sinkt.", "sh-sink"),
+           F("Achtundzwanzig Männer stehen auf dem Eis. Weit weg von jeder Hilfe.", "sh-ice"),
+           F("Shackleton ändert sein Ziel. Nicht mehr die Antarktis. Nur noch: Alle kommen heim.", "sh-goal"),
+           F("Mit einem kleinen Boot fährt er über tausend Kilometer durch eisige Stürme.", "sh-boat"),
+           F("Er holt Hilfe. Und kehrt zurück. Alle achtundzwanzig leben.", "sh-rescue"),
+           F("Das Ziel verfehlt. Alle gerettet. Was zählt für dich mehr: Ziel oder Team? Ein Wort.", "sh-end"),
+       ])),
 ]
 
 

@@ -1377,5 +1377,217 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "verlorener-hase",
+  "title": "Diesem Zeichner wird seine beste Figur weggenommen – und genau deshalb kennt ihn heute die ganze Welt",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "USA 1928",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DER VERLORENE",
+   "bottom": "HASE",
+   "tag": "USA 1928",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Diesem Zeichner wird seine beste Figur weggenommen. Und genau deshalb kennt ihn heute die ganze Welt. Walt Disney, 1928. ✏️",
+  "tags": [
+   "geschichte",
+   "motivation",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Diesem Zeichner wird seine beste Figur weggenommen. Und genau deshalb kennt ihn heute die ganze Welt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-hook"
+    }
+   },
+   {
+    "text": "Amerika, vor knapp hundert Jahren. Walt Disney hat Erfolg mit einem Zeichentrick-Hasen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-rabbit",
+     "label": "USA · 1928"
+    }
+   },
+   {
+    "text": "Er fährt nach New York. Er will einen neuen Vertrag.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-train"
+    }
+   },
+   {
+    "text": "Doch die Rechte am Hasen gehören nicht ihm. Sie gehören seinem Auftraggeber.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-contract"
+    }
+   },
+   {
+    "text": "Und der hat auch schon fast alle seine Zeichner abgeworben.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-leave"
+    }
+   },
+   {
+    "text": "Disney fährt mit leeren Händen nach Hause.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-empty"
+    }
+   },
+   {
+    "text": "Er fängt neu an. Mit einer neuen Figur. Diesmal gehört sie ihm.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-new"
+    }
+   },
+   {
+    "text": "Noch im selben Jahr wird sie ein Riesenerfolg. Manchmal ist ein Verlust der Anfang. Was hast du verloren? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "dis-end"
+    }
+   }
+  ],
+  "day": 14,
+  "id": "fb14-verlorener-hase",
+  "date": "2026-12-05",
+  "weekday": "Sa",
+  "post_time": "12:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 99,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#motivation",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Diesem Zeichner wird seine beste Figur weggenommen. Und genau deshalb kennt ihn heute die ganze Welt. Walt Disney, 1928. ✏️\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #motivation #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Diesem Zeichner wird seine beste Figur weggenommen – und genau deshalb kennt ihn heute die… #shorts",
+  "yt_description": "Diesem Zeichner wird seine beste Figur weggenommen. Und genau… #geschichte #motivation #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "alle-achtundzwanzig",
+  "title": "Dieser Mann erreicht sein Ziel nie – und genau deshalb gilt er als großer Anführer",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "ANTARKTIS 1915",
+   "tick": null
+  },
+  "thumb": {
+   "top": "ALLE",
+   "bottom": "28",
+   "tag": "ANTARKTIS 1915",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Dieser Mann erreicht sein Ziel nie. Und genau deshalb gilt er als einer der größten Anführer. Shackleton, 1915. 🧊",
+  "tags": [
+   "geschichte",
+   "führung",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Mann erreicht sein Ziel nie. Und genau deshalb gilt er als einer der größten Anführer.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-hook"
+    }
+   },
+   {
+    "text": "Vor gut hundertzehn Jahren. Ernest Shackleton will als Erster die Antarktis durchqueren.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-sail",
+     "label": "ANTARKTIS · 1915"
+    }
+   },
+   {
+    "text": "Doch sein Schiff friert im Eis fest. Monate später wird es zerdrückt und sinkt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-sink"
+    }
+   },
+   {
+    "text": "Achtundzwanzig Männer stehen auf dem Eis. Weit weg von jeder Hilfe.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-ice"
+    }
+   },
+   {
+    "text": "Shackleton ändert sein Ziel. Nicht mehr die Antarktis. Nur noch: Alle kommen heim.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-goal"
+    }
+   },
+   {
+    "text": "Mit einem kleinen Boot fährt er über tausend Kilometer durch eisige Stürme.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-boat"
+    }
+   },
+   {
+    "text": "Er holt Hilfe. Und kehrt zurück. Alle achtundzwanzig leben.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-rescue"
+    }
+   },
+   {
+    "text": "Das Ziel verfehlt. Alle gerettet. Was zählt für dich mehr: Ziel oder Team? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "sh-end"
+    }
+   }
+  ],
+  "day": 15,
+  "id": "fb15-alle-achtundzwanzig",
+  "date": "2026-12-05",
+  "weekday": "Sa",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 102,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#führung",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Mann erreicht sein Ziel nie. Und genau deshalb gilt er als einer der größten Anführer. Shackleton, 1915. 🧊\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #führung #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Mann erreicht sein Ziel nie – und genau deshalb gilt er als großer Anführer #shorts",
+  "yt_description": "Dieser Mann erreicht sein Ziel nie. Und genau deshalb gilt er als… #geschichte #führung #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

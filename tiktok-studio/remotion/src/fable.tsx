@@ -615,6 +615,67 @@ const Garden: React.FC<{ t: number; dusk?: boolean }> = ({ t, dusk }) => (
   <g><DaySky t={t * 0.1} dusk={dusk} /><rect x={0} y={1500} width={W} height={H} fill={dusk ? "#3a4a34" : "#6a8a4a"} /><path d={`M0 1500 Q270 1440 540 1500 T${W} 1500 L${W} 1520 L0 1520 Z`} fill={dusk ? "#2a3a2a" : "#5a7a3a"} /></g>
 );
 
+// ---------- Bausteine für „Der verlorene Hase“ (Walt Disney, 1928) ----------
+const Bunny: React.FC<{ x: number; y: number; s?: number; t: number; c?: string; hop?: boolean }> = ({ x, y, s = 1, t, c = "#22252e", hop }) => (
+  <g transform={`translate(${x} ${y - (hop ? Math.abs(Math.sin(t * 6)) * 40 : 0)}) scale(${s})`}>
+    <ellipse cx={-22} cy={-150} rx={16} ry={60} fill={c} transform={`rotate(${-12 + Math.sin(t * 5) * 6} -22 -100)`} /><ellipse cx={22} cy={-150} rx={16} ry={60} fill={c} transform={`rotate(${12 - Math.sin(t * 5) * 6} 22 -100)`} />
+    <circle cx={0} cy={-70} r={46} fill={c} /><ellipse cx={0} cy={10} rx={40} ry={50} fill={c} />
+    <circle cx={-16} cy={-76} r={8} fill="#f4f1ea" /><circle cx={16} cy={-76} r={8} fill="#f4f1ea" /><path d="M-12 -52 Q0 -42 12 -52" stroke="#f4f1ea" strokeWidth={4} fill="none" />
+    <ellipse cx={-26} cy={60} rx={24} ry={12} fill={c} /><ellipse cx={26} cy={60} rx={24} ry={12} fill={c} />
+  </g>
+);
+const Sheet: React.FC<{ x: number; y: number; s?: number; rot?: number; children?: React.ReactNode }> = ({ x, y, s = 1, rot = 0, children }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><rect x={-190} y={-250} width={380} height={500} rx={8} fill="#f4f1ea" stroke="#c8c2b0" strokeWidth={5} />{children}</g>
+);
+const Studio: React.FC<{ t: number; dim?: boolean }> = ({ t, dim }) => (
+  <g>
+    <rect width={W} height={H} fill={dim ? "#2a2a3a" : "#4a3f36"} />
+    <rect x={120} y={880} width={300} height={360} rx={10} fill={dim ? "#1c2540" : "#8fb8d8"} /><rect x={262} y={880} width={10} height={360} fill="#3a3028" /><rect x={120} y={1052} width={300} height={10} fill="#3a3028" />
+    <rect x={0} y={1560} width={W} height={H} fill={dim ? "#1c1c28" : "#2f2822"} />
+    <rect x={140} y={1500} width={800} height={50} rx={8} fill="#8a5a2a" /><rect x={180} y={1550} width={30} height={260} fill="#6a4420" /><rect x={870} y={1550} width={30} height={260} fill="#6a4420" />
+    <circle cx={840} cy={1010} r={12 + Math.sin(t * 3) * 2} fill="#ffd98a" opacity={dim ? 0.3 : 0.9} /><rect x={836} y={860} width={8} height={140} fill="#22252e" />
+  </g>
+);
+const Train: React.FC<{ x: number; y: number; t: number; flip?: boolean }> = ({ x, y, t, flip }) => (
+  <g transform={`translate(${x} ${y + Math.sin(t * 14) * 3}) scale(${flip ? -1 : 1} 1)`}>
+    <rect x={-620} y={-170} width={300} height={150} rx={14} fill="#6a3a3a" /><rect x={-300} y={-170} width={300} height={150} rx={14} fill="#6a3a3a" />
+    {[-580, -480, -380, -260, -160, -60].map((wx, i) => <rect key={i} x={wx} y={-140} width={60} height={50} rx={6} fill="#ffd98a" />)}
+    <rect x={20} y={-150} width={260} height={130} rx={16} fill="#22252e" /><rect x={20} y={-230} width={110} height={90} rx={10} fill="#22252e" /><rect x={210} y={-220} width={40} height={80} fill="#22252e" />
+    {[0, 1, 2].map((i) => <circle key={i} cx={240 - i * 46 - ((t * 60) % 46)} cy={-250 - i * 44 - ((t * 60) % 46)} r={26 + i * 12} fill="#d9dde8" opacity={0.5 - i * 0.12} />)}
+    {[-560, -380, -240, -60, 70, 220].map((wx, i) => <g key={i} transform={`translate(${wx} -10) rotate(${t * 500})`}><circle r={30} fill="#111" /><rect x={-4} y={-30} width={8} height={60} fill="#aab0bf" /></g>)}
+  </g>
+);
+
+// ---------- Bausteine für „Alle achtundzwanzig“ (Shackleton, 1915–1916) ----------
+const PolarSea: React.FC<{ t: number; storm?: boolean; night?: boolean; y?: number }> = ({ t, storm, night, y = 1380 }) => (
+  <g>
+    <rect width={W} height={H} fill={night ? "#141a2e" : storm ? "#3a4456" : "#8fb4cc"} />
+    {!night && !storm && <circle cx={860} cy={520} r={70} fill="#f6f3e6" opacity={0.8} />}
+    <rect x={0} y={y} width={W} height={H} fill={storm ? "#1c3350" : "#2a5a80"} />
+    {Array.from({ length: 5 }, (_, i) => <path key={i} d={`M${-200 + ((t * (storm ? 300 : 60) + i * 320) % 1500)} ${y + 60 + i * 110} q60 ${storm ? -60 : -16} 120 0 q60 ${storm ? 60 : 16} 120 0`} stroke="#cfe0f5" strokeWidth={6} fill="none" opacity={0.4} />)}
+  </g>
+);
+const Floe: React.FC<{ x: number; y: number; w: number; t: number }> = ({ x, y, w, t }) => (
+  <g transform={`translate(${x} ${y + Math.sin(t * 1.3 + x) * 5})`}><path d={`M${-w / 2} 0 L${-w / 2 + 30} -34 L${w / 2 - 40} -40 L${w / 2} -6 L${w / 2 - 20} 22 L${-w / 2 + 16} 24 Z`} fill="#eef4fa" stroke="#b8cfe0" strokeWidth={5} /></g>
+);
+const Ship: React.FC<{ x: number; y: number; s?: number; t: number; tilt?: number; sink?: number; c?: string }> = ({ x, y, s = 1, t, tilt = 0, sink = 0, c = "#3a2a22" }) => (
+  <g transform={`translate(${x} ${y + sink * 420 + Math.sin(t * 1.6) * 4}) rotate(${tilt}) scale(${s})`}>
+    {[-110, 0, 110].map((mx, i) => <g key={i}><rect x={mx - 6} y={-360 + i * 20} width={12} height={360 - i * 20} fill="#2a2018" /><rect x={mx - 70} y={-300 + i * 20} width={140} height={8} fill="#2a2018" /><rect x={mx - 56} y={-200 + i * 10} width={112} height={8} fill="#2a2018" /></g>)}
+    <path d="M-230 -70 L250 -70 L300 -110 L210 20 L-190 20 Z" fill={c} /><rect x={-230} y={-78} width={480} height={12} fill="#8a6a3a" />
+    <rect x={-60} y={-120} width={110} height={50} fill="#5a4634" />
+  </g>
+);
+const Tiny: React.FC<{ x: number; y: number; t: number; wave?: boolean; c?: string }> = ({ x, y, t, wave, c = "#22252e" }) => (
+  <g transform={`translate(${x} ${y})`}><rect x={-9} y={-44} width={18} height={44} rx={8} fill={c} /><circle cx={0} cy={-56} r={12} fill={c} />{wave && <rect x={6} y={-74} width={7} height={34} rx={3} fill={c} transform={`rotate(${20 + Math.sin(t * 9 + x) * 25} 8 -44)`} />}</g>
+);
+const Lifeboat: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${Math.sin(t * 2.4) * 12}) scale(${s})`}>
+    <rect x={-5} y={-170} width={10} height={170} fill="#2a2018" /><path d="M5 -165 L110 -40 L5 -40 Z" fill="#e8e0cc" />
+    <path d="M-130 -30 L130 -30 L96 26 L-96 26 Z" fill="#5a4634" />
+    {[-70, -35, 0, 40, 75].map((px, i) => <circle key={i} cx={px} cy={-40} r={13} fill="#22252e" />)}
+  </g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -1836,6 +1897,207 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           <rect x={0} y={1500} width={W} height={H} fill="#141a2a" />
           <Palace b={1} dark />
           <Stone x={540} y={1740} s={lerp(2, 2.4, k)} glow={0.6 + Math.sin(t * 3) * 0.3} />
+        </g>
+      );
+      break;
+    }
+    case "dis-hook": { // Hook: eine Hand zieht das Blatt mit dem Hasen weg
+      const p = ease((t - 1.0) / 1.4);
+      body = (
+        <g>
+          <Studio t={t} />
+          <Sheet x={lerp(540, 1500, p)} y={lerp(1240, 900, p)} rot={lerp(-4, 30, p)} s={1.1}><Bunny x={0} y={60} s={1.5} t={t} /></Sheet>
+          <g transform={`translate(${lerp(1300, 1500, p) - (1 - clamp(t / 0.9)) * -300} ${lerp(1200, 880, p)})`}><rect x={-520} y={-40} width={420} height={90} rx={40} fill="#22252e" transform={`translate(${-(clamp(t / 0.9)) * 300 + 300} 0)`} /><circle cx={-520 - clamp(t / 0.9) * 300 + 300} cy={5} r={56} fill={LIGHT} /></g>
+          <Man x={300} y={1900} s={0.95} t={t} coat="#5a4a3a" shake={t > 1.2} />
+        </g>
+      );
+      break;
+    }
+    case "dis-rabbit": { // 1928: Erfolg mit einem Trickfilm-Hasen (Leinwand)
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#1a1620" />
+          {fab.label && <Label text={fab.label} t={t} />}
+          <rect x={140} y={920} width={800} height={600} rx={10} fill="#e8e0cc" />
+          <rect x={140} y={1400} width={800} height={10} fill="#22252e" />
+          <Bunny x={lerp(300, 780, (t * 0.3) % 1)} y={1330} s={1.3} t={t} hop />
+          <rect x={140} y={920} width={800} height={600} rx={10} fill="#fff" opacity={0.06 + (Math.floor(t * 12) % 2) * 0.05} />
+          {Array.from({ length: 9 }, (_, i) => <g key={i} transform={`translate(${110 + i * 108} ${1720 + (i % 2) * 70 - Math.abs(Math.sin(t * 6 + i)) * 12})`}><circle r={40} fill="#0b0a10" /><rect x={-46} y={36} width={92} height={200} rx={20} fill="#0b0a10" /></g>)}
+        </g>
+      );
+      break;
+    }
+    case "dis-train": { // er fährt nach New York
+      body = (
+        <g>
+          <DaySky t={t * 0.1} />
+          <City y={1420} t={t} dim={0.9} />
+          <rect x={0} y={1420} width={W} height={H} fill="#4a5a3a" />
+          <rect x={0} y={1640} width={W} height={14} fill="#2a2d38" />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={(((i * 110 - t * 600) % 1320) + 1320) % 1320 - 60} y={1654} width={40} height={14} fill="#5a4634" />)}
+          <Train x={lerp(300, 700, ease(k))} y={1640} t={t} />
+        </g>
+      );
+      break;
+    }
+    case "dis-contract": { // die Rechte gehören dem Auftraggeber: Vertrag mit Stempel
+      const st = clamp((t - 1.4) / 0.25);
+      body = (
+        <g>
+          <Studio t={t} dim />
+          <Sheet x={540} y={1240} s={1.25} rot={-3}>
+            {Array.from({ length: 6 }, (_, i) => <rect key={i} x={-140} y={-190 + i * 44} width={i === 5 ? 160 : 280} height={12} rx={6} fill="#b8b2a0" />)}
+            <g transform="translate(-90 150) scale(0.5)"><Bunny x={0} y={0} t={0} /></g>
+            <g opacity={st} transform={`translate(70 120) rotate(-14) scale(${lerp(2.2, 1, st)})`}><rect x={-120} y={-44} width={240} height={88} rx={10} fill="none" stroke="#e23b2e" strokeWidth={10} /><text x={0} y={18} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={54} fill="#e23b2e">NICHT DEINS</text></g>
+          </Sheet>
+        </g>
+      );
+      break;
+    }
+    case "dis-leave": { // fast alle Zeichner gehen: leere Tische
+      body = (
+        <g>
+          <Studio t={t} dim />
+          {[0, 1, 2, 3].map((i) => <Walker key={i} x={lerp(260 + i * 170, 1250 + i * 120, ease((t - 0.3 - i * 0.35) / 2))} y={1800 + (i % 2) * 60} s={0.6} t={t + i} skin={LIGHT} coat={["#4a5a7a", "#7a4a3a", "#5a6a4a", "#8a6a3a"][i]} />)}
+          {[250, 450, 650, 850].map((x, i) => <g key={i}><rect x={x - 60} y={1440} width={120} height={60} rx={6} fill="#f4f1ea" transform={`rotate(-4 ${x} 1470)`} /></g>)}
+          <Man x={190} y={1880} s={0.8} t={t} coat="#5a4a3a" />
+        </g>
+      );
+      break;
+    }
+    case "dis-empty": { // Rückfahrt mit leeren Händen (Abend)
+      body = (
+        <g>
+          <Night t={t} moon={[820, 360]} />
+          <rect x={0} y={1420} width={W} height={H} fill="#141a2a" />
+          <rect x={0} y={1640} width={W} height={14} fill="#2a2d38" />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={(((i * 110 + t * 600) % 1320) + 1320) % 1320 - 60} y={1654} width={40} height={14} fill="#3a3028" />)}
+          <Train x={lerp(760, 380, ease(k))} y={1640} t={t} flip />
+        </g>
+      );
+      break;
+    }
+    case "dis-new": { // leeres Blatt, der Stift zeichnet etwas Neues – diesmal mit Schloss: seins
+      const d = clamp((t - 0.5) / 1.6);
+      const lock = clamp((t - 2.4) / 0.4);
+      body = (
+        <g>
+          <Studio t={t} />
+          <circle cx={540} cy={1240} r={lerp(300, 380, k)} fill="#ffd98a" opacity={0.18} />
+          <Sheet x={540} y={1240} s={1.15}>
+            <circle cx={0} cy={-20} r={110} fill="none" stroke="#22252e" strokeWidth={10} strokeDasharray={`${d * 700} 700`} transform="rotate(-90 0 -20)" />
+            <g opacity={lock} transform="translate(110 170)"><rect x={-34} y={-10} width={68} height={56} rx={8} fill="#d9a13a" /><path d="M-20 -10 v-20 a20 20 0 0 1 40 0 v20" stroke="#d9a13a" strokeWidth={10} fill="none" /></g>
+          </Sheet>
+          <g transform={`translate(${540 + Math.cos(d * 6.28 - 1.57) * 126} ${1217 + Math.sin(d * 6.28 - 1.57) * 126}) rotate(30)`}><rect x={-10} y={-200} width={20} height={180} fill="#d9a13a" /><path d="M-10 -20 L0 6 L10 -20 Z" fill="#22252e" /></g>
+        </g>
+      );
+      break;
+    }
+    case "dis-end": { // volles Kino jubelt vor einer hellen Leinwand (Figur bleibt unsichtbar: nur Licht)
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#1a1620" />
+          <rect x={140} y={920} width={800} height={600} rx={10} fill="#fff6dc" opacity={0.85 + Math.sin(t * 10) * 0.05} />
+          {Array.from({ length: 10 }, (_, i) => <path key={i} d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z" fill="#ffd98a" opacity={0.5 + Math.sin(t * 5 + i) * 0.5} transform={`translate(${200 + (i * 173) % 700} ${980 + (i * 97) % 480})`} />)}
+          {Array.from({ length: 9 }, (_, i) => <g key={i} transform={`translate(${110 + i * 108} ${1720 + (i % 2) * 70 - Math.abs(Math.sin(t * 8 + i)) * 26})`}><circle r={40} fill="#0b0a10" /><rect x={-46} y={36} width={92} height={200} rx={20} fill="#0b0a10" /><rect x={-70} y={-70} width={18} height={110} rx={9} fill="#0b0a10" transform="rotate(-20)" /><rect x={52} y={-70} width={18} height={110} rx={9} fill="#0b0a10" transform="rotate(20)" /></g>)}
+        </g>
+      );
+      break;
+    }
+    case "sh-hook": { // Hook: das Schiff wird vom Eis zerdrückt und kippt
+      body = (
+        <g>
+          <PolarSea t={t} />
+          <rect x={0} y={1400} width={W} height={H} fill="#eef4fa" />
+          <Ship x={540} y={1470} s={1.2} t={t} tilt={lerp(0, 24, ease(k))} sink={lerp(0, 0.18, k)} />
+          {[[-1, 300], [1, 780]].map(([d, x], i) => <path key={i} d={`M${x - 220} 1420 L${x} ${1330 - k * 40} L${x + 220} 1420 L${x + 220} 1560 L${x - 220} 1560 Z`} fill="#dfe9f2" stroke="#b8cfe0" strokeWidth={6} transform={`translate(${-d * lerp(120, 0, ease(k))} 0)`} />)}
+          {Array.from({ length: 8 }, (_, i) => <rect key={i} x={540 + Math.cos(i * 0.9) * 200 * k} y={1380 - Math.abs(Math.sin(i * 1.3)) * 160 * Math.sin(k * Math.PI)} width={14} height={14} fill="#fff" />)}
+        </g>
+      );
+      break;
+    }
+    case "sh-sail": { // das Schiff fährt zwischen Eisschollen nach Süden
+      body = (
+        <g>
+          <PolarSea t={t} />
+          {fab.label && <Label text={fab.label} t={t} />}
+          <Ship x={lerp(200, 620, ease(k))} y={1440} s={0.95} t={t} />
+          {[0, 1, 2, 3].map((i) => <Floe key={i} x={(((i * 330 - t * 90) % 1400) + 1400) % 1400 - 150} y={1560 + (i % 2) * 150} w={200 + i * 40} t={t} />)}
+        </g>
+      );
+      break;
+    }
+    case "sh-sink": { // festgefroren, dann sinkt es
+      const s = clamp((t - dur * 0.45) / (dur * 0.5));
+      body = (
+        <g>
+          <PolarSea t={t} storm />
+          <rect x={0} y={1400} width={W} height={H} fill="#dfe9f2" />
+          <ellipse cx={540} cy={1480} rx={330} ry={60} fill="#1c3350" />
+          <Ship x={540} y={1470} s={1.1} t={t} tilt={lerp(8, 34, s)} sink={ease(s) * 1.1} />
+          <rect x={0} y={1500} width={W} height={H} fill="#dfe9f2" />
+          <ellipse cx={540} cy={1500} rx={330} ry={34} fill="#1c3350" />
+        </g>
+      );
+      break;
+    }
+    case "sh-ice": { // 28 Männer auf dem Eis
+      const n = Math.round(lerp(1, 28, ease((t - 0.2) / 1.6)));
+      body = (
+        <g>
+          <PolarSea t={t} storm />
+          <rect x={0} y={1400} width={W} height={H} fill="#dfe9f2" />
+          <BigClock text={String(n)} sub="MÄNNER" />
+          {Array.from({ length: n }, (_, i) => <Tiny key={i} x={130 + (i % 10) * 90 + (Math.floor(i / 10) % 2) * 40} y={1540 + Math.floor(i / 10) * 110} t={t} />)}
+          {Array.from({ length: 30 }, (_, i) => <circle key={i} cx={((i * 173 + t * 500) % (W + 100)) - 50} cy={((i * 97 + t * 260) % 1100) + 800} r={5} fill="#fff" opacity={0.7} />)}
+        </g>
+      );
+      break;
+    }
+    case "sh-goal": { // neues Ziel: nicht mehr die Antarktis, sondern alle heimbringen
+      const x = clamp((t - 1.0) / 0.4), h = clamp((t - 2.6) / 0.5);
+      body = (
+        <g>
+          <PolarSea t={t} night />
+          <rect x={0} y={1400} width={W} height={H} fill="#b8c8d8" />
+          <g transform="translate(300 1250)" opacity={1 - h * 0.6}><rect x={-6} y={-200} width={12} height={260} fill="#22252e" /><path d="M6 -200 L150 -150 L6 -100 Z" fill="#e23b2e" />
+            <g stroke="#e23b2e" strokeWidth={22} strokeLinecap="round" opacity={x}><line x1={-110} y1={-230} x2={lerp(-110, 190, x)} y2={lerp(-230, 70, x)} /><line x1={190} y1={-230} x2={lerp(190, -110, x)} y2={lerp(-230, 70, x)} /></g></g>
+          <g transform={`translate(760 1250) scale(${lerp(0.6, 1.15, ease(h))})`} opacity={h}><circle r={190} fill="#ffd98a" opacity={0.25} /><rect x={-90} y={-60} width={180} height={130} fill="#f4f1ea" /><path d="M-120 -60 L0 -160 L120 -60 Z" fill="#a8502a" /><rect x={-22} y={0} width={44} height={70} fill="#5a4634" /></g>
+          <Man x={540} y={1880} s={0.9} t={t} coat="#3a4a5a" cap arm={h * 120} />
+        </g>
+      );
+      break;
+    }
+    case "sh-boat": { // kleines Boot in riesigen Wellen
+      const bx = lerp(200, 860, k);
+      body = (
+        <g>
+          <PolarSea t={t} storm y={1300} />
+          <BigClock text="1.300 km" sub="IM OFFENEN BOOT" />
+          {[0, 1].map((i) => <path key={i} d={`M-200 ${1500 + i * 140} ${Array.from({ length: 8 }, (_, j) => `q100 ${-180 * Math.sin(t * 2 + j + i)} 200 0`).join(" ")} L${W + 400} ${H} L-200 ${H} Z`} fill={i ? "#16304a" : "#22466a"} transform={`translate(${-((t * 120) % 200)} 0)`} />)}
+          <Lifeboat x={bx} y={1470 + Math.sin(t * 2 + bx / 100) * 70} t={t} s={1.1} />
+          {Array.from({ length: 40 }, (_, i) => <line key={i} x1={(i * 173) % W} y1={((i * 97 + t * 1700) % 1300) + 600} x2={(i * 173) % W - 30} y2={((i * 97 + t * 1700) % 1300) + 660} stroke="#cfe0f5" strokeWidth={4} opacity={0.4} />)}
+        </g>
+      );
+      break;
+    }
+    case "sh-rescue": { // Rettung: Schiff kommt, alle 28 winken
+      body = (
+        <g>
+          <PolarSea t={t} />
+          <BigClock text="28 / 28" sub="ALLE LEBEN" c="#ffd98a" />
+          <Ship x={lerp(-300, 330, ease(k))} y={1470} s={0.8} t={t} c="#22252e" />
+          <path d="M560 1560 L640 1440 L1080 1420 L1080 1700 L560 1700 Z" fill="#eef4fa" stroke="#b8cfe0" strokeWidth={6} />
+          {Array.from({ length: 28 }, (_, i) => <Tiny key={i} x={650 + (i % 7) * 58} y={1500 + Math.floor(i / 7) * 56} t={t} wave />)}
+        </g>
+      );
+      break;
+    }
+    case "sh-end": { // Abend: Fahne durchgestrichen bleibt zurück, das Schiff fährt heim
+      body = (
+        <g>
+          <PolarSea t={t} night />
+          <circle cx={820} cy={420} r={80} fill="#f6f3e6" />
+          <Ship x={lerp(300, 700, k)} y={1470} s={0.7} t={t} c="#0b101c" />
+          {[0, 1, 2].map((i) => <Floe key={i} x={150 + i * 380} y={1620 + (i % 2) * 120} w={240} t={t} />)}
         </g>
       );
       break;
