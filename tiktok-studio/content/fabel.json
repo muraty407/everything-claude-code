@@ -1589,5 +1589,217 @@
   "short": true,
   "music": "fabel/dark1.wav",
   "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "letzte-nachricht",
+  "title": "Dieser Mann könnte weglaufen – er bleibt an seinem Telegrafen",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "HALIFAX 1917",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DIE LETZTE",
+   "bottom": "NACHRICHT",
+   "tag": "HALIFAX 1917",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "city:night"
+  },
+  "caption": "Dieser Mann könnte weglaufen. Er bleibt an seinem Telegrafen. Heute vor 109 Jahren in Halifax. 📡",
+  "tags": [
+   "geschichte",
+   "mut",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Mann könnte weglaufen. Er bleibt an seinem Telegrafen. Und genau deshalb kennt Kanada bis heute seinen Namen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-hook"
+    }
+   },
+   {
+    "text": "Halifax, heute vor hundertneun Jahren. Im Hafen stoßen zwei Schiffe zusammen. Eines ist voll mit Sprengstoff.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-ships",
+     "label": "HALIFAX · 6.12.1917"
+    }
+   },
+   {
+    "text": "Es brennt. Und es treibt auf die Stadt zu.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-fire"
+    }
+   },
+   {
+    "text": "Vince Coleman arbeitet im Bahnhof direkt daneben. Er weiß, was das Schiff geladen hat. Er rennt los.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-run"
+    }
+   },
+   {
+    "text": "Dann fällt ihm ein: Gleich kommt ein Zug. Mit dreihundert Menschen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-train"
+    }
+   },
+   {
+    "text": "Er kehrt um. Er tippt eine Warnung. Und am Ende: Lebt wohl, Jungs.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-key"
+    }
+   },
+   {
+    "text": "Der Zug erreicht den Hafen nie. Und jeder Bahnhof weiß sofort: Halifax braucht Hilfe.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-stop"
+    }
+   },
+   {
+    "text": "Coleman überlebt den Tag nicht. Seine Nachricht schon. Wärst du umgekehrt? Ja oder nein.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "hx-end"
+    }
+   }
+  ],
+  "day": 16,
+  "id": "fb16-letzte-nachricht",
+  "date": "2026-12-06",
+  "weekday": "So",
+  "post_time": "12:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 112,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#mut",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Mann könnte weglaufen. Er bleibt an seinem Telegrafen. Heute vor 109 Jahren in Halifax. 📡\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #mut #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Mann könnte weglaufen – er bleibt an seinem Telegrafen #shorts",
+  "yt_description": "Dieser Mann könnte weglaufen. Er bleibt an seinem Telegrafen. Heute vor… #geschichte #mut #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
+ },
+ {
+  "slug": "der-schimmel",
+  "title": "Dieser Forscher räumt sein Labor nicht auf – und genau deshalb leben heute Millionen",
+  "accent": "#ffd98a",
+  "hud": {
+   "label": "LONDON 1928",
+   "tick": null
+  },
+  "thumb": {
+   "top": "DER",
+   "bottom": "SCHIMMEL",
+   "tag": "LONDON 1928",
+   "kicker": "WAHRE GESCHICHTE",
+   "scene": "room:dark"
+  },
+  "caption": "Dieser Forscher räumt sein Labor nicht auf. Und genau deshalb leben heute Millionen Menschen. Wahre Geschichte von 1928. 🧫",
+  "tags": [
+   "geschichte",
+   "medizin",
+   "wahregeschichte",
+   "wissen"
+  ],
+  "segments": [
+   {
+    "text": "Dieser Forscher räumt sein Labor nicht auf. Und genau deshalb leben heute Millionen Menschen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-hook"
+    }
+   },
+   {
+    "text": "London, vor knapp hundert Jahren. Alexander Fleming fährt in den Urlaub. Seine Schalen mit Bakterien bleiben einfach stehen.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-leave",
+     "label": "LONDON · 1928"
+    }
+   },
+   {
+    "text": "Als er zurückkommt, ist eine Schale verschimmelt.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-mold"
+    }
+   },
+   {
+    "text": "Eigentlich Müll. Aber er sieht genauer hin.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-look"
+    }
+   },
+   {
+    "text": "Rund um den Schimmel sind alle Bakterien verschwunden.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-ring"
+    }
+   },
+   {
+    "text": "Kaum jemand interessiert sich dafür. Über zehn Jahre lang.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-ignore"
+    }
+   },
+   {
+    "text": "Dann machen andere Forscher daraus ein Medikament. Penicillin.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-pill"
+    }
+   },
+   {
+    "text": "Es hat Millionen gerettet. Alles wegen einer schmutzigen Schale. Welcher Fehler hat dir schon geholfen? Ein Wort.",
+    "scene": "space:stars",
+    "fab": {
+     "kind": "pen-end"
+    }
+   }
+  ],
+  "day": 17,
+  "id": "fb17-der-schimmel",
+  "date": "2026-12-06",
+  "weekday": "So",
+  "post_time": "20:00",
+  "series": "ZEITZEUGE",
+  "next": "",
+  "word_count": 88,
+  "badge": "WAHRE GESCHICHTE",
+  "brand": "ZEITZEUGE",
+  "hashtags": [
+   "#geschichte",
+   "#medizin",
+   "#wahregeschichte",
+   "#waswärewenn",
+   "#zeitzeuge"
+  ],
+  "ig_caption": "Dieser Forscher räumt sein Labor nicht auf. Und genau deshalb leben heute Millionen Menschen. Wahre Geschichte von 1928. 🧫\n\nSchreib deine Antwort in die Kommentare 👇\nFolge für jeden Tag ein neues Szenario ⏳\n\n#geschichte #medizin #wahregeschichte #zeitzeuge #wissen",
+  "yt_title": "Dieser Forscher räumt sein Labor nicht auf – und genau deshalb leben heute Millionen #shorts",
+  "yt_description": "Dieser Forscher räumt sein Labor nicht auf. Und genau deshalb leben… #geschichte #medizin #shorts",
+  "fable": true,
+  "short": true,
+  "music": "fabel/dark1.wav",
+  "pin": "Kennst du so ein Beispiel aus deinem Alltag? Schreib es in die Kommentare 👇"
  }
 ]

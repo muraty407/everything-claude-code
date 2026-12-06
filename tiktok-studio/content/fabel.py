@@ -291,6 +291,42 @@ FABELN = [
            F("Er holt Hilfe. Und kehrt zurück. Alle achtundzwanzig leben.", "sh-rescue"),
            F("Das Ziel verfehlt. Alle gerettet. Was zählt für dich mehr: Ziel oder Team? Ein Wort.", "sh-end"),
        ])),
+    # Quellen: https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion · https://en.wikipedia.org/wiki/Vince_Coleman_(train_dispatcher)
+    # · https://thecanadianencyclopedia.ca/en/article/halifax-explosion (6.12.1917; Zug Nr. 10, ca. 300 Menschen; Wortlaut der Nachricht und Wirkung auf den Zug umstritten → vorsichtig formuliert)
+    ("2026-12-06", "12:00",
+     V("letzte-nachricht", "Dieser Mann könnte weglaufen – er bleibt an seinem Telegrafen", "#ffd98a",
+       ("HALIFAX 1917", None),
+       ("DIE LETZTE", "NACHRICHT", "HALIFAX 1917", "WAHRE GESCHICHTE", "city:night"),
+       "Dieser Mann könnte weglaufen. Er bleibt an seinem Telegrafen. Heute vor 109 Jahren in Halifax. 📡",
+       ["geschichte", "mut", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Mann könnte weglaufen. Er bleibt an seinem Telegrafen. Und genau deshalb kennt Kanada bis heute seinen Namen.", "hx-hook"),
+           F("Halifax, heute vor hundertneun Jahren. Im Hafen stoßen zwei Schiffe zusammen. Eines ist voll mit Sprengstoff.", "hx-ships", "HALIFAX · 6.12.1917"),
+           F("Es brennt. Und es treibt auf die Stadt zu.", "hx-fire"),
+           F("Vince Coleman arbeitet im Bahnhof direkt daneben. Er weiß, was das Schiff geladen hat. Er rennt los.", "hx-run"),
+           F("Dann fällt ihm ein: Gleich kommt ein Zug. Mit dreihundert Menschen.", "hx-train"),
+           F("Er kehrt um. Er tippt eine Warnung. Und am Ende: Lebt wohl, Jungs.", "hx-key"),
+           F("Der Zug erreicht den Hafen nie. Und jeder Bahnhof weiß sofort: Halifax braucht Hilfe.", "hx-stop"),
+           F("Coleman überlebt den Tag nicht. Seine Nachricht schon. Wärst du umgekehrt? Ja oder nein.", "hx-end"),
+       ])),
+    # Quellen: https://www.pbs.org/newshour/health/the-real-story-behind-the-worlds-first-antibiotic · https://sciencehistory.org/education/scientific-biographies/alexander-fleming/
+    # · https://www.worldhistory.org/article/2490/discovery_of_penicillin/ (Sept. 1928, St Mary's London; Bedeutung erst 1940 durch Florey und Chain erkannt; Nobelpreis 1945)
+    ("2026-12-06", "20:00",
+     V("der-schimmel", "Dieser Forscher räumt sein Labor nicht auf – und genau deshalb leben heute Millionen", "#ffd98a",
+       ("LONDON 1928", None),
+       ("DER", "SCHIMMEL", "LONDON 1928", "WAHRE GESCHICHTE", "room:dark"),
+       "Dieser Forscher räumt sein Labor nicht auf. Und genau deshalb leben heute Millionen Menschen. Wahre Geschichte von 1928. 🧫",
+       ["geschichte", "medizin", "wahregeschichte", "wissen"],
+       [
+           F("Dieser Forscher räumt sein Labor nicht auf. Und genau deshalb leben heute Millionen Menschen.", "pen-hook"),
+           F("London, vor knapp hundert Jahren. Alexander Fleming fährt in den Urlaub. Seine Schalen mit Bakterien bleiben einfach stehen.", "pen-leave", "LONDON · 1928"),
+           F("Als er zurückkommt, ist eine Schale verschimmelt.", "pen-mold"),
+           F("Eigentlich Müll. Aber er sieht genauer hin.", "pen-look"),
+           F("Rund um den Schimmel sind alle Bakterien verschwunden.", "pen-ring"),
+           F("Kaum jemand interessiert sich dafür. Über zehn Jahre lang.", "pen-ignore"),
+           F("Dann machen andere Forscher daraus ein Medikament. Penicillin.", "pen-pill"),
+           F("Es hat Millionen gerettet. Alles wegen einer schmutzigen Schale. Welcher Fehler hat dir schon geholfen? Ein Wort.", "pen-end"),
+       ])),
 ]
 
 

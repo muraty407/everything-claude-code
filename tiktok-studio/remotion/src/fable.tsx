@@ -676,6 +676,63 @@ const Lifeboat: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x
   </g>
 );
 
+// ---------- Bausteine für „Die letzte Nachricht“ (Vince Coleman, Halifax 1917) ----------
+const Harbour: React.FC<{ t: number; dusk?: boolean; children?: React.ReactNode }> = ({ t, dusk, children }) => (
+  <g>
+    <DaySky t={t * 0.1} dusk={dusk} />
+    <rect x={0} y={1400} width={W} height={H} fill={dusk ? "#22405a" : "#2f6a94"} />
+    {Array.from({ length: 5 }, (_, i) => <path key={i} d={`M${-200 + ((t * 50 + i * 320) % 1500)} ${1470 + i * 100} q60 -14 120 0 q60 14 120 0`} stroke="#cfe0f5" strokeWidth={5} fill="none" opacity={0.35} />)}
+    {children}
+  </g>
+);
+const Steamer: React.FC<{ x: number; y: number; s?: number; t: number; flip?: boolean; c?: string; fire?: boolean }> = ({ x, y, s = 1, t, flip, c = "#2a2d38", fire }) => (
+  <g transform={`translate(${x} ${y + Math.sin(t * 1.5 + x) * 4}) scale(${flip ? -s : s} ${s})`}>
+    <path d="M-240 -70 L230 -70 L290 -100 L220 20 L-200 20 Z" fill={c} /><rect x={-240} y={-78} width={470} height={12} fill="#8a3a2a" />
+    <rect x={-120} y={-150} width={200} height={80} fill="#d9dde8" /><rect x={-40} y={-240} width={50} height={96} fill="#111" /><rect x={-40} y={-226} width={50} height={16} fill="#e23b2e" />
+    {!fire && [0, 1, 2].map((i) => <circle key={i} cx={-20 - i * 40 - ((t * 40) % 40)} cy={-270 - i * 40} r={24 + i * 10} fill="#d9dde8" opacity={0.45 - i * 0.1} />)}
+    {fire && <Flames x={-200} y={-70} w={400} h={260} t={t} n={7} />}
+    {fire && [0, 1, 2, 3].map((i) => <circle key={i} cx={-40 - i * 50 - ((t * 60) % 50)} cy={-330 - i * 70} r={50 + i * 22} fill="#1a1414" opacity={0.6 - i * 0.12} />)}
+  </g>
+);
+const Pier: React.FC = () => (<g><rect x={0} y={1560} width={W} height={H} fill="#3a3f4a" /><rect x={0} y={1560} width={W} height={18} fill="#5a4634" /></g>);
+const TeleKey: React.FC<{ x: number; y: number; s?: number; t: number; tap?: boolean }> = ({ x, y, s = 1, t, tap }) => {
+  const d = tap ? (Math.sin(t * 16) > 0.2 ? 1 : 0) : 0;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <rect x={-150} y={0} width={300} height={36} rx={8} fill="#5a4634" />
+      <rect x={-110} y={-50 + d * 0} width={220} height={14} rx={6} fill="#d9a13a" transform={`rotate(${-6 + d * 6} 90 -43)`} />
+      <circle cx={-100} cy={-66 + d * 22} r={26} fill="#22252e" /><rect x={84} y={-50} width={14} height={50} fill="#aab0bf" /><rect x={-104} y={-20 + d * 0} width={8} height={20} fill="#aab0bf" />
+      {tap && d === 1 && <g stroke="#ffd98a" strokeWidth={6}><line x1={-150} y1={-90} x2={-180} y2={-120} /><line x1={-100} y1={-110} x2={-100} y2={-150} /><line x1={-50} y1={-90} x2={-20} y2={-120} /></g>}
+    </g>
+  );
+};
+const Morse: React.FC<{ t: number; y: number; x0?: number; x1?: number }> = ({ t, y, x0 = 0, x1 = W }) => (
+  <g>
+    <line x1={x0} y1={y} x2={x1} y2={y} stroke="#2a2d38" strokeWidth={6} />
+    {Array.from({ length: 9 }, (_, i) => { const p = ((t * 0.5 + i * 0.11) % 1); const dash = i % 3 === 1; return <rect key={i} x={lerp(x0, x1, p) - (dash ? 30 : 9)} y={y - 9} width={dash ? 60 : 18} height={18} rx={9} fill="#ffd98a" />; })}
+  </g>
+);
+
+// ---------- Bausteine für „Der Schimmel“ (Alexander Fleming, 1928) ----------
+const Lab: React.FC<{ t: number; dim?: boolean }> = ({ t, dim }) => (
+  <g>
+    <rect width={W} height={H} fill={dim ? "#26303a" : "#5a7078"} />
+    <rect x={640} y={860} width={300} height={380} rx={10} fill={dim ? "#1c2540" : "#bfe0ee"} /><rect x={786} y={860} width={8} height={380} fill="#3a4a50" /><rect x={640} y={1046} width={300} height={8} fill="#3a4a50" />
+    <rect x={100} y={980} width={380} height={16} fill="#3a4a50" />{[0, 1, 2, 3].map((i) => <rect key={i} x={130 + i * 90} y={980 - 90 - (i % 2) * 30} width={50} height={90 + (i % 2) * 30} rx={8} fill={["#8fc0a0", "#d9a13a", "#a0b8d8", "#c08a8a"][i]} opacity={0.8} />)}
+    <rect x={0} y={1500} width={W} height={H} fill={dim ? "#1c242c" : "#3a4a50"} /><rect x={0} y={1500} width={W} height={40} fill="#d8d2c0" />
+  </g>
+);
+const Dish: React.FC<{ x: number; y: number; s?: number; t: number; mold?: number; ring?: number; glow?: number; dust?: number }> = ({ x, y, s = 1, t, mold = 0, ring = 0, glow = 0, dust = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {glow > 0 && <circle r={230} fill="#ffd98a" opacity={glow * 0.3} />}
+    <circle r={180} fill="#e8e0b8" stroke="#f4f1ea" strokeWidth={16} />
+    {Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, r = 30 + ((i * 53) % 130); const bx = Math.cos(a) * r, by = Math.sin(a) * r; const dm = Math.hypot(bx - 60, by + 50); return <circle key={i} cx={bx} cy={by} r={11} fill="#c8a03a" opacity={dm < 60 + ring * 110 ? 1 - clamp(ring * 2) : 1} />; })}
+    {mold > 0 && <g transform={`translate(60 -50) scale(${mold})`}><circle r={54} fill="#7aa88a" /><circle r={36} fill="#9ac8a8" /><circle cx={-30} cy={30} r={22} fill="#7aa88a" /><circle cx={34} cy={24} r={18} fill="#7aa88a" /><circle r={14} fill="#eef4ee" /></g>}
+    {ring > 0 && <circle cx={60} cy={-50} r={60 + ring * 110} fill="none" stroke="#ffd98a" strokeWidth={6} strokeDasharray="16 14" opacity={ring} transform={`rotate(${t * 30} 60 -50)`} />}
+    {dust > 0 && <circle r={184} fill="#8a8a80" opacity={dust * 0.5} />}
+  </g>
+);
+
 // ---------- Szenen ----------
 export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab, t, dur }) => {
   const k = dur > 0 ? clamp(t / dur) : 0;
@@ -2098,6 +2155,201 @@ export const FableScene: React.FC<{ fab: Fab; t: number; dur: number }> = ({ fab
           <circle cx={820} cy={420} r={80} fill="#f6f3e6" />
           <Ship x={lerp(300, 700, k)} y={1470} s={0.7} t={t} c="#0b101c" />
           {[0, 1, 2].map((i) => <Floe key={i} x={150 + i * 380} y={1620 + (i % 2) * 120} w={240} t={t} />)}
+        </g>
+      );
+      break;
+    }
+    case "hx-hook": { // Hook: er bleibt am Telegrafen, draußen rennen alle weg
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#3a322c" />
+          <rect x={120} y={900} width={840} height={420} rx={12} fill="#e8a05a" /><rect x={120} y={900} width={840} height={420} rx={12} fill="#e23b2e" opacity={0.25 + Math.sin(t * 7) * 0.15} />
+          {[0, 1, 2, 3].map((i) => <g key={i} transform="translate(0 -380)"><Runner x={(((1200 - t * 520 - i * 300) % 1500) + 1500) % 1500 - 200} y={1690} s={0.55} t={t + i} flip shirt="#22252e" skin="#22252e" /></g>)}
+          <rect x={120} y={900} width={840} height={420} rx={12} fill="none" stroke="#2a2018" strokeWidth={22} /><rect x={530} y={900} width={16} height={420} fill="#2a2018" />
+          <rect x={0} y={1560} width={W} height={H} fill="#2a2018" /><rect x={160} y={1500} width={760} height={60} rx={8} fill="#8a5a2a" />
+          <TeleKey x={600} y={1464} s={1.3} t={t} tap />
+          <Man x={300} y={1960} s={1.15} t={t} coat="#2f3a4a" cap arm={70} />
+        </g>
+      );
+      break;
+    }
+    case "hx-ships": { // zwei Schiffe stoßen im Hafen zusammen
+      const p = ease(t / Math.max(1.5, dur * 0.5));
+      const hit = t > Math.max(1.5, dur * 0.5);
+      body = (
+        <Harbour t={t}>
+          {fab.label && <Label text={fab.label} t={t} />}
+          <Steamer x={lerp(-200, 360, p)} y={1470} s={0.85} t={t} />
+          <Steamer x={lerp(1280, 760, p)} y={1500} s={0.85} t={t} flip c="#4a3a2a" />
+          {hit && <g transform="translate(560 1420)">{Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos(i * 0.8) * 110} y2={Math.sin(i * 0.8) * 110} stroke="#ffd98a" strokeWidth={10} strokeLinecap="round" opacity={1 - clamp((t - dur * 0.5) / 0.8)} />)}</g>}
+          {hit && <g transform="translate(700 1380)" opacity={clamp((t - dur * 0.5 - 0.5) / 0.4)}><rect x={-60} y={-60} width={120} height={120} rx={12} fill="#e23b2e" transform="rotate(45)" /><text x={0} y={30} textAnchor="middle" fontFamily="Anton, sans-serif" fontSize={90} fill="#fff">!</text></g>}
+        </Harbour>
+      );
+      break;
+    }
+    case "hx-fire": { // das brennende Schiff treibt auf den Hafen zu
+      body = (
+        <Harbour t={t} dusk>
+          <Steamer x={lerp(260, 560, k)} y={1480} s={1} t={t} fire c="#4a3a2a" />
+          <Pier />
+          {[0, 1, 2].map((i) => <rect key={i} x={640 + i * 140} y={1380 - i * 30} width={120} height={180 + i * 30} fill="#5a5048" />)}
+        </Harbour>
+      );
+      break;
+    }
+    case "hx-run": { // Coleman im Bahnhof neben dem Hafen – er rennt los
+      const go = clamp((t - dur * 0.55) / 0.3);
+      body = (
+        <Harbour t={t} dusk>
+          <Steamer x={200} y={1440} s={0.6} t={t} fire c="#4a3a2a" />
+          <Pier />
+          <rect x={520} y={1180} width={480} height={380} fill="#8a5a3a" /><path d="M490 1180 L760 1040 L1030 1180 Z" fill="#5a3a2a" /><rect x={700} y={1380} width={120} height={180} fill="#3a2a22" />
+          <text x={760} y={1300} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={54} fill="#f4f1ea">BAHNHOF</text>
+          <rect x={0} y={1740} width={W} height={12} fill="#2a2d38" />
+          {go < 1 ? <Man x={lerp(760, 700, go)} y={1760} s={0.7} t={t} coat="#2f3a4a" cap shake /> : <Runner x={lerp(700, 1250, clamp((t - dur * 0.55 - 0.3) / 1.2))} y={1770} s={0.8} t={t} shirt="#2f3a4a" />}
+        </Harbour>
+      );
+      break;
+    }
+    case "hx-train": { // gleich kommt ein Zug mit 300 Menschen
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk />
+          <rect x={0} y={1420} width={W} height={H} fill="#4a5a3a" />
+          <BigClock text={String(Math.round(lerp(1, 300, ease((t - 0.8) / 1.4))))} sub="MENSCHEN IM ZUG" />
+          <rect x={0} y={1640} width={W} height={14} fill="#2a2d38" />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={(((i * 110 - t * 600) % 1320) + 1320) % 1320 - 60} y={1654} width={40} height={14} fill="#5a4634" />)}
+          <Train x={lerp(200, 640, ease(k))} y={1640} t={t} />
+        </g>
+      );
+      break;
+    }
+    case "hx-key": { // er kehrt um und tippt die Warnung: Morsezeichen laufen über den Draht
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#3a322c" />
+          <rect x={0} y={960} width={W} height={300} fill="#e23b2e" opacity={0.12 + Math.sin(t * 7) * 0.08} />
+          <Morse t={t} y={1040} />
+          <Morse t={t + 0.7} y={1160} />
+          <rect x={0} y={1620} width={W} height={H} fill="#2a2018" /><rect x={100} y={1560} width={880} height={60} rx={8} fill="#8a5a2a" />
+          <TeleKey x={540} y={1500} s={2.1} t={t} tap />
+          <g transform={`translate(${250} ${1330 + (Math.sin(t * 16) > 0.2 ? 40 : 0)})`}><rect x={-60} y={-260} width={120} height={260} rx={50} fill="#2f3a4a" /><circle cx={0} cy={10} r={56} fill={LIGHT} /></g>
+        </g>
+      );
+      break;
+    }
+    case "hx-stop": { // der Zug steht vor der Stadt, am Horizont ein heller Blitz
+      const fl = clamp((t - 1.2) / 0.25) * (1 - clamp((t - 1.6) / 1.4));
+      body = (
+        <g>
+          <DaySky t={t * 0.1} dusk />
+          <circle cx={900} cy={1400} r={lerp(60, 520, clamp((t - 1.2) / 1.5))} fill="#fff6dc" opacity={fl * 0.9} />
+          <rect x={0} y={1420} width={W} height={H} fill="#4a5a3a" />
+          <rect x={0} y={1640} width={W} height={14} fill="#2a2d38" />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 110 - 60} y={1654} width={40} height={14} fill="#5a4634" />)}
+          <Train x={420} y={1640} t={0} />
+          <g transform="translate(860 1640)"><rect x={-8} y={-300} width={16} height={300} fill="#22252e" /><rect x={-90} y={-300} width={100} height={40} rx={6} fill="#e23b2e" /></g>
+          <Morse t={t} y={1000} />
+          <rect width={W} height={H} fill="#fff" opacity={fl * 0.35} />
+        </g>
+      );
+      break;
+    }
+    case "hx-end": { // Nacht: der Telegraf steht still, die Zeichen laufen weiter
+      body = (
+        <g>
+          <Night t={t} moon={[820, 340]} />
+          <Morse t={t * 0.6} y={1100} />
+          <rect x={0} y={1620} width={W} height={H} fill="#0b101c" /><rect x={160} y={1560} width={760} height={60} rx={8} fill="#1c2540" />
+          <TeleKey x={540} y={1500} s={2} t={t} />
+          <circle cx={540} cy={1440} r={lerp(200, 260, k)} fill="#ffd98a" opacity={0.12} />
+        </g>
+      );
+      break;
+    }
+    case "pen-hook": { // Hook: unaufgeräumter Labortisch, eine Schale leuchtet
+      body = (
+        <g>
+          <Lab t={t} />
+          {[[200, 1440, 0.5], [420, 1430, 0.45], [900, 1445, 0.4], [320, 1340, 0.35]].map(([x, y, s], i) => <Dish key={i} x={x} y={y} s={s} t={t} />)}
+          <rect x={760} y={1340} width={70} height={160} rx={12} fill="#a0b8d8" opacity={0.8} transform="rotate(70 795 1420)" />
+          <Dish x={lerp(600, 560, k)} y={lerp(1420, 1300, ease(k))} s={lerp(0.6, 1.05, ease(k))} t={t} mold={clamp(t / 1.5)} glow={0.6 + Math.sin(t * 4) * 0.4} />
+        </g>
+      );
+      break;
+    }
+    case "pen-leave": { // er fährt in den Urlaub, die Schalen bleiben stehen
+      body = (
+        <g>
+          <Lab t={t} />
+          {fab.label && <Label text={fab.label} t={t} />}
+          {[220, 400, 580].map((x, i) => <Dish key={i} x={x} y={1440} s={0.45} t={t} />)}
+          <g transform={`translate(${lerp(500, 1250, ease((t - 1.2) / 2.2))} 0)`}><Walker x={0} y={1860} s={0.85} t={t} skin={LIGHT} coat="#6a5a4a" hat /><rect x={30} y={1640} width={110} height={90} rx={10} fill="#8a5a2a" /><rect x={66} y={1620} width={40} height={24} rx={8} fill="none" stroke="#8a5a2a" strokeWidth={8} /></g>
+        </g>
+      );
+      break;
+    }
+    case "pen-mold": { // zurück: eine Schale ist verschimmelt
+      body = (
+        <g>
+          <Lab t={t} dim />
+          {[220, 860].map((x, i) => <Dish key={i} x={x} y={1440} s={0.42} t={t} />)}
+          <Dish x={540} y={1300} s={1.1} t={t} mold={lerp(0.1, 1.2, ease(k))} />
+        </g>
+      );
+      break;
+    }
+    case "pen-look": { // er sieht genauer hin: Lupe
+      const lx = lerp(900, 600, ease(k)), ly = lerp(1000, 1250, ease(k));
+      body = (
+        <g>
+          <Lab t={t} />
+          <Dish x={540} y={1300} s={1.1} t={t} mold={1.2} />
+          <g transform={`translate(${lx} ${ly})`}><circle r={150} fill="#bfe0ee" opacity={0.25} /><circle r={150} fill="none" stroke="#22252e" strokeWidth={22} /><rect x={100} y={100} width={40} height={220} rx={18} fill="#5a4634" transform="rotate(-45 100 100)" /></g>
+          <Man x={180} y={1960} s={1.05} t={t} coat="#f4f1ea" glasses />
+        </g>
+      );
+      break;
+    }
+    case "pen-ring": { // um den Schimmel herum verschwinden die Bakterien
+      const r = clamp((t - 0.4) / Math.max(1.5, dur - 1.2));
+      body = (
+        <g>
+          <rect width={W} height={H} fill="#1c242c" />
+          <Dish x={540} y={1340} s={2.3} t={t} mold={1.2} ring={r} />
+        </g>
+      );
+      break;
+    }
+    case "pen-ignore": { // über zehn Jahre interessiert es kaum jemanden: Staub, Jahre laufen
+      const p = clamp((t - 0.3) / Math.max(1.5, dur - 1));
+      body = (
+        <g>
+          <Lab t={t} dim />
+          <BigClock text={String(Math.round(lerp(1928, 1940, p)))} sub="KAUM JEMAND SCHAUT HIN" />
+          <Dish x={540} y={1380} s={0.8} t={t} mold={1.2} ring={0.9} dust={p} />
+          {[0, 1, 2].map((i) => <Walker key={i} x={(((t * 260 + i * 500) % 1500) - 200)} y={1900} s={0.7} t={t + i} skin={i % 2 ? DARK : LIGHT} coat={["#4a5a7a", "#7a4a3a", "#5a6a4a"][i]} />)}
+        </g>
+      );
+      break;
+    }
+    case "pen-pill": { // andere Forscher machen daraus ein Medikament
+      const p = clamp(t / 1.4);
+      body = (
+        <g>
+          <Lab t={t} />
+          <Dish x={220} y={1420} s={0.5} t={t} mold={1.2} ring={0.9} />
+          <path d={`M330 1420 L${lerp(330, 600, p)} 1420`} stroke="#ffd98a" strokeWidth={14} strokeLinecap="round" /><path d={`M${lerp(330, 600, p)} 1390 l50 30 l-50 30 Z`} fill="#ffd98a" />
+          <g transform="translate(790 1380)" opacity={p}><circle r={210} fill="#ffd98a" opacity={0.18 + Math.sin(t * 4) * 0.06} /><rect x={-70} y={-150} width={140} height={270} rx={18} fill="#f4f1ea" stroke="#c8c2b0" strokeWidth={6} /><rect x={-50} y={-190} width={100} height={46} rx={8} fill="#7a4a3a" /><rect x={-70} y={-60} width={140} height={90} fill="#4a7ac0" /><path d="M-10 -40 h20 v20 h20 v20 h-20 v20 h-20 v-20 h-20 v-20 h20 Z" fill="#fff" /></g>
+        </g>
+      );
+      break;
+    }
+    case "pen-end": { // Abend: eine Schale im Licht, daneben viele kleine Herzen (gerettete Leben)
+      body = (
+        <g>
+          <Night t={t} moon={[820, 340]} warm />
+          <rect x={0} y={1560} width={W} height={H} fill="#141a2a" />
+          {Array.from({ length: 12 }, (_, i) => <g key={i} transform={`translate(${120 + (i * 173) % 860} ${1500 - ((t * 90 + i * 70) % 620)}) scale(0.16)`} opacity={0.75}><path d={HEART} fill="#e23b4e" /></g>)}
+          <Dish x={540} y={1560} s={0.9} t={t} mold={1.2} ring={0.9} glow={0.7} />
         </g>
       );
       break;
